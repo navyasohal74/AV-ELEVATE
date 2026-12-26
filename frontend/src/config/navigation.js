@@ -13,6 +13,7 @@ import {
   BarChart3,
   Activity,
   BrainCircuit,
+  UserPlus,
 } from 'lucide-react'
 
 export const ROLES = {
@@ -100,6 +101,13 @@ export const ROLE_NAVIGATION = {
         { label: 'Overview', to: '/hr', icon: LayoutDashboard, end: true },
         { label: 'All Employees', to: '/hr/employees', icon: Building2 },
         { label: 'People Analytics', to: '/hr/analytics', icon: BarChart3 },
+      ],
+    },
+    {
+      section: 'Employee Management',
+      items: [
+        { label: 'Employee Directory', to: '/hr/management', icon: Users, end: true },
+        { label: 'Add Employee', to: '/hr/management/new', icon: UserPlus, accent: 'teal' },
       ],
     },
     {

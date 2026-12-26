@@ -63,19 +63,19 @@ export function HREmployeesPage() {
               className="h-9 w-full rounded-lg border border-slate-200 pl-9 pr-3 text-xs"
             />
           </div>
-          <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value })} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+          <select value={filters.department} onChange={(e) => setFilters({ ...filters, department: e.target.value })} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
             <option value="all">All Departments</option>
             <option value="Technology">Technology</option>
             <option value="HR">HR</option>
             <option value="Customer Success">Customer Success</option>
           </select>
-          <select value={filters.phase} onChange={(e) => setFilters({ ...filters, phase: e.target.value })} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+          <select value={filters.phase} onChange={(e) => setFilters({ ...filters, phase: e.target.value })} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
             <option value="all">All Phases</option>
             <option value="pre_joining">Pre-Joining</option>
             <option value="day_1_30">Day 1–30</option>
             <option value="day_30_90">Day 30–90</option>
           </select>
-          <select value={filters.health} onChange={(e) => setFilters({ ...filters, health: e.target.value })} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+          <select value={filters.health} onChange={(e) => setFilters({ ...filters, health: e.target.value })} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
             <option value="all">All Health</option>
             <option value="on_track">On Track</option>
             <option value="watch">Watch</option>
@@ -87,7 +87,7 @@ export function HREmployeesPage() {
               const [sort_by, sort_dir] = e.target.value.split(':')
               setFilters({ ...filters, sort_by, sort_dir })
             }}
-            className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs"
+            className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs"
           >
             <option value="full_name:asc">Name (A–Z)</option>
             <option value="progress_percent:desc">Progress (High–Low)</option>
@@ -124,7 +124,7 @@ export function HREmployeesPage() {
                   {rows.map((r) => (
                     <tr key={r.employee_id} className="hover:bg-slate-50/70">
                       <td className="py-3.5 pr-4">
-                        <p className="font-semibold text-[#0F172A]">{r.full_name}</p>
+                        <p className="font-semibold text-[#292A27]">{r.full_name}</p>
                         <p className="text-[11px] text-slate-500">{r.designation}</p>
                       </td>
                       <td className="py-3.5 pr-4 text-slate-600">{r.department}</td>
@@ -151,10 +151,10 @@ export function HREmployeesPage() {
 
       {selectedJourney && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <div className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
+          <div className="w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
               <div>
-                <h2 className="text-base font-bold text-[#0F172A]">{selectedJourney.profile.full_name} — Full Onboarding Journey</h2>
+                <h2 className="text-base font-bold text-[#292A27]">{selectedJourney.profile.full_name} — Full Onboarding Journey</h2>
                 <p className="text-xs text-slate-500">{selectedJourney.profile.designation} · {selectedJourney.profile.department} · Manager: {selectedJourney.profile.manager?.full_name} · {selectedJourney.profile.progress_percent}%</p>
               </div>
               <button type="button" onClick={() => setSelectedJourney(null)} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
@@ -162,7 +162,7 @@ export function HREmployeesPage() {
             <div className="p-6 space-y-5">
               {selectedJourney.phases.map((p) => (
                 <div key={p.phase} className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#0F172A]">
+                  <div className="flex items-center justify-between text-xs font-semibold text-[#292A27]">
                     <span>{p.label}</span>
                     <span>{p.completed_tasks}/{p.total_tasks} ({p.progress_percent}%)</span>
                   </div>

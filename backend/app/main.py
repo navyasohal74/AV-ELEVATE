@@ -11,7 +11,7 @@ from app.db.migrations import ensure_additive_columns
 from app.services.nudge_scheduler import scheduler
 import app.models  # noqa: F401 - register all ORM tables before create_all
 
-logger = logging.getLogger("nexora90.app")
+logger = logging.getLogger("avelevate.app")
 settings = get_settings()
 _is_prod = settings.app_env.lower() == "production"
 
@@ -68,8 +68,10 @@ app.include_router(api_router, prefix=settings.api_v1_prefix)
 @app.get("/", tags=["System"])
 def root() -> dict[str, str]:
     return {
-        "product": "NEXORA 90",
-        "tagline": "Understand People. Detect Friction. Enable Growth.",
+        "product": "AV Elevate",
+        "company": "AceVector",
+        "attribution": "by AceVector",
+        "tagline": "Intelligent Onboarding. Meaningful Growth.",
         "version": "1.0.0",
         "docs": "/docs" if not (_is_prod and not settings.debug) else "disabled",
     }

@@ -1,4 +1,4 @@
-"""Idempotent Phase 1 database seed script for NEXORA 90.
+"""Idempotent Phase 1 database seed script for AV Elevate (by AceVector).
 
 Run manually with:
     python -m app.db.seed
@@ -40,10 +40,10 @@ def seed_database() -> None:
 
         # 2. Hiring Managers & HR Lead
         managers_spec = [
-            ("Aditya Mehra", "aditya.mehra@nexora90.local", UserRole.MANAGER, "Engineering Manager", "Technology"),
-            ("Rhea Kapoor", "rhea.kapoor@nexora90.local", UserRole.MANAGER, "Product Engineering Manager", "Technology"),
-            ("Sonal Arora", "sonal.arora@nexora90.local", UserRole.HR, "Head of People & Talent", "HR"),
-            ("Manav Khanna", "manav.khanna@nexora90.local", UserRole.MANAGER, "Customer Success Manager", "Customer Success"),
+            ("Aditya Mehra", "aditya.mehra@elevate.local", UserRole.MANAGER, "Engineering Manager", "Technology"),
+            ("Rhea Kapoor", "rhea.kapoor@elevate.local", UserRole.MANAGER, "Product Engineering Manager", "Technology"),
+            ("Sonal Arora", "sonal.arora@elevate.local", UserRole.HR, "Head of People & Talent", "HR"),
+            ("Manav Khanna", "manav.khanna@elevate.local", UserRole.MANAGER, "Customer Success Manager", "Customer Success"),
         ]
         users_by_name: dict[str, User] = {}
         for full_name, email, role, designation, dept_name in managers_spec:
@@ -65,7 +65,7 @@ def seed_database() -> None:
         employees_spec = [
             {
                 "full_name": "Dev Malhotra",
-                "email": "dev.malhotra@nexora90.local",
+                "email": "dev.malhotra@elevate.local",
                 "department": "Technology",
                 "designation": "Software Engineer",
                 "manager": "Aditya Mehra",
@@ -78,7 +78,7 @@ def seed_database() -> None:
             },
             {
                 "full_name": "Isha Khanna",
-                "email": "isha.khanna@nexora90.local",
+                "email": "isha.khanna@elevate.local",
                 "department": "Technology",
                 "designation": "Product Engineer",
                 "manager": "Rhea Kapoor",
@@ -91,7 +91,7 @@ def seed_database() -> None:
             },
             {
                 "full_name": "Karan Bedi",
-                "email": "karan.bedi@nexora90.local",
+                "email": "karan.bedi@elevate.local",
                 "department": "HR",
                 "designation": "Talent Acquisition Associate",
                 "manager": "Sonal Arora",
@@ -104,7 +104,7 @@ def seed_database() -> None:
             },
             {
                 "full_name": "Meera Sethi",
-                "email": "meera.sethi@nexora90.local",
+                "email": "meera.sethi@elevate.local",
                 "department": "HR",
                 "designation": "People Operations Associate",
                 "manager": "Sonal Arora",
@@ -117,7 +117,7 @@ def seed_database() -> None:
             },
             {
                 "full_name": "Arjun Rao",
-                "email": "arjun.rao@nexora90.local",
+                "email": "arjun.rao@elevate.local",
                 "department": "Customer Success",
                 "designation": "Customer Success Associate",
                 "manager": "Manav Khanna",
@@ -163,7 +163,7 @@ def seed_database() -> None:
                 db.add(profile)
 
         db.commit()
-        print("NEXORA 90 seed completed successfully (departments, managers, 5 new joiners).")
+        print("AV Elevate seed completed successfully (departments, managers, 5 new joiners).")
     except Exception:
         db.rollback()
         raise

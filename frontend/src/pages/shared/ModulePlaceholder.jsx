@@ -31,7 +31,7 @@ export function ModulePlaceholder({ title, description, targetPhase = 'Phase 2',
           <Badge variant="neutral" className="mb-3">
             Phase 1 Route Shell
           </Badge>
-          <h2 className="text-base font-semibold text-[#0F172A]">{title}</h2>
+          <h2 className="text-base font-semibold text-[#292A27]">{title}</h2>
           <p className="mt-1.5 max-w-md text-xs text-slate-500 leading-relaxed">
             This route and navigation slot are established in Phase 1. Full interactive workflows,
             API integration, and database persistence will be implemented in {targetPhase}.

@@ -31,7 +31,7 @@ from app.models import (
 )
 from app.services.gemini_service import GeminiError, generate_grounded_response
 
-logger = logging.getLogger("nexora90.memory")
+logger = logging.getLogger("avelevate.memory")
 
 MIN_COHORT_SIZE = 2
 

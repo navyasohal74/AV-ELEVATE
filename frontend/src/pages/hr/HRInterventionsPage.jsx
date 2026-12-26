@@ -74,7 +74,7 @@ export function HRInterventionsPage() {
         badge={`${metrics.awaiting_approval ?? 0} Pending`}
         badgeVariant="violet"
         actions={
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+          <select value={filter} onChange={(e) => setFilter(e.target.value)} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
             <option value="all">All Statuses</option>
             <option value="awaiting_approval">Awaiting Approval</option>
             <option value="changes_requested">Changes Requested</option>
@@ -116,7 +116,7 @@ export function HRInterventionsPage() {
                       {i.ai_generated && <Badge variant="violet"><Sparkles className="h-2.5 w-2.5" />AI Proposed</Badge>}
                       <span className="text-xs text-slate-500">{i.employee_name}</span>
                     </div>
-                    <h3 className="text-sm font-bold text-[#0F172A]">{i.problem_summary}</h3>
+                    <h3 className="text-sm font-bold text-[#292A27]">{i.problem_summary}</h3>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button variant="ghost" size="sm" onClick={() => openAudit(i)}>
@@ -126,7 +126,7 @@ export function HRInterventionsPage() {
                       value={i.owner_user_id || ''}
                       onChange={(e) => handleDecision(i.id, i.status === 'awaiting_approval' ? 'approve' : 'resolve', e.target.value)}
                       disabled={i.status === 'resolved' || i.status === 'rejected'}
-                      className="h-8 rounded-lg border border-slate-200 bg-white px-2 text-xs"
+                      className="h-8 rounded-lg border border-slate-200 bg-[#FBFAF6] px-2 text-xs"
                     >
                       <option value="">Owner…</option>
                       {owners.map((o) => <option key={o.id} value={o.id}>{o.full_name}</option>)}
@@ -136,7 +136,7 @@ export function HRInterventionsPage() {
 
                 {i.evidence?.length > 0 && (
                   <div className="rounded-lg bg-slate-50 border border-slate-100 p-3 text-xs text-slate-600">
-                    <strong className="text-[#0F172A]">Verified Evidence: </strong>{i.evidence.join(' · ')}
+                    <strong className="text-[#292A27]">Verified Evidence: </strong>{i.evidence.join(' · ')}
                   </div>
                 )}
                 <div className="rounded-lg bg-violet-50/50 border border-violet-100 p-3 text-xs text-violet-950">
@@ -187,16 +187,16 @@ export function HRInterventionsPage() {
 
       {auditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-xl">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#0F172A]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">
               {auditModal.history.map((h) => (
                 <div key={h.id} className="py-2.5 text-xs space-y-0.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#0F172A]">{h.event_type.toUpperCase()} ({h.from_status || 'INIT'} → {h.to_status})</span>
+                    <span className="font-semibold text-[#292A27]">{h.event_type.toUpperCase()} ({h.from_status || 'INIT'} → {h.to_status})</span>
                     <span className="text-[10px] text-slate-400">{new Date(h.created_at).toLocaleString()}</span>
                   </div>
                   <p className="text-slate-600">{h.actor_name} ({h.actor_role}) — {h.note}</p>

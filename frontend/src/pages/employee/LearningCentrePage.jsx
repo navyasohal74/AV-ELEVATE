@@ -123,13 +123,13 @@ export function LearningCentrePage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search policies, POSH, role guides…"
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-xs text-[#0F172A] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                className="h-9 w-full rounded-lg border border-slate-200 bg-[#FBFAF6] pl-9 pr-3 text-xs text-[#292A27] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-[#0F172A]"
+              className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs text-[#292A27]"
             >
               {categories.map((c) => (
                 <option key={c} value={c}>{c === 'all' ? 'All Categories' : c}</option>
@@ -138,7 +138,7 @@ export function LearningCentrePage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs text-[#0F172A]"
+              className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs text-[#292A27]"
             >
               <option value="all">All Statuses</option>
               <option value="not_started">Not Started</option>
@@ -179,7 +179,7 @@ export function LearningCentrePage() {
                           : 'NOT STARTED'}
                     </Badge>
                   </div>
-                  <h3 className="text-sm font-semibold text-[#0F172A] leading-snug">{res.title}</h3>
+                  <h3 className="text-sm font-semibold text-[#292A27] leading-snug">{res.title}</h3>
                   <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">{res.summary}</p>
                 </div>
 
@@ -214,7 +214,7 @@ export function LearningCentrePage() {
       {/* Resource detail modal */}
       {activeResource && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[1px]">
-          <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-xl">
+          <div className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -223,7 +223,7 @@ export function LearningCentrePage() {
                     {activeResource.progress_status.replace('_', ' ').toUpperCase()}
                   </Badge>
                 </div>
-                <h2 className="text-base font-bold text-[#0F172A]">{activeResource.title}</h2>
+                <h2 className="text-base font-bold text-[#292A27]">{activeResource.title}</h2>
               </div>
               <button
                 type="button"
@@ -245,7 +245,7 @@ export function LearningCentrePage() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-violet-700">
                     Knowledge Check (required to mark complete)
                   </p>
-                  <p className="text-sm font-medium text-[#0F172A]">
+                  <p className="text-sm font-medium text-[#292A27]">
                     {activeResource.knowledge_check_question}
                   </p>
                   <div className="space-y-2">
@@ -254,8 +254,8 @@ export function LearningCentrePage() {
                         key={idx}
                         className={`flex items-center gap-2.5 rounded-lg border px-3 py-2 text-xs cursor-pointer transition-colors ${
                           selectedOption === idx
-                            ? 'border-violet-400 bg-white text-[#0F172A]'
-                            : 'border-slate-200 bg-white/70 text-slate-600 hover:bg-white'
+                            ? 'border-violet-400 bg-[#FBFAF6] text-[#292A27]'
+                            : 'border-slate-200 bg-[#FBFAF6]/70 text-slate-600 hover:bg-[#FBFAF6]'
                         }`}
                       >
                         <input

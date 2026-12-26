@@ -21,8 +21,8 @@ function RatingPicker({ label, value, onChange }) {
             onClick={() => onChange(n)}
             className={`h-9 w-9 rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
               value === n
-                ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                ? 'border-blue-600 bg-blue-600 text-[#FBFAF6]'
+                : 'border-slate-200 bg-[#FBFAF6] text-slate-600 hover:bg-slate-50'
             }`}
           >
             {n}
@@ -142,12 +142,12 @@ export function FeedbackSurveysPage() {
         badgeVariant="teal"
       />
 
-      <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white p-1 w-fit">
+      <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#FBFAF6] p-1 w-fit">
         <button
           type="button"
           onClick={() => setActiveTab('feedback')}
           className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
-            activeTab === 'feedback' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:text-[#0F172A]'
+            activeTab === 'feedback' ? 'bg-[#292A27] text-[#FBFAF6]' : 'text-slate-600 hover:text-[#292A27]'
           }`}
         >
           Ongoing Feedback (4 forms)
@@ -156,7 +156,7 @@ export function FeedbackSurveysPage() {
           type="button"
           onClick={() => setActiveTab('surveys')}
           className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${
-            activeTab === 'surveys' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:text-[#0F172A]'
+            activeTab === 'surveys' ? 'bg-[#292A27] text-[#FBFAF6]' : 'text-slate-600 hover:text-[#292A27]'
           }`}
         >
           30-Day &amp; 90-Day Surveys
@@ -193,7 +193,7 @@ export function FeedbackSurveysPage() {
                       className={`rounded-lg border px-3 py-2 text-left text-xs font-medium cursor-pointer transition-colors ${
                         selectedType === f.feedback_type
                           ? 'border-blue-500 bg-blue-50 text-blue-800'
-                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                          : 'border-slate-200 bg-[#FBFAF6] text-slate-600 hover:bg-slate-50'
                       }`}
                     >
                       {f.feedback_type.charAt(0).toUpperCase() + f.feedback_type.slice(1)}
@@ -215,7 +215,7 @@ export function FeedbackSurveysPage() {
                       <select
                         value={responses[q.key] || ''}
                         onChange={(e) => setResponses((prev) => ({ ...prev, [q.key]: e.target.value }))}
-                        className="h-9 w-full rounded-lg border border-slate-200 px-3 text-xs bg-white"
+                        className="h-9 w-full rounded-lg border border-slate-200 px-3 text-xs bg-[#FBFAF6]"
                       >
                         <option value="">Select an option…</option>
                         {q.options.map((opt) => (

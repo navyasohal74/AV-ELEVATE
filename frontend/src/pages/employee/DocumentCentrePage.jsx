@@ -85,9 +85,9 @@ export function DocumentCentrePage() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card><CardBody className="flex items-center justify-between"><div><p className="text-xs text-slate-500">Verified</p><p className="text-2xl font-bold text-[#0F172A]">{verifiedCount}</p></div><CheckCircle2 className="h-5 w-5 text-teal-600" /></CardBody></Card>
-        <Card><CardBody className="flex items-center justify-between"><div><p className="text-xs text-slate-500">Submitted</p><p className="text-2xl font-bold text-[#0F172A]">{submittedCount}</p></div><FileText className="h-5 w-5 text-blue-600" /></CardBody></Card>
-        <Card><CardBody className="flex items-center justify-between"><div><p className="text-xs text-slate-500">Pending Upload</p><p className="text-2xl font-bold text-[#0F172A]">{pendingCount}</p></div><Clock className="h-5 w-5 text-amber-600" /></CardBody></Card>
+        <Card><CardBody className="flex items-center justify-between"><div><p className="text-xs text-slate-500">Verified</p><p className="text-2xl font-bold text-[#292A27]">{verifiedCount}</p></div><CheckCircle2 className="h-5 w-5 text-teal-600" /></CardBody></Card>
+        <Card><CardBody className="flex items-center justify-between"><div><p className="text-xs text-slate-500">Submitted</p><p className="text-2xl font-bold text-[#292A27]">{submittedCount}</p></div><FileText className="h-5 w-5 text-blue-600" /></CardBody></Card>
+        <Card><CardBody className="flex items-center justify-between"><div><p className="text-xs text-slate-500">Pending Upload</p><p className="text-2xl font-bold text-[#292A27]">{pendingCount}</p></div><Clock className="h-5 w-5 text-amber-600" /></CardBody></Card>
       </div>
 
       {notice && (
@@ -109,7 +109,7 @@ export function DocumentCentrePage() {
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <FileText className="h-4 w-4 text-slate-400" />
-                  <span className="text-sm font-semibold text-[#0F172A]">{doc.title}</span>
+                  <span className="text-sm font-semibold text-[#292A27]">{doc.title}</span>
                   <Badge variant={doc.status === 'verified' ? 'teal' : doc.status === 'submitted' ? 'blue' : 'amber'}>
                     {doc.status.toUpperCase()}
                   </Badge>

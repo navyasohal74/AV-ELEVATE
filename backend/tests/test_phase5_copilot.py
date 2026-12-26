@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-BACKEND_DIR = Path(r"c:\Users\navya\OneDrive\Desktop\NEXORA-90\backend")
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 UVICORN = str(BACKEND_DIR / ".venv" / "Scripts" / "uvicorn.exe")
 BASE = "http://127.0.0.1:8022/api/v1"
 DEMO_PW = os.getenv("DEMO_PASSWORD")
@@ -67,9 +67,9 @@ def main():
         print("1. HEALTH OK:", health)
 
         # Login all 3 roles
-        dev_tok, _ = login("dev.malhotra@nexora90.local")
-        aditya_tok, _ = login("aditya.mehra@nexora90.local")
-        sonal_tok, _ = login("sonal.arora@nexora90.local")
+        dev_tok, _ = login("dev.malhotra@elevate.local")
+        aditya_tok, _ = login("aditya.mehra@elevate.local")
+        sonal_tok, _ = login("sonal.arora@elevate.local")
 
         # 2. Invalid / missing JWT rejected
         st, _ = req("POST", "/copilot/chat", {"question": "What is the leave policy?"})
@@ -142,7 +142,7 @@ def main():
 
         # 11. Unsupported question safe fallback (never fabricates policies)
         time.sleep(1.5)
-        st, fb = req("POST", "/copilot/chat", {"question": "What is NEXORA 90's corporate helicopter commute reimbursement policy?"}, token=dev_tok)
+        st, fb = req("POST", "/copilot/chat", {"question": "What is AV Elevate's corporate helicopter commute reimbursement policy?"}, token=dev_tok)
         assert st == 200, f"Step 11 failed: {st} {fb}"
         assert fb["fallback_triggered"] or "cannot find" in fb["answer"].lower() or "not" in fb["answer"].lower()
         print("11. UNSUPPORTED QUESTION SAFE FALLBACK OK: fallback_triggered=", fb["fallback_triggered"])

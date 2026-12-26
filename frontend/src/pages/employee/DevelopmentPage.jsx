@@ -112,7 +112,7 @@ export function DevelopmentPage() {
                       </Badge>
                       <span className="text-[11px] text-slate-400">{goal.phase_label}</span>
                     </div>
-                    <h3 className="text-sm font-semibold text-[#0F172A]">{goal.title}</h3>
+                    <h3 className="text-sm font-semibold text-[#292A27]">{goal.title}</h3>
                   </div>
                   {goal.employee_editable && (
                     <Button variant="secondary" size="sm" onClick={() => setEditingGoal({ ...goal })}>
@@ -125,7 +125,7 @@ export function DevelopmentPage() {
 
                 {goal.self_reflection && (
                   <div className="rounded-lg bg-slate-50 border border-slate-100 p-3 text-xs text-slate-700">
-                    <span className="font-semibold text-[#0F172A]">Self-reflection: </span>
+                    <span className="font-semibold text-[#292A27]">Self-reflection: </span>
                     {goal.self_reflection}
                   </div>
                 )}
@@ -149,7 +149,7 @@ export function DevelopmentPage() {
               ) : (
                 data.recommended_learning.map((res) => (
                   <div key={res.id} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
-                    <p className="text-xs font-semibold text-[#0F172A]">{res.title}</p>
+                    <p className="text-xs font-semibold text-[#292A27]">{res.title}</p>
                     <div className="flex items-center justify-between text-[11px] text-slate-500">
                       <span>{res.category} · {res.duration_minutes}m</span>
                       <button
@@ -169,7 +169,7 @@ export function DevelopmentPage() {
           <Card>
             <CardHeader icon={TrendingUp} iconTone="violet" title="Overall Development" subtitle="Average progress across all tracked goals." />
             <CardBody className="space-y-2">
-              <p className="font-display text-3xl font-bold text-[#0F172A]">{data.average_progress}%</p>
+              <p className="font-sans text-3xl font-bold text-[#292A27]">{data.average_progress}%</p>
               <ProgressBar value={data.average_progress} tone="violet" height="h-2" />
             </CardBody>
           </Card>
@@ -179,8 +179,8 @@ export function DevelopmentPage() {
       {/* Add goal modal */}
       {showAdd && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <form onSubmit={handleCreateGoal} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl space-y-4">
-            <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2"><Target className="h-4 w-4 text-violet-600" /> Add Development Goal</h2>
+          <form onSubmit={handleCreateGoal} className="w-full max-w-md rounded-2xl border border-slate-200 bg-[#FBFAF6] p-6 shadow-xl space-y-4">
+            <h2 className="text-base font-bold text-[#292A27] flex items-center gap-2"><Target className="h-4 w-4 text-violet-600" /> Add Development Goal</h2>
             <div className="space-y-1">
               <label className="text-xs font-medium text-slate-700">Goal Title</label>
               <input required value={newGoal.title} onChange={(e) => setNewGoal({ ...newGoal, title: e.target.value })} placeholder="e.g. Lead a cross-team knowledge share" className="h-9 w-full rounded-lg border border-slate-200 px-3 text-xs" />
@@ -188,7 +188,7 @@ export function DevelopmentPage() {
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
                 <label className="text-xs font-medium text-slate-700">Type</label>
-                <select value={newGoal.goal_type} onChange={(e) => setNewGoal({ ...newGoal, goal_type: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs bg-white">
+                <select value={newGoal.goal_type} onChange={(e) => setNewGoal({ ...newGoal, goal_type: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs bg-[#FBFAF6]">
                   <option value="personal_goal">Personal Goal</option>
                   <option value="skill">Skill to Develop</option>
                   <option value="competency">Competency</option>
@@ -196,7 +196,7 @@ export function DevelopmentPage() {
               </div>
               <div className="space-y-1">
                 <label className="text-xs font-medium text-slate-700">Phase</label>
-                <select value={newGoal.phase} onChange={(e) => setNewGoal({ ...newGoal, phase: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs bg-white">
+                <select value={newGoal.phase} onChange={(e) => setNewGoal({ ...newGoal, phase: e.target.value })} className="h-9 w-full rounded-lg border border-slate-200 px-2.5 text-xs bg-[#FBFAF6]">
                   <option value="day_1_30">Day 1–30</option>
                   <option value="day_30_90">Day 30–90</option>
                 </select>
@@ -217,8 +217,8 @@ export function DevelopmentPage() {
       {/* Update goal modal */}
       {editingGoal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <form onSubmit={handleSaveGoalUpdate} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl space-y-4">
-            <h2 className="text-base font-bold text-[#0F172A]">Update Goal Progress</h2>
+          <form onSubmit={handleSaveGoalUpdate} className="w-full max-w-md rounded-2xl border border-slate-200 bg-[#FBFAF6] p-6 shadow-xl space-y-4">
+            <h2 className="text-base font-bold text-[#292A27]">Update Goal Progress</h2>
             <p className="text-xs text-slate-500">{editingGoal.title}</p>
             <div className="space-y-1">
               <label className="text-xs font-medium text-slate-700">Progress: {editingGoal.progress_percent}%</label>

@@ -83,7 +83,7 @@ export function PeopleConnectionsPage() {
             <CardHeader icon={Users} iconTone="blue" title="Reporting Manager" subtitle="Role alignment, expectations, and milestone reviews." />
             <CardBody className="flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <p className="text-base font-bold text-[#0F172A]">{data.manager.full_name}</p>
+                <p className="text-base font-bold text-[#292A27]">{data.manager.full_name}</p>
                 <p className="text-xs text-slate-600">{data.manager.designation} · {data.manager.department}</p>
                 <p className="inline-flex items-center gap-1.5 text-xs text-blue-600"><Mail className="h-3.5 w-3.5" />{data.manager.email}</p>
               </div>
@@ -106,7 +106,7 @@ export function PeopleConnectionsPage() {
             />
             <CardBody className="flex items-start justify-between gap-3">
               <div className="space-y-1">
-                <p className="text-base font-bold text-[#0F172A]">{data.buddy.full_name}</p>
+                <p className="text-base font-bold text-[#292A27]">{data.buddy.full_name}</p>
                 <p className="text-xs text-slate-600">{data.buddy.designation} · {data.buddy.department}</p>
                 <p className="inline-flex items-center gap-1.5 text-xs text-teal-700"><Mail className="h-3.5 w-3.5" />{data.buddy.email}</p>
               </div>
@@ -128,7 +128,7 @@ export function PeopleConnectionsPage() {
               <div key={member.id} className="flex items-center justify-between gap-3 py-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-medium text-[#0F172A] truncate">{member.full_name}</span>
+                    <span className="text-sm font-medium text-[#292A27] truncate">{member.full_name}</span>
                     {member.relation_type && member.relation_type !== 'team' && (
                       <Badge variant="neutral">{member.relation_type}</Badge>
                     )}
@@ -149,7 +149,7 @@ export function PeopleConnectionsPage() {
             {data.shadowing_contacts.map((s) => (
               <div key={s.id} className="flex items-start justify-between gap-3 py-3">
                 <div className="space-y-0.5 min-w-0">
-                  <p className="text-sm font-medium text-[#0F172A]">{s.topic}</p>
+                  <p className="text-sm font-medium text-[#292A27]">{s.topic}</p>
                   <p className="text-xs text-slate-500">Mentor: {s.mentor_name} · {s.scheduled_date || 'Date TBD'}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -189,7 +189,7 @@ export function PeopleConnectionsPage() {
             data.introduction_requests.map((req) => (
               <div key={req.id} className="flex items-center justify-between gap-3 py-3 text-xs">
                 <div>
-                  <span className="font-semibold text-[#0F172A]">{req.contact_name}</span>
+                  <span className="font-semibold text-[#292A27]">{req.contact_name}</span>
                   <span className="text-slate-500"> · {req.contact_role}</span>
                   {req.note && <p className="mt-0.5 text-slate-500">{req.note}</p>}
                 </div>
@@ -206,9 +206,9 @@ export function PeopleConnectionsPage() {
       {/* Schedule modal */}
       {form && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <form onSubmit={handleSubmitIntro} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl space-y-4">
+          <form onSubmit={handleSubmitIntro} className="w-full max-w-md rounded-2xl border border-slate-200 bg-[#FBFAF6] p-6 shadow-xl space-y-4">
             <div>
-              <h2 className="text-base font-bold text-[#0F172A]">Schedule Introduction</h2>
+              <h2 className="text-base font-bold text-[#292A27]">Schedule Introduction</h2>
               <p className="text-xs text-slate-500 mt-0.5">{form.full_name} · {form.designation}</p>
             </div>
             <div className="space-y-1">

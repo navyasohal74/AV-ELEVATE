@@ -11,7 +11,7 @@ export function ProtectedRoute({ allowedRoles, allowManagingHr = false, children
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-8">
+      <div className="min-h-screen bg-[#F0EEE7] flex items-center justify-center p-8">
         <div className="w-full max-w-md space-y-3">
           <Skeleton className="h-8 w-48 mx-auto" />
           <Skeleton className="h-24 w-full rounded-xl" />
@@ -34,7 +34,7 @@ export function ProtectedRoute({ allowedRoles, allowManagingHr = false, children
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-rose-200 bg-rose-50 text-rose-600">
           <ShieldAlert className="h-6 w-6" />
         </div>
-        <h1 className="font-display text-xl font-bold text-[#0F172A]">Access Restricted</h1>
+        <h1 className="font-sans text-xl font-bold text-[#292A27]">Access Restricted</h1>
         <p className="mt-1.5 max-w-md text-xs text-slate-500 leading-relaxed">
           Your account ({user.email} · {user.role.toUpperCase()}) does not have permission to view
           this section. All permissions are enforced server-side.

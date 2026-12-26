@@ -64,7 +64,7 @@ export function EmployeeSupportActionsPage() {
                     ) : (
                       <Clock className="h-4 w-4 text-blue-600" />
                     )}
-                    <h3 className="text-sm font-semibold text-[#0F172A]">{a.title}</h3>
+                    <h3 className="text-sm font-semibold text-[#292A27]">{a.title}</h3>
                     <Badge variant={a.status === 'resolved' ? 'teal' : 'blue'}>{a.status.toUpperCase()}</Badge>
                   </div>
                   <p className="text-xs text-slate-600 pl-6">{a.action_summary}</p>

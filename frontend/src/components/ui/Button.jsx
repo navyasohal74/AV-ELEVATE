@@ -1,19 +1,21 @@
 const VARIANTS = {
   primary:
-    'bg-[#0F172A] text-white hover:bg-[#1E293B] border border-transparent shadow-xs',
+    'bg-[#805B3D] text-[#FBFAF6] hover:bg-[#6B4C33] border border-transparent shadow-xs',
   accent:
-    'bg-[#2563EB] text-white hover:bg-[#1D4ED8] border border-transparent shadow-xs',
+    'bg-[#A47B55] text-[#FBFAF6] hover:bg-[#805B3D] border border-transparent shadow-xs',
   secondary:
-    'bg-white text-[#0F172A] border border-slate-200 hover:bg-slate-50 hover:border-slate-300',
+    'bg-[#FBFAF6] text-[#292A27] border border-[#D8D3C8] hover:bg-[#F7F6F1] hover:border-[#C4BEB2]',
+  destructive:
+    'bg-[#991B1B] text-[#FBFAF6] hover:bg-[#7F1D1D] border border-transparent shadow-xs',
   ghost:
-    'bg-transparent text-slate-600 border border-transparent hover:bg-slate-100 hover:text-[#0F172A]',
+    'bg-transparent text-[#5F5E58] border border-transparent hover:bg-[#E6E3DA] hover:text-[#292A27]',
   subtleViolet:
-    'bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100',
+    'bg-[#F4ECE3] text-[#6B4C33] border border-[#DECAB5] hover:bg-[#EBDCCD]',
 }
 
 const SIZES = {
   sm: 'h-8 px-3 text-xs gap-1.5',
-  md: 'h-9 px-3.5 text-sm gap-2',
+  md: 'h-9 px-3.5 text-[13px] gap-2',
   lg: 'h-10 px-4 text-sm gap-2',
 }
 
@@ -28,7 +30,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 ${VARIANTS[variant] || VARIANTS.secondary} ${SIZES[size] || SIZES.md} ${className}`}
+      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A47B55]/45 focus-visible:ring-offset-1 focus-visible:ring-offset-[#F0EEE7] ${VARIANTS[variant] || VARIANTS.secondary} ${SIZES[size] || SIZES.md} ${className}`}
       {...props}
     >
       {children}

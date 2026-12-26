@@ -45,7 +45,7 @@ function renderInlineMarkdown(text) {
   return text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((seg, i) => {
     if (seg.startsWith('**') && seg.endsWith('**') && seg.length > 4) {
       return (
-        <strong key={i} className="font-semibold text-[#0F172A]">
+        <strong key={i} className="font-semibold text-[#292A27]">
           {seg.slice(2, -2)}
         </strong>
       )
@@ -284,7 +284,7 @@ export function CopilotWorkspace({ scope }) {
                     compact
                     icon={Sparkles}
                     title={`Ask your ${scope.toUpperCase()} Copilot anything`}
-                    description="Responses combine your authorised live SQLite data with semantic retrieval from approved NEXORA 90 policy & onboarding documents."
+                    description="Responses combine your authorised live SQLite data with semantic retrieval from approved AV Elevate policy & onboarding documents."
                   />
                   <div className="space-y-2">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -313,7 +313,7 @@ export function CopilotWorkspace({ scope }) {
                     <div
                       className={`max-w-[92%] rounded-2xl px-4 py-3 ${
                         m.sender === 'user'
-                          ? 'bg-[#0F172A] text-white text-xs leading-relaxed'
+                          ? 'bg-[#292A27] text-[#FBFAF6] text-xs leading-relaxed'
                           : 'border border-slate-200 bg-slate-50/70'
                       }`}
                     >
@@ -342,7 +342,7 @@ export function CopilotWorkspace({ scope }) {
                                   <span
                                     key={idx}
                                     title={`${c.source_path} (similarity: ${c.score})`}
-                                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-600"
+                                    className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-[#FBFAF6] px-2 py-0.5 text-[10px] font-medium text-slate-600"
                                   >
                                     {c.doc_name} — {c.section}
                                     <span className="text-slate-400">({Math.round(c.score * 100)}%)</span>
@@ -388,7 +388,7 @@ export function CopilotWorkspace({ scope }) {
                 onChange={(e) => setDraft(e.target.value)}
                 disabled={sending}
                 placeholder={meta.placeholder}
-                className="h-10 flex-1 rounded-lg border border-slate-200 bg-white px-3.5 text-xs text-[#0F172A] focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                className="h-10 flex-1 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3.5 text-xs text-[#292A27] focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
               />
               <Button type="submit" variant="primary" size="md" disabled={sending || !draft.trim()}>
                 <Send className="h-3.5 w-3.5" />
@@ -405,25 +405,25 @@ export function CopilotWorkspace({ scope }) {
             <CardBody className="space-y-2 text-xs">
               {scope === 'employee' && (
                 <>
-                  <div className="flex justify-between"><span className="text-slate-500">Employee</span><span className="font-semibold text-[#0F172A]">{summary.employee}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Role</span><span className="text-[#0F172A]">{summary.designation}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Department</span><span className="text-[#0F172A]">{summary.department}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Phase</span><span className="text-[#0F172A]">{summary.current_phase}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Employee</span><span className="font-semibold text-[#292A27]">{summary.employee}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Role</span><span className="text-[#292A27]">{summary.designation}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Department</span><span className="text-[#292A27]">{summary.department}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Phase</span><span className="text-[#292A27]">{summary.current_phase}</span></div>
                   <div className="flex justify-between"><span className="text-slate-500">Progress</span><span className="font-semibold text-blue-700">{summary.progress_percent}%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Pending Tasks</span><span className="text-[#0F172A]">{summary.pending_tasks?.length ?? 0}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Pending Tasks</span><span className="text-[#292A27]">{summary.pending_tasks?.length ?? 0}</span></div>
                 </>
               )}
               {scope === 'manager' && (
                 <>
-                  <div className="flex justify-between"><span className="text-slate-500">Manager</span><span className="font-semibold text-[#0F172A]">{summary.manager}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Manager</span><span className="font-semibold text-[#292A27]">{summary.manager}</span></div>
                   <div className="flex justify-between"><span className="text-slate-500">Assigned Team</span><span className="font-semibold text-violet-700">{summary.stats?.assigned_employees ?? 0} joiners</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Avg Progress</span><span className="text-[#0F172A]">{summary.stats?.avg_progress ?? 0}%</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Avg Progress</span><span className="text-[#292A27]">{summary.stats?.avg_progress ?? 0}%</span></div>
                   <div className="flex justify-between"><span className="text-slate-500">Manager Pending</span><span className="text-amber-700 font-medium">{summary.stats?.pending_manager_tasks ?? 0}</span></div>
                   <div className="pt-2 border-t border-slate-100 space-y-1">
                     {(summary.assigned_team || []).map((t) => (
                       <div key={t.name} className="flex justify-between text-[11px]">
                         <span className="text-slate-700">{t.name}</span>
-                        <span className="font-medium text-[#0F172A]">{t.progress_percent}%</span>
+                        <span className="font-medium text-[#292A27]">{t.progress_percent}%</span>
                       </div>
                     ))}
                   </div>
@@ -431,7 +431,7 @@ export function CopilotWorkspace({ scope }) {
               )}
               {scope === 'hr' && (
                 <>
-                  <div className="flex justify-between"><span className="text-slate-500">Active Joiners</span><span className="font-semibold text-[#0F172A]">{summary.stats?.total_joiners ?? 0}</span></div>
+                  <div className="flex justify-between"><span className="text-slate-500">Active Joiners</span><span className="font-semibold text-[#292A27]">{summary.stats?.total_joiners ?? 0}</span></div>
                   <div className="flex justify-between"><span className="text-slate-500">Overall Completion</span><span className="font-semibold text-teal-700">{summary.stats?.overall_completion ?? 0}%</span></div>
                   <div className="flex justify-between"><span className="text-slate-500">Health Alerts</span><span className="text-amber-700 font-medium">{summary.health_alerts?.length ?? 0}</span></div>
                   <div className="flex justify-between"><span className="text-slate-500">Feedback</span><span className="text-teal-700">Anonymised</span></div>
@@ -439,7 +439,7 @@ export function CopilotWorkspace({ scope }) {
                     {(summary.department_analytics || []).map((d) => (
                       <div key={d.department} className="flex justify-between text-[11px]">
                         <span className="text-slate-700">{d.department}</span>
-                        <span className="font-medium text-[#0F172A]">{d.avg_completion}%</span>
+                        <span className="font-medium text-[#292A27]">{d.avg_completion}%</span>
                       </div>
                     ))}
                   </div>

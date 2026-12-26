@@ -106,7 +106,7 @@ export function ManagerDashboard() {
                 {team.map((emp) => (
                   <tr key={emp.employee_id} className="hover:bg-slate-50/70 transition-colors">
                     <td className="py-3.5 pr-4">
-                      <p className="font-semibold text-[#0F172A]">{emp.full_name}</p>
+                      <p className="font-semibold text-[#292A27]">{emp.full_name}</p>
                       <p className="text-[11px] text-slate-500">{emp.designation}</p>
                     </td>
                     <td className="py-3.5 pr-4"><Badge variant="neutral">{emp.current_phase_label}</Badge></td>
@@ -149,7 +149,7 @@ export function ManagerDashboard() {
               nudges.slice(0, 3).map((n) => (
                 <div key={n.id} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#0F172A]">{n.title}</p>
+                    <p className="text-xs font-semibold text-[#292A27]">{n.title}</p>
                     <Badge variant={n.status === 'resolved' ? 'teal' : n.severity === 'high' ? 'rose' : 'amber'}>
                       {n.status === 'resolved' ? 'RESOLVED' : n.owner_type.toUpperCase()}
                     </Badge>
@@ -170,7 +170,7 @@ export function ManagerDashboard() {
               interventions.slice(0, 3).map((i) => (
                 <div key={i.id} className="rounded-lg border border-violet-100 bg-violet-50/40 p-3 space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#0F172A]">{i.problem_summary}</p>
+                    <p className="text-xs font-semibold text-[#292A27]">{i.problem_summary}</p>
                     <Badge variant={i.status === 'awaiting_approval' ? 'amber' : i.status === 'resolved' ? 'teal' : 'violet'}>
                       {i.status.replace('_', ' ').toUpperCase()}
                     </Badge>
@@ -189,7 +189,7 @@ export function ManagerDashboard() {
               {upcoming_milestones.map((m) => (
                 <div key={`${m.employee_id}-${m.id}`} className="flex items-center justify-between gap-2 text-xs">
                   <div className="min-w-0">
-                    <p className="font-medium text-[#0F172A] truncate">{m.employee_name}</p>
+                    <p className="font-medium text-[#292A27] truncate">{m.employee_name}</p>
                     <p className="text-[11px] text-slate-500 truncate">{m.title}</p>
                   </div>
                   <Badge variant="neutral">Day {m.target_day}</Badge>
@@ -206,7 +206,7 @@ export function ManagerDashboard() {
               ) : (
                 recent_updates.slice(0, 4).map((u) => (
                   <div key={u.task_id} className="text-xs">
-                    <span className="font-medium text-[#0F172A]">{u.employee_name}: </span>
+                    <span className="font-medium text-[#292A27]">{u.employee_name}: </span>
                     <span className="text-slate-600">{u.title}</span>
                   </div>
                 ))

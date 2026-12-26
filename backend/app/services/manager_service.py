@@ -72,11 +72,15 @@ def _get_manager(db: Session, manager_id: int) -> User:
 
 def _get_assigned_profiles(db: Session, manager_id: int) -> list[OnboardingProfile]:
     _get_manager(db, manager_id)
-    return db.scalars(
-        select(OnboardingProfile)
-        .where(OnboardingProfile.manager_id == manager_id)
-        .order_by(OnboardingProfile.id)
-    ).all()
+    return [
+        p
+        for p in db.scalars(
+            select(OnboardingProfile)
+            .where(OnboardingProfile.manager_id == manager_id)
+            .order_by(OnboardingProfile.id)
+        ).all()
+        if p.employee and p.employee.account_status != "archived"
+    ]
 
 
 def _assert_assigned(db: Session, manager_id: int, employee_id: int) -> OnboardingProfile:

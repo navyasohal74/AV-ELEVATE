@@ -97,15 +97,15 @@ export function ManagerNudgesPage() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white p-1">
-          <button type="button" onClick={() => setShowResolved(false)} className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${!showResolved ? 'bg-[#0F172A] text-white' : 'text-slate-600'}`}>
+        <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#FBFAF6] p-1">
+          <button type="button" onClick={() => setShowResolved(false)} className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${!showResolved ? 'bg-[#292A27] text-[#FBFAF6]' : 'text-slate-600'}`}>
             Active ({summary.total_active ?? 0})
           </button>
-          <button type="button" onClick={() => setShowResolved(true)} className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${showResolved ? 'bg-[#0F172A] text-white' : 'text-slate-600'}`}>
+          <button type="button" onClick={() => setShowResolved(true)} className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${showResolved ? 'bg-[#292A27] text-[#FBFAF6]' : 'text-slate-600'}`}>
             Resolved ({summary.resolved ?? 0})
           </button>
         </div>
-        <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+        <select value={severityFilter} onChange={(e) => setSeverityFilter(e.target.value)} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
           <option value="all">All Severities</option>
           <option value="critical">Critical</option>
           <option value="high">High</option>
@@ -129,14 +129,14 @@ export function ManagerNudgesPage() {
                       <Badge variant="violet">Owner: {n.owner_type.toUpperCase()} ({n.responsible_owner_name || 'TBD'})</Badge>
                       <span className="text-[11px] font-mono text-slate-400">{n.rule_id}</span>
                     </div>
-                    <h3 className="text-sm font-semibold text-[#0F172A]">{n.title}</h3>
+                    <h3 className="text-sm font-semibold text-[#292A27]">{n.title}</h3>
                     <p className="text-xs text-slate-600">{n.message}</p>
                     {n.recommended_action && (
                       <p className="text-xs text-violet-800 font-medium">Recommended: {n.recommended_action}</p>
                     )}
                     {n.evidence?.length > 0 && (
                       <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                        <span className="font-semibold text-[#0F172A]">Evidence: </span>
+                        <span className="font-semibold text-[#292A27]">Evidence: </span>
                         {n.evidence.join(' · ')}
                       </div>
                     )}
@@ -172,9 +172,9 @@ export function ManagerNudgesPage() {
 
       {auditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-xl">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#0F172A]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">
@@ -184,7 +184,7 @@ export function ManagerNudgesPage() {
                 auditModal.history.map((h) => (
                   <div key={h.id} className="py-2.5 text-xs space-y-0.5">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#0F172A]">{h.from_status || 'INIT'} → {h.to_status.toUpperCase()}</span>
+                      <span className="font-semibold text-[#292A27]">{h.from_status || 'INIT'} → {h.to_status.toUpperCase()}</span>
                       <span className="text-[10px] text-slate-400">{new Date(h.created_at).toLocaleString()}</span>
                     </div>
                     <p className="text-slate-600">{h.actor_name} ({h.actor_role}) — {h.note}</p>

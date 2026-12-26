@@ -1,4 +1,11 @@
-# NEXORA 90 — Security & Privacy Guide
+# AV Elevate (by AceVector) — Security & Privacy Guide
+
+## Invite-Only Employee Lifecycle & Account Activation
+- **No public signup:** Only authenticated HR users (`require_hr`) can call `POST /api/v1/hr/management/employees`. Roles (`employee`) and creator IDs (`created_by_id`) are assigned strictly server-side.
+- **One-time activation tokens:** Generated with `secrets.token_urlsafe(32)`; only the **SHA-256 hex hash** is persisted in `activation_tokens`. Raw tokens are never stored, logged, or returned in directory/detail API responses.
+- **Expiration & revocation:** Tokens expire after `ACTIVATION_TOKEN_EXPIRE_HOURS` (default 48h), are invalidated immediately upon activation (`used_at`), and are revoked when reissued or when an account is deactivated.
+- **Email honesty:** If SMTP is unset, `email_service.py` explicitly returns `sent: false` — never pretends an email was dispatched. Development-only one-time links are suppressed when `APP_ENV=production` or SMTP succeeds.
+- **Inactive account blocking:** `pending_activation` and `deactivated` users cannot log in (`401`).
 
 > Note: This document reflects an internal code and API security review completed in Phase 8. It is **not** an external penetration test.
 

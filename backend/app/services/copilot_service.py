@@ -75,7 +75,7 @@ BASE_SECURITY_RULES = (
     "Do NOT invent company policies, numbers, dates, historical trends, or citations.\n"
     "3. When citing policy or guide facts, reference them inline as [Document Name — Section].\n"
     "4. If the provided context and approved knowledge base do not contain a reliable answer, "
-    "state clearly: \"I cannot find a reliable answer to that in the approved NEXORA 90 knowledge base "
+    "state clearly: \"I cannot find a reliable answer to that in the approved AV Elevate knowledge base "
     "or your authorised records.\" Do NOT guess.\n"
     "5. Keep answers concise, structured, practical, and clearly distinguish Verified Facts from Recommendations.\n"
 )
@@ -149,7 +149,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
             ],
         }
         system = (
-            "You are the NEXORA 90 Employee Onboarding Copilot helping "
+            "You are the AV Elevate (by AceVector) Employee Onboarding Copilot helping "
             f"{ov['profile']['full_name']} ({ov['profile']['designation']}, {ov['profile']['department']}).\n"
             + BASE_SECURITY_RULES
             + "6. Only discuss this authenticated employee's own data and approved company policies. "
@@ -221,7 +221,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
             ],
         }
         system = (
-            f"You are the NEXORA 90 Hiring Manager Copilot supporting {ov['manager']['full_name']}.\n"
+            f"You are the AV Elevate (by AceVector) Hiring Manager Copilot supporting {ov['manager']['full_name']}.\n"
             + BASE_SECURITY_RULES
             + "6. Only discuss employees listed inside <live_database_context>.assigned_team. "
             "If asked about an employee not in that list, refuse clearly stating they are outside your assigned team.\n"
@@ -296,7 +296,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
         "historical_trends_available": False,
     }
     system = (
-        "You are the NEXORA 90 HR Intelligence Copilot.\n"
+        "You are the AV Elevate (by AceVector) HR Intelligence Copilot.\n"
         + BASE_SECURITY_RULES
         + "6. Never reveal individual confidential feedback authors and never fabricate historical trends "
         "(historical_trends_available is false).\n"

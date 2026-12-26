@@ -126,7 +126,7 @@ export function OnboardingJourneyPage() {
                     className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs"
                   >
                     <Award className={`h-3.5 w-3.5 ${m.status === 'completed' ? 'text-teal-600' : 'text-violet-600'}`} />
-                    <span className="font-medium text-[#0F172A]">{m.title}</span>
+                    <span className="font-medium text-[#292A27]">{m.title}</span>
                     <span className="text-slate-400">Day {m.target_day}</span>
                     <Badge variant={m.status === 'completed' ? 'teal' : m.status === 'in_progress' ? 'blue' : 'neutral'}>
                       {m.status_label}
@@ -137,7 +137,7 @@ export function OnboardingJourneyPage() {
             )}
 
             {/* Task List */}
-            <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+            <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-[#FBFAF6]">
               {phase.tasks.map((task) => {
                 const isExpanded = !!expandedWhy[task.id]
                 return (
@@ -150,7 +150,7 @@ export function OnboardingJourneyPage() {
                           ) : (
                             <Clock className="h-4 w-4 shrink-0 text-slate-400" />
                           )}
-                          <span className="text-sm font-semibold text-[#0F172A]">{task.title}</span>
+                          <span className="text-sm font-semibold text-[#292A27]">{task.title}</span>
                           {task.owner_type !== 'employee' && (
                             <Badge variant="violet">
                               <Lock className="h-2.5 w-2.5" />
@@ -202,7 +202,7 @@ export function OnboardingJourneyPage() {
                                 ? 'border-teal-200 bg-teal-50 text-teal-800'
                                 : task.status === 'in_progress'
                                   ? 'border-blue-200 bg-blue-50 text-blue-800'
-                                  : 'border-slate-200 bg-white text-slate-700'
+                                  : 'border-slate-200 bg-[#FBFAF6] text-slate-700'
                             }`}
                           >
                             <option value="pending">NOT STARTED</option>

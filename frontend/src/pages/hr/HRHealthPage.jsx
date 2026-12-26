@@ -58,7 +58,7 @@ export function HRHealthPage() {
               <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-[#0F172A]">{a.employee_name}</span>
+                    <span className="text-sm font-semibold text-[#292A27]">{a.employee_name}</span>
                     <Badge variant="neutral">{a.department}</Badge>
                     <Badge variant="blue">{a.category}</Badge>
                     <Badge variant="violet">Owner: {a.owner_type.toUpperCase()}</Badge>
@@ -66,7 +66,7 @@ export function HRHealthPage() {
                   <Badge variant={a.severity === 'high' ? 'rose' : 'amber'}>{a.severity.toUpperCase()}</Badge>
                 </div>
                 <p className="text-xs text-slate-700">{a.summary}</p>
-                <div className="rounded-lg bg-white border border-slate-100 p-2.5">
+                <div className="rounded-lg bg-[#FBFAF6] border border-slate-100 p-2.5">
                   <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Supporting Evidence</p>
                   <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-600">
                     {a.evidence.map((ev, i) => <li key={i}>{ev}</li>)}
@@ -90,15 +90,15 @@ export function HRHealthPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-xl border border-slate-200 p-4">
               <p className="text-xs text-slate-500">Total Responses</p>
-              <p className="mt-1 font-display text-2xl font-bold text-[#0F172A]">{feedback?.total_responses ?? 0}</p>
+              <p className="mt-1 font-sans text-2xl font-bold text-[#292A27]">{feedback?.total_responses ?? 0}</p>
             </div>
             <div className="rounded-xl border border-slate-200 p-4">
               <p className="text-xs text-slate-500">Avg Satisfaction</p>
-              <p className="mt-1 font-display text-2xl font-bold text-teal-700">{feedback?.avg_satisfaction ?? '—'}</p>
+              <p className="mt-1 font-sans text-2xl font-bold text-teal-700">{feedback?.avg_satisfaction ?? '—'}</p>
             </div>
             <div className="rounded-xl border border-slate-200 p-4">
               <p className="text-xs text-slate-500">Avg Role Clarity</p>
-              <p className="mt-1 font-display text-2xl font-bold text-blue-700">{feedback?.avg_clarity ?? '—'}</p>
+              <p className="mt-1 font-sans text-2xl font-bold text-blue-700">{feedback?.avg_clarity ?? '—'}</p>
             </div>
           </div>
 
@@ -107,7 +107,7 @@ export function HRHealthPage() {
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-[#0F172A]">By Category</p>
+                <p className="text-xs font-semibold text-[#292A27]">By Category</p>
                 {feedback.by_category.map((c) => (
                   <div key={c.category} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
                     <span className="font-medium uppercase">{c.category}</span>
@@ -116,7 +116,7 @@ export function HRHealthPage() {
                 ))}
               </div>
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-[#0F172A]">Recent Anonymous Comments</p>
+                <p className="text-xs font-semibold text-[#292A27]">Recent Anonymous Comments</p>
                 {feedback.recent_anonymous.map((r) => (
                   <div key={r.id} className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs space-y-0.5">
                     <div className="flex justify-between text-[11px] text-slate-500">

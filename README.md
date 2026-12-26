@@ -1,8 +1,8 @@
-# NEXORA 90
+# AV Elevate — by AceVector
 
-**Understand People. Detect Friction. Enable Growth.**
+**Intelligent Onboarding. Meaningful Growth.**
 
-NEXORA 90 is an AI-native employee onboarding and experience intelligence platform covering the complete 90-day onboarding journey (`Pre-Joining`, `Day 1–30`, and `Day 30–90`). Instead of acting as a static HR checklist or generic chatbot, it unifies live database workflows, explainable friction detection, human-in-the-loop agentic interventions, privacy-preserving organisational memory, and role-scoped Gemini + FAISS RAG copilots.
+AV Elevate is AceVector's AI-powered employee onboarding and experience intelligence platform covering the complete 90-day onboarding journey (`Pre-Joining`, `Day 1–30`, and `Day 30–90`). Instead of acting as a static HR checklist or generic chatbot, it unifies HR-driven invite-only employee lifecycle management, live database workflows, explainable friction detection, human-in-the-loop agentic interventions, privacy-preserving organisational memory, and role-scoped Gemini + FAISS RAG copilots.
 
 ---
 
@@ -41,6 +41,7 @@ Conventional onboarding tools scatter tasks across spreadsheets, emails, and pol
 
 ### 3. HR Intelligence Dashboard (`/hr`)
 - Organisation-wide overview, searchable/sortable employee directory, and read-only journey inspection.
+- **Employee Management (`/hr/management`):** Invite-only employee directory (with activation status & joining date), Add Employee form (auto-generates 20 tasks across 3 phases, 5 milestones, 5 document slots, learning assignments, buddy intro, and Smart Nudges), and Employee Details (edit permitted fields, deactivate/reactivate, reissue one-time invite). No public signup exists.
 - People Analytics (Recharts) for department completion, phase completion, task status distribution, and employee progress comparison.
 - Onboarding Health monitoring with transparent rule-based evidence and confidential feedback summaries (`n < 2` department suppression).
 - Friction & Nudges management, manual evaluation trigger, scheduler controls, and severity/blocker breakdowns.
@@ -52,7 +53,7 @@ Conventional onboarding tools scatter tasks across spreadsheets, emails, and pol
 
 ## Architecture & Core Intelligence Engines
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for system diagrams and module maps.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/API.md](docs/API.md) for system diagrams, API endpoints, and module maps.
 
 1. **Authentication & Strict RBAC** — Argon2id password hashing + HS256 JWT (`PyJWT`), `/api/v1/auth/{login,me,logout}`, and server-side ownership checks on every endpoint.
 2. **Gemini API + FAISS RAG Copilot** — Official `google-genai` SDK (`gemini-3.1-flash-lite` chat + `gemini-embedding-001` 3072-dim embeddings) paired with local `faiss-cpu` vector search over 7 markdown knowledge base documents (`16` approved DB/KB docs indexed without duplicates into `backend/vector_store/`).
@@ -147,6 +148,8 @@ All variables are templated in [`backend/.env.example`](backend/.env.example):
 - `GEMINI_API_KEY`, `GEMINI_CHAT_MODEL` (`gemini-3.1-flash-lite`), `GEMINI_EMBEDDING_MODEL` (`gemini-embedding-001`), `GEMINI_TIMEOUT_SECONDS`
 - `KNOWLEDGE_BASE_DIR`, `VECTOR_INDEX_DIR`
 - `NUDGE_EVALUATOR_ENABLED`, `NUDGE_EVALUATOR_INTERVAL_SECONDS`
+- `FRONTEND_BASE_URL`, `ACTIVATION_TOKEN_EXPIRE_HOURS`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`, `SMTP_USE_TLS` *(optional — when unset, no email is sent and HR receives an explicit development-only one-time activation link)*
 
 Frontend optionally accepts `VITE_API_BASE_URL` (defaults to `/api/v1` proxied by Vite). Never place secrets in frontend env vars.
 

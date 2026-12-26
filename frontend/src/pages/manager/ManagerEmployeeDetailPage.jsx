@@ -208,14 +208,14 @@ export function ManagerEmployeeDetailPage() {
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">{phase.label} ({phase.completed_tasks}/{phase.total_tasks})</h4>
                 <span className="text-xs text-slate-400">{phase.progress_percent}%</span>
               </div>
-              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-[#FBFAF6]">
                 {phase.tasks.map((task) => {
                   const isManagerOwned = task.owner_type === 'manager'
                   return (
                     <div key={task.id} className={`flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between ${isManagerOwned ? 'bg-violet-50/30' : ''}`}>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-semibold text-[#0F172A]">{task.title}</span>
+                          <span className="text-xs font-semibold text-[#292A27]">{task.title}</span>
                           <Badge variant={isManagerOwned ? 'violet' : 'neutral'}>
                             {!isManagerOwned && <Lock className="h-2.5 w-2.5" />}
                             {task.owner_type.toUpperCase()}
@@ -231,7 +231,7 @@ export function ManagerEmployeeDetailPage() {
                           aria-label={`Manager status for ${task.title}`}
                           value={task.status}
                           onChange={(e) => handleTaskUpdate(task.id, e.target.value)}
-                          className="h-8 rounded-lg border border-violet-300 bg-white px-2.5 text-xs font-medium text-violet-900 cursor-pointer"
+                          className="h-8 rounded-lg border border-violet-300 bg-[#FBFAF6] px-2.5 text-xs font-medium text-violet-900 cursor-pointer"
                         >
                           <option value="pending">NOT STARTED</option>
                           <option value="in_progress">IN PROGRESS</option>
@@ -270,7 +270,7 @@ export function ManagerEmployeeDetailPage() {
               {development.goals.map((g) => (
                 <div key={g.id} className="rounded-lg border border-slate-200 p-3 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-[#0F172A]">{g.title}</span>
+                    <span className="text-xs font-semibold text-[#292A27]">{g.title}</span>
                     <Badge variant={g.status === 'completed' ? 'teal' : 'neutral'}>{g.progress_percent}%</Badge>
                   </div>
                   <ProgressBar value={g.progress_percent} tone="blue" height="h-1.5" />
@@ -286,11 +286,11 @@ export function ManagerEmployeeDetailPage() {
             <CardHeader icon={UserCheck} iconTone="teal" title="Buddy Coordination" subtitle="Assign or update onboarding buddy." />
             <CardBody className="space-y-3">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-slate-600">Current buddy: <strong className="text-[#0F172A]">{buddy?.full_name || 'Unassigned'}</strong></span>
+                <span className="text-xs text-slate-600">Current buddy: <strong className="text-[#292A27]">{buddy?.full_name || 'Unassigned'}</strong></span>
                 <select
                   value={buddy?.id || ''}
                   onChange={(e) => handleAssignBuddy(e.target.value)}
-                  className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs"
+                  className="h-8 rounded-lg border border-slate-200 bg-[#FBFAF6] px-2.5 text-xs"
                 >
                   <option value="" disabled>Select buddy…</option>
                   {candidates.filter((c) => c.id !== profile.id).map((c) => (
@@ -313,13 +313,13 @@ export function ManagerEmployeeDetailPage() {
                 {shadowing_sessions.map((s) => (
                   <div key={s.id} className="flex items-center justify-between gap-2 py-2 text-xs">
                     <div className="min-w-0">
-                      <p className="font-medium text-[#0F172A] truncate">{s.topic}</p>
+                      <p className="font-medium text-[#292A27] truncate">{s.topic}</p>
                       <p className="text-[11px] text-slate-500">{s.mentor_name}</p>
                     </div>
                     <select
                       value={s.status}
                       onChange={(e) => handleShadowStatus(s.id, e.target.value)}
-                      className="h-7 rounded border border-slate-200 bg-white px-2 text-[11px]"
+                      className="h-7 rounded border border-slate-200 bg-[#FBFAF6] px-2 text-[11px]"
                     >
                       <option value="pending">Pending</option>
                       <option value="in_progress">In Progress</option>
@@ -339,11 +339,11 @@ export function ManagerEmployeeDetailPage() {
         <CardBody className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <form onSubmit={handleAddObservation} className="space-y-3">
             <div className="flex gap-3">
-              <select value={obsType} onChange={(e) => setObsType(e.target.value)} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+              <select value={obsType} onChange={(e) => setObsType(e.target.value)} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
                 <option value="day_30">30-Day Observation</option>
                 <option value="day_90">90-Day Review Note</option>
               </select>
-              <select value={obsRating} onChange={(e) => setObsRating(Number(e.target.value))} className="h-9 rounded-lg border border-slate-200 bg-white px-3 text-xs">
+              <select value={obsRating} onChange={(e) => setObsRating(Number(e.target.value))} className="h-9 rounded-lg border border-slate-200 bg-[#FBFAF6] px-3 text-xs">
                 {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>Rating: {n}/5</option>)}
               </select>
             </div>
@@ -366,7 +366,7 @@ export function ManagerEmployeeDetailPage() {
                 <div key={r.id} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-xs space-y-1">
                   <div className="flex items-center justify-between">
                     <Badge variant="blue">{r.review_type.toUpperCase()}</Badge>
-                    {r.rating && <span className="font-semibold text-[#0F172A]">{r.rating}/5</span>}
+                    {r.rating && <span className="font-semibold text-[#292A27]">{r.rating}/5</span>}
                   </div>
                   <p className="text-slate-700">{r.summary}</p>
                 </div>

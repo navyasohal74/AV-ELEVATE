@@ -68,18 +68,18 @@ export function EmployeeNotificationsPage() {
         <MetricCard label="Resolved History" value={data?.counts?.resolved ?? 0} icon={CheckCircle2} tone="teal" />
       </div>
 
-      <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white p-1 w-fit">
+      <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-[#FBFAF6] p-1 w-fit">
         <button
           type="button"
           onClick={() => setTab('active')}
-          className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'active' ? 'bg-[#0F172A] text-white' : 'text-slate-600'}`}
+          className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'active' ? 'bg-[#292A27] text-[#FBFAF6]' : 'text-slate-600'}`}
         >
           Active ({active.length})
         </button>
         <button
           type="button"
           onClick={() => setTab('history')}
-          className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'history' ? 'bg-[#0F172A] text-white' : 'text-slate-600'}`}
+          className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'history' ? 'bg-[#292A27] text-[#FBFAF6]' : 'text-slate-600'}`}
         >
           Resolved History ({history.length})
         </button>
@@ -98,7 +98,7 @@ export function EmployeeNotificationsPage() {
                     <Badge variant="neutral">{n.status.replace('_', ' ').toUpperCase()}</Badge>
                     <span className="text-[11px] font-mono text-slate-400">{n.rule_id}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-[#0F172A]">{n.title}</h3>
+                  <h3 className="text-sm font-semibold text-[#292A27]">{n.title}</h3>
                   <p className="text-xs text-slate-600">{n.message}</p>
                   {n.recommended_action && (
                     <p className="text-xs text-blue-700 font-medium">Next step: {n.recommended_action}</p>

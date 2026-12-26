@@ -1,4 +1,6 @@
-# NEXORA 90 — System Architecture
+# AV Elevate (by AceVector) — System Architecture
+
+> Note: Internal database tables, Python package paths, and `/api/v1` prefixes remain stable for backwards compatibility.
 
 ## High-Level Architecture
 

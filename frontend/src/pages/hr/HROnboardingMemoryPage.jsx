@@ -104,10 +104,10 @@ export function HROnboardingMemoryPage() {
           {department_comparisons.map((d) => (
             <div key={d.department} className={`rounded-xl border p-4 space-y-1.5 ${d.suppressed ? 'border-slate-200 bg-slate-50' : 'border-teal-100 bg-teal-50/40'}`}>
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#0F172A]">{d.department}</span>
+                <span className="text-sm font-semibold text-[#292A27]">{d.department}</span>
                 <Badge variant={d.suppressed ? 'neutral' : 'teal'}>n={d.cohort_size}</Badge>
               </div>
-              <p className="font-display text-2xl font-bold text-[#0F172A]">
+              <p className="font-sans text-2xl font-bold text-[#292A27]">
                 {d.suppressed ? 'Suppressed' : `${d.avg_progress}%`}
               </p>
               <p className="text-[11px] text-slate-500">{d.note}</p>
@@ -132,7 +132,7 @@ export function HROnboardingMemoryPage() {
                   </div>
                   <span className="text-xs font-semibold text-slate-500">{t.occurrence_count} record{t.occurrence_count === 1 ? '' : 's'}</span>
                 </div>
-                <h3 className="text-sm font-bold text-[#0F172A]">{t.theme_title}</h3>
+                <h3 className="text-sm font-bold text-[#292A27]">{t.theme_title}</h3>
                 <p className="text-xs text-slate-600">{t.description}</p>
                 <div className="rounded-lg bg-violet-50/50 border border-violet-100 p-3 text-xs text-violet-950">
                   <strong>Recommended Programme Improvement: </strong>{t.recommended_improvement}

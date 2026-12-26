@@ -56,6 +56,14 @@ def _build_directory_row(db: Session, p: OnboardingProfile) -> dict:
     }
 
 
+def _active_profiles(db: Session) -> list[OnboardingProfile]:
+    return [
+        p
+        for p in db.scalars(select(OnboardingProfile)).all()
+        if p.employee and p.employee.account_status != "archived"
+    ]
+
+
 def get_hr_directory(
     db: Session,
     search: str | None = None,
@@ -65,7 +73,7 @@ def get_hr_directory(
     sort_by: str = "full_name",
     sort_dir: str = "asc",
 ) -> list[dict]:
-    profiles = db.scalars(select(OnboardingProfile)).all()
+    profiles = _active_profiles(db)
     rows = [_build_directory_row(db, p) for p in profiles]
 
     if search:
@@ -88,8 +96,9 @@ def get_hr_directory(
 
 
 def get_hr_analytics(db: Session) -> dict:
-    profiles = db.scalars(select(OnboardingProfile)).all()
-    all_tasks = db.scalars(select(OnboardingTask)).all()
+    profiles = _active_profiles(db)
+    active_p_ids = {p.id for p in profiles}
+    all_tasks = [t for t in db.scalars(select(OnboardingTask)).all() if t.profile_id in active_p_ids]
 
     dept_buckets: dict[str, list[int]] = defaultdict(list)
     for p in profiles:
@@ -152,7 +161,7 @@ def get_hr_analytics(db: Session) -> dict:
 
 def get_hr_health_indicators(db: Session) -> dict:
     """Transparent rule-based health monitoring showing underlying evidence behind every alert."""
-    profiles = db.scalars(select(OnboardingProfile)).all()
+    profiles = _active_profiles(db)
     today = date.today()
     alerts: list[dict] = []
 
@@ -281,7 +290,7 @@ def get_hr_feedback_summary(db: Session) -> dict:
     # Also check total cohort size per department to prevent re-identification
     min_cohort = 2
     dept_headcount: dict[str, int] = defaultdict(int)
-    for p in db.scalars(select(OnboardingProfile)).all():
+    for p in _active_profiles(db):
         if p.employee and p.employee.department:
             dept_headcount[p.employee.department.name] += 1
 
@@ -312,7 +321,10 @@ def get_hr_feedback_summary(db: Session) -> dict:
     recent_anonymous = []
     for r in records[:10]:
         dept_name = users[r.employee_id].department.name if r.employee_id in users and users[r.employee_id].department else "Unknown"
-        suppressed = dept_headcount.get(dept_name, 0) < min_cohort
+        suppressed = (
+            dept_headcount.get(dept_name, 0) < min_cohort
+            or len(dept_unique_employees[dept_name]) < min_cohort
+        )
         recent_anonymous.append(
             {
                 "id": r.id,

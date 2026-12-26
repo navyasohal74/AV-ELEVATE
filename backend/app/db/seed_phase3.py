@@ -1,4 +1,4 @@
-"""Idempotent Phase 3 seed script for NEXORA 90.
+"""Idempotent Phase 3 seed script for AV Elevate (by AceVector).
 
 Preserves all Phase 1 and Phase 2 records and seeds initial rule-based
 SmartNudge and Intervention rows derived directly from the 5 employee scenarios.
@@ -36,7 +36,7 @@ def seed_phase3() -> None:
         profiles = {
             p.employee.full_name: p for p in db.scalars(select(OnboardingProfile)).all()
         }
-        sonal = db.scalar(select(User).where(User.email == "sonal.arora@nexora90.local"))
+        sonal = db.scalar(select(User).where(User.email == "sonal.arora@elevate.local"))
 
         def _find_task(profile: OnboardingProfile, keyword: str) -> OnboardingTask | None:
             return db.scalar(
@@ -184,7 +184,7 @@ def seed_phase3() -> None:
             )
 
         db.commit()
-        print("NEXORA 90 Phase 3 seed completed successfully (rule-based nudges & interventions).")
+        print("AV Elevate Phase 3 seed completed successfully (rule-based nudges & interventions).")
     except Exception:
         db.rollback()
         raise

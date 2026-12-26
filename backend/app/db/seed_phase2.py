@@ -1,4 +1,4 @@
-"""Idempotent Phase 2 seed script for NEXORA 90.
+"""Idempotent Phase 2 seed script for AV Elevate (by AceVector).
 
 Preserves all Phase 1 records (departments, managers, 5 new joiners) and adds:
 - Realistic onboarding buddies & department peers
@@ -55,10 +55,10 @@ def _utcnow() -> datetime:
 def _ensure_buddies(db, departments: dict[str, Department]) -> dict[str, User]:
     """Create onboarding buddies / team peers without touching the 5 new joiners."""
     buddies_spec = [
-        ("Kabir Sharma", "kabir.sharma@nexora90.local", "Senior Software Engineer", "Technology"),
-        ("Ananya Nair", "ananya.nair@nexora90.local", "Senior Product Engineer", "Technology"),
-        ("Neha Verma", "neha.verma@nexora90.local", "People Partner", "HR"),
-        ("Rohan Kulkarni", "rohan.kulkarni@nexora90.local", "Senior Customer Success Manager", "Customer Success"),
+        ("Kabir Sharma", "kabir.sharma@elevate.local", "Senior Software Engineer", "Technology"),
+        ("Ananya Nair", "ananya.nair@elevate.local", "Senior Product Engineer", "Technology"),
+        ("Neha Verma", "neha.verma@elevate.local", "People Partner", "HR"),
+        ("Rohan Kulkarni", "rohan.kulkarni@elevate.local", "Senior Customer Success Manager", "Customer Success"),
     ]
     result: dict[str, User] = {}
     for full_name, email, designation, dept_name in buddies_spec:
@@ -88,7 +88,7 @@ BASE_TASK_BLUEPRINT = [
     (OnboardingPhase.PRE_JOINING, "Joining readiness", "Confirm laptop, work email, and building/remote access readiness.", "setup", OwnerType.HR, False, -1, "Prevents lost productivity on Day 1 due to missing tools or credentials.", 0),
     # Phase 2: Day 1–30 (9 tasks; Go-live readiness tracked as Phase 2 capstone milestone too)
     (OnboardingPhase.DAY_1_30, "Joining essentials", "Complete Day 1 HR induction, payroll setup, and emergency contacts.", "compliance", OwnerType.EMPLOYEE, True, 2, "Completes statutory employment records and benefits enrollment.", 5),
-    (OnboardingPhase.DAY_1_30, "Business orientation", "Attend company mission, vision, values, and operating model session.", "orientation", OwnerType.EMPLOYEE, True, 5, "Connects your daily work to NEXORA 90's customer outcomes and priorities.", 6),
+    (OnboardingPhase.DAY_1_30, "Business orientation", "Attend company mission, vision, values, and operating model session.", "orientation", OwnerType.EMPLOYEE, True, 5, "Connects your daily work to AceVector's customer outcomes and priorities.", 6),
     (OnboardingPhase.DAY_1_30, "Systems setup", "Configure core workplace tools, SSO, Slack/email, and security MFA.", "setup", OwnerType.EMPLOYEE, True, 4, "Unlocks secure access to team documentation, codebases, and workflows.", 6),
     (OnboardingPhase.DAY_1_30, "Team introductions", "Meet immediate teammates and key cross-functional collaborators.", "people", OwnerType.EMPLOYEE, True, 8, "Builds relationships early so asking for context feels effortless.", 6),
     (OnboardingPhase.DAY_1_30, "POSH training", "Complete mandatory Prevention of Sexual Harassment (POSH) training module.", "compliance", OwnerType.EMPLOYEE, True, 12, "Legal compliance requirement and cornerstone of a safe, respectful workplace.", 6),
@@ -101,7 +101,7 @@ BASE_TASK_BLUEPRINT = [
     (OnboardingPhase.DAY_30_90, "Skip-level discussion", "Complete skip-level alignment check-in with department leader.", "alignment", OwnerType.MANAGER, False, 45, "Provides broader strategic context and an independent channel for feedback.", 15),
     (OnboardingPhase.DAY_30_90, "Role alignment discussion", "Review role expectations, technical/functional feedback, and 60–90 day goals.", "alignment", OwnerType.MANAGER, False, 55, "Ensures mutual clarity between strengths, growth areas, and team roadmap.", 15),
     (OnboardingPhase.DAY_30_90, "90-day milestone review", "Complete formal 90-day onboarding milestone review with manager.", "review", OwnerType.MANAGER, False, 85, "Marks completion of onboarding and calibrates ongoing growth plan.", 17),
-    (OnboardingPhase.DAY_30_90, "90-day experience survey", "Submit confidential 90-day onboarding experience survey.", "feedback", OwnerType.EMPLOYEE, True, 90, "Feeds recurring insights into NEXORA 90's Onboarding Memory.", 18),
+    (OnboardingPhase.DAY_30_90, "90-day experience survey", "Submit confidential 90-day onboarding experience survey.", "feedback", OwnerType.EMPLOYEE, True, 90, "Feeds recurring insights into AV Elevate's Onboarding Memory.", 18),
 ]
 
 ROLE_CUSTOM_TITLES = {
@@ -185,7 +185,7 @@ def _seed_learning_resources(db) -> None:
             "is_mandatory": True,
             "summary": "Core behavioural principles, integrity standards, conflict-of-interest guidance, and escalation pathways.",
             "content": (
-                "NEXORA 90 operates on trust, accountability, and mutual respect. Every team member must safeguard "
+                "AV Elevate operates on trust, accountability, and mutual respect. Every team member must safeguard "
                 "confidential company and customer data, avoid undisclosed conflicts of interest, treat colleagues "
                 "and candidates fairly, and escalate concerns promptly through their manager or People Operations. "
                 "Gifts or favours from vendors exceeding INR 2,500 must be declared to Compliance within five business days."
@@ -208,12 +208,12 @@ def _seed_learning_resources(db) -> None:
             "is_mandatory": True,
             "summary": "Mandatory training on preventing workplace harassment, bystander responsibility, and ICC reporting channels.",
             "content": (
-                "Under the Prevention of Sexual Harassment (POSH) policy, NEXORA 90 maintains a zero-tolerance stance "
+                "Under the Prevention of Sexual Harassment (POSH) policy, AV Elevate maintains a zero-tolerance stance "
                 "toward unwelcome verbal, non-verbal, digital, or physical conduct creating a hostile work environment. "
                 "The Internal Complaints Committee (ICC) handles all complaints confidentially and independently. "
-                "Any employee may raise a complaint in writing within three months of an incident via icc@nexora90.local."
+                "Any employee may raise a complaint in writing within three months of an incident via icc@elevate.local."
             ),
-            "question": "Which body handles POSH complaints confidentially at NEXORA 90?",
+            "question": "Which body handles POSH complaints confidentially at AV Elevate?",
             "options": [
                 "The Internal Complaints Committee (ICC)",
                 "The IT Helpdesk",
@@ -236,7 +236,7 @@ def _seed_learning_resources(db) -> None:
                 "from Day 1 upon submitting dependent details in the Document Centre. IT access tickets are resolved within "
                 "one business day through #it-support."
             ),
-            "question": "When is monthly salary disbursed at NEXORA 90?",
+            "question": "When is monthly salary disbursed at AV Elevate?",
             "options": [
                 "The 15th of every month",
                 "The last working day of each month",
@@ -493,7 +493,7 @@ def _seed_employee_details(db, profile: OnboardingProfile, buddies: dict[str, Us
             if owner_type == OwnerType.MANAGER and profile.manager_id:
                 responsible_id = profile.manager_id
             elif owner_type == OwnerType.HR:
-                hr_lead = db.scalar(select(User).where(User.email == "sonal.arora@nexora90.local"))
+                hr_lead = db.scalar(select(User).where(User.email == "sonal.arora@elevate.local"))
                 responsible_id = hr_lead.id if hr_lead else None
 
             dep_id = created_tasks[dep_idx].id if dep_idx is not None else None
@@ -732,7 +732,7 @@ def seed_phase2() -> None:
             _seed_employee_details(db, profile, buddies)
 
         db.commit()
-        print("NEXORA 90 Phase 2 seed completed successfully.")
+        print("AV Elevate Phase 2 seed completed successfully.")
     except Exception:
         db.rollback()
         raise

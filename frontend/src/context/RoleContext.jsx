@@ -6,7 +6,7 @@ import { authService } from '../services/authService'
 const RoleContext = createContext(null)
 
 /**
- * Authenticated session context for NEXORA 90.
+ * Authenticated session context for AV Elevate (by AceVector).
  *
  * Identity, role, and scoped IDs come strictly from the verified FastAPI JWT
  * session (GET /api/v1/auth/me). Arbitrary frontend role switching and preview

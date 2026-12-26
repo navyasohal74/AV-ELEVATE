@@ -50,7 +50,7 @@ export function ManagerTeamPage() {
                     {emp.full_name.split(' ').map((p) => p[0]).join('').slice(0, 2)}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-[#0F172A]">{emp.full_name}</h3>
+                    <h3 className="text-base font-bold text-[#292A27]">{emp.full_name}</h3>
                     <p className="text-xs text-slate-500">{emp.designation} · {emp.department}</p>
                   </div>
                 </div>
@@ -69,7 +69,7 @@ export function ManagerTeamPage() {
 
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="rounded-lg border border-slate-100 bg-slate-50 py-2">
-                  <p className="font-bold text-[#0F172A]">{emp.pending_tasks_count}</p>
+                  <p className="font-bold text-[#292A27]">{emp.pending_tasks_count}</p>
                   <p className="text-[10px] text-slate-500">Pending</p>
                 </div>
                 <div className="rounded-lg border border-slate-100 bg-slate-50 py-2">
@@ -85,7 +85,7 @@ export function ManagerTeamPage() {
               <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
                 <span className="text-slate-500 inline-flex items-center gap-1.5">
                   <Users className="h-3.5 w-3.5" />
-                  Buddy: <strong className="text-[#0F172A]">{emp.buddy?.full_name || 'Unassigned'}</strong>
+                  Buddy: <strong className="text-[#292A27]">{emp.buddy?.full_name || 'Unassigned'}</strong>
                 </span>
                 <Button variant="primary" size="sm" onClick={() => navigate(`/manager/team/${emp.employee_id}`)}>
                   Manage Journey <ArrowRight className="h-3.5 w-3.5" />

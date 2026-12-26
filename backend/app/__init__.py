@@ -1,1 +1,1 @@
-"""NEXORA 90 FastAPI Backend Package."""
+"""AV Elevate (by AceVector) FastAPI Backend Package."""

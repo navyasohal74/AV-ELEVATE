@@ -110,11 +110,11 @@ export function HRDashboard() {
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={analytics.department_analytics} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="department" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} unit="%" />
-                  <Tooltip formatter={(v) => [`${v}%`, 'Avg Completion']} contentStyle={{ borderRadius: '0.5rem', borderColor: '#E2E8F0', fontSize: '12px' }} />
-                  <Bar dataKey="avg_completion" fill="#0D9488" radius={[6, 6, 0, 0]} maxBarSize={52} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" vertical={false} />
+                  <XAxis dataKey="department" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fill: '#77766F', fontSize: 12 }} axisLine={false} tickLine={false} unit="%" />
+                  <Tooltip formatter={(v) => [`${v}%`, 'Avg Completion']} contentStyle={{ borderRadius: '0.5rem', borderColor: '#D8D3C8', fontSize: '12px' }} />
+                  <Bar dataKey="avg_completion" fill="#292A27" radius={[6, 6, 0, 0]} maxBarSize={52} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -127,11 +127,11 @@ export function HRDashboard() {
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={analytics.phase_analytics} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} unit="%" />
-                  <Tooltip formatter={(v) => [`${v}%`, 'Completion']} contentStyle={{ borderRadius: '0.5rem', borderColor: '#E2E8F0', fontSize: '12px' }} />
-                  <Bar dataKey="completion_percent" fill="#2563EB" radius={[6, 6, 0, 0]} maxBarSize={52} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fill: '#77766F', fontSize: 12 }} axisLine={false} tickLine={false} unit="%" />
+                  <Tooltip formatter={(v) => [`${v}%`, 'Completion']} contentStyle={{ borderRadius: '0.5rem', borderColor: '#D8D3C8', fontSize: '12px' }} />
+                  <Bar dataKey="completion_percent" fill="#A47B55" radius={[6, 6, 0, 0]} maxBarSize={52} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -152,7 +152,7 @@ export function HRDashboard() {
             {health_preview.map((alert, idx) => (
               <div key={idx} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0F172A]">{alert.employee_name} — {alert.category}</span>
+                  <span className="text-xs font-semibold text-[#292A27]">{alert.employee_name} — {alert.category}</span>
                   <Badge variant={alert.severity === 'high' ? 'rose' : 'amber'}>{alert.severity.toUpperCase()}</Badge>
                 </div>
                 <p className="text-[11px] text-slate-600">{alert.summary}</p>
@@ -173,7 +173,7 @@ export function HRDashboard() {
             {interventions_preview.map((i) => (
               <div key={i.id} className="rounded-lg border border-violet-100 bg-violet-50/40 p-3 space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-[#0F172A]">{i.problem_summary}</span>
+                  <span className="text-xs font-semibold text-[#292A27]">{i.problem_summary}</span>
                   <Badge variant={i.status === 'awaiting_approval' ? 'amber' : i.status === 'resolved' ? 'teal' : 'violet'}>
                     {i.status.replace('_', ' ').toUpperCase()}
                   </Badge>

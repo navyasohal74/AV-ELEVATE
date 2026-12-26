@@ -16,7 +16,7 @@ import urllib.request
 from pathlib import Path
 from unittest.mock import patch
 
-BACKEND_DIR = Path(r"c:\Users\navya\OneDrive\Desktop\NEXORA-90\backend")
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 UVICORN = str(BACKEND_DIR / ".venv" / "Scripts" / "uvicorn.exe")
 BASE = "http://127.0.0.1:8028/api/v1"
 DEMO_PW = os.getenv("DEMO_PASSWORD")
@@ -139,12 +139,12 @@ def main():
         assert st == 200 and health["phase"] == "v1.0-ga", f"Bad health: {st} {health}"
         print("1. HEALTH v1.0-ga OK:", health)
 
-        dev_tok, dev_id = login("dev.malhotra@nexora90.local")
-        meera_tok, meera_id = login("meera.sethi@nexora90.local")
-        arjun_tok, arjun_id = login("arjun.rao@nexora90.local")
-        aditya_tok, aditya_id = login("aditya.mehra@nexora90.local")
-        rhea_tok, _ = login("rhea.kapoor@nexora90.local")
-        sonal_tok, _ = login("sonal.arora@nexora90.local")
+        dev_tok, dev_id = login("dev.malhotra@elevate.local")
+        meera_tok, meera_id = login("meera.sethi@elevate.local")
+        arjun_tok, arjun_id = login("arjun.rao@elevate.local")
+        aditya_tok, aditya_id = login("aditya.mehra@elevate.local")
+        rhea_tok, _ = login("rhea.kapoor@elevate.local")
+        sonal_tok, _ = login("sonal.arora@elevate.local")
 
         # 2. Deprecated Phase 2 copilot stub returns 410 Gone
         st, stub, _ = req("POST", f"/employee/{dev_id}/copilot/message", {}, token=dev_tok)

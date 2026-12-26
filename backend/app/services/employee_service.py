@@ -879,7 +879,7 @@ def get_feedback_forms_and_history(db: Session, profile: OnboardingProfile) -> d
             "title": "General Onboarding Feedback",
             "description": "Share what is working well and where you encountered friction.",
             "questions": [
-                {"key": "ease_of_settling", "label": "How smooth has your transition into NEXORA 90 felt?"},
+                {"key": "ease_of_settling", "label": "How smooth has your transition into AceVector felt?"},
                 {"key": "friction_area", "label": "Which area needs the most improvement?", "type": "select", "options": ["Systems & Access", "Documentation", "Cross-functional Clarity", "Training Pace", "None so far"]},
             ],
         },
@@ -986,7 +986,7 @@ def get_surveys_payload(db: Session, profile: OnboardingProfile) -> dict:
         {
             "survey_stage": "survey_90",
             "title": "90-Day Experience Survey",
-            "description": "End-of-onboarding reflection powering continuous improvements in NEXORA 90's Onboarding Memory.",
+            "description": "End-of-onboarding reflection powering continuous improvements in AV Elevate's Onboarding Memory.",
             "unlock_day": 60,
             "days_elapsed": days_elapsed,
             "completed": "survey_90" in submissions,

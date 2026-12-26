@@ -96,11 +96,11 @@ export function EmployeeDashboard() {
       />
 
       {profile.scenario_summary && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-blue-900">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-blue-500" />
-            <span className="font-medium">Current Focus:</span>
-            <span>{profile.scenario_summary}</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DECAB5] bg-[#F4ECE3] px-4 py-3 text-[13px] text-[#292A27]">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#A47B55]" />
+            <span className="font-semibold">Current Focus:</span>
+            <span className="text-[#4D4C46]">{profile.scenario_summary}</span>
           </div>
           {profile.manager_feedback_pending && (
             <Badge variant="amber">Manager feedback pending ({profile.manager?.full_name})</Badge>
@@ -160,18 +160,18 @@ export function EmployeeDashboard() {
                 key={phase.phase}
                 type="button"
                 onClick={() => navigate('/employee/timeline')}
-                className="text-left rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3 hover:border-blue-200 hover:bg-white transition-colors cursor-pointer"
+                className="text-left rounded-xl border border-[#D8D3C8] bg-[#F7F6F1] p-4 space-y-3 hover:border-[#A47B55]/60 hover:bg-[#FBFAF6] transition-colors cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-[#0F172A]">{phase.label}</span>
-                  <Badge variant={phase.progress_percent === 100 ? 'teal' : 'neutral'}>
+                  <span className="text-[14px] font-semibold text-[#292A27]">{phase.label}</span>
+                  <Badge variant={phase.progress_percent === 100 ? 'teal' : 'neutral'} className="font-mono text-[11px]">
                     {phase.completed_tasks}/{phase.total_tasks}
                   </Badge>
                 </div>
-                <p className="text-xs text-slate-500">{phase.window}</p>
+                <p className="text-xs text-[#77766F]">{phase.window}</p>
                 <ProgressBar
                   value={phase.progress_percent}
-                  tone={phase.progress_percent === 100 ? 'teal' : 'blue'}
+                  tone={phase.progress_percent === 100 ? 'teal' : 'saddle'}
                   height="h-2"
                   label="Phase completion"
                 />
@@ -205,7 +205,7 @@ export function EmployeeDashboard() {
                   <div key={task.id} className="flex items-start justify-between gap-4 py-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-medium text-[#0F172A]">{task.title}</span>
+                        <span className="text-sm font-medium text-[#292A27]">{task.title}</span>
                         <Badge variant={task.status === 'in_progress' ? 'blue' : 'neutral'}>
                           {task.status_label}
                         </Badge>
@@ -239,7 +239,7 @@ export function EmployeeDashboard() {
                   <div key={task.id} className="flex items-center justify-between gap-3 py-2.5">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-600" />
-                      <span className="text-xs font-medium text-[#0F172A] truncate">{task.title}</span>
+                      <span className="text-xs font-medium text-[#292A27] truncate">{task.title}</span>
                     </div>
                     <span className="shrink-0 text-[11px] text-slate-400">
                       {formatDate(task.completed_at)}
@@ -265,7 +265,7 @@ export function EmployeeDashboard() {
               {recommendations.map((rec, i) => (
                 <div key={i} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-2">
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#0F172A]">{rec.title}</p>
+                    <p className="text-xs font-semibold text-[#292A27]">{rec.title}</p>
                     <Badge variant={rec.priority === 'high' ? 'amber' : 'neutral'}>
                       {rec.priority}
                     </Badge>
@@ -299,11 +299,11 @@ export function EmployeeDashboard() {
             <CardBody className="space-y-3">
               {profile.manager && (
                 <div className="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F172A] text-xs font-semibold text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#292A27] text-xs font-semibold text-[#FBFAF6]">
                     {profile.manager.full_name.split(' ').map((p) => p[0]).join('').slice(0, 2)}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#0F172A] truncate">{profile.manager.full_name}</p>
+                    <p className="text-xs font-semibold text-[#292A27] truncate">{profile.manager.full_name}</p>
                     <p className="text-[11px] text-slate-500 truncate">Reporting Manager · {profile.manager.designation}</p>
                     <p className="text-[11px] text-blue-600 truncate">{profile.manager.email}</p>
                   </div>
@@ -311,11 +311,11 @@ export function EmployeeDashboard() {
               )}
               {profile.buddy && (
                 <div className="flex items-center gap-3 rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold text-white">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-600 text-xs font-semibold text-[#FBFAF6]">
                     {profile.buddy.full_name.split(' ').map((p) => p[0]).join('').slice(0, 2)}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#0F172A] truncate">{profile.buddy.full_name}</p>
+                    <p className="text-xs font-semibold text-[#292A27] truncate">{profile.buddy.full_name}</p>
                     <p className="text-[11px] text-slate-500 truncate">Onboarding Buddy · {profile.buddy.designation}</p>
                     <p className="text-[11px] text-teal-700 truncate">{profile.buddy.email}</p>
                   </div>
@@ -336,7 +336,7 @@ export function EmployeeDashboard() {
               {announcements.map((a) => (
                 <div key={a.id} className="space-y-1 border-b border-slate-100 pb-3 last:border-b-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#0F172A]">{a.title}</p>
+                    <p className="text-xs font-semibold text-[#292A27]">{a.title}</p>
                     <Badge variant={a.category === 'compliance' ? 'amber' : 'neutral'}>
                       {a.category}
                     </Badge>

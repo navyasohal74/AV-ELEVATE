@@ -1,22 +1,24 @@
 const VARIANT_CLASSES = {
-  neutral: 'bg-slate-100 text-slate-700 border-slate-200',
-  blue: 'bg-blue-50 text-blue-700 border-blue-200',
-  violet: 'bg-violet-50 text-violet-700 border-violet-200',
-  teal: 'bg-teal-50 text-teal-700 border-teal-200',
-  amber: 'bg-amber-50 text-amber-700 border-amber-200',
-  rose: 'bg-rose-50 text-rose-700 border-rose-200',
-  navy: 'bg-slate-900 text-white border-slate-900',
+  neutral: 'bg-[#E6E3DA] text-[#4D4C46] border-[#D8D3C8]',
+  blue: 'bg-[#F4ECE3] text-[#6B4C33] border-[#DECAB5]',
+  saddle: 'bg-[#F4ECE3] text-[#6B4C33] border-[#DECAB5]',
+  violet: 'bg-[#F4ECE3] text-[#6B4C33] border-[#DECAB5]',
+  teal: 'bg-[#EBF1ED] text-[#244030] border-[#C5D6CB]',
+  amber: 'bg-[#F4ECE3] text-[#6B4C33] border-[#DECAB5]',
+  rose: 'bg-[#FBECEC] text-[#991B1B] border-[#E7BEBE]',
+  navy: 'bg-[#292A27] text-[#FBFAF6] border-[#292A27]',
 }
 
 export function Badge({ children, variant = 'neutral', className = '', dot = false }) {
   const dotColors = {
-    neutral: 'bg-slate-400',
-    blue: 'bg-blue-500',
-    violet: 'bg-violet-500',
-    teal: 'bg-teal-500',
-    amber: 'bg-amber-500',
-    rose: 'bg-rose-500',
-    navy: 'bg-white',
+    neutral: 'bg-[#77766F]',
+    blue: 'bg-[#A47B55]',
+    saddle: 'bg-[#A47B55]',
+    violet: 'bg-[#A47B55]',
+    teal: 'bg-[#2F523E]',
+    amber: 'bg-[#A47B55]',
+    rose: 'bg-[#991B1B]',
+    navy: 'bg-[#FBFAF6]',
   }
 
   return (

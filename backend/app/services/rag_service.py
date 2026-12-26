@@ -21,7 +21,7 @@ from app.core.config import get_settings
 from app.models import PolicyResource
 from app.services.gemini_service import embed_texts
 
-logger = logging.getLogger("nexora90.rag")
+logger = logging.getLogger("avelevate.rag")
 
 INDEX_FILENAME = "index.faiss"
 METADATA_FILENAME = "metadata.json"

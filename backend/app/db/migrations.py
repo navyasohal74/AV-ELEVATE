@@ -9,6 +9,22 @@ from sqlalchemy.engine import Engine
 
 
 ADDITIVE_COLUMNS: dict[str, list[tuple[str, str]]] = {
+    "users": [
+        ("account_status", "VARCHAR(30) NOT NULL DEFAULT 'active'"),
+        ("created_by_id", "INTEGER"),
+        ("activated_at", "DATETIME"),
+        ("archived_at", "DATETIME"),
+        ("archived_by_id", "INTEGER"),
+        ("archive_reason", "TEXT"),
+        ("token_version", "INTEGER NOT NULL DEFAULT 1"),
+    ],
+    "activation_tokens": [
+        ("delivery_status", "VARCHAR(30) NOT NULL DEFAULT 'NOT_CONFIGURED'"),
+        ("delivery_attempts", "INTEGER NOT NULL DEFAULT 0"),
+        ("delivery_error", "TEXT"),
+        ("last_delivery_at", "DATETIME"),
+        ("sent_at", "DATETIME"),
+    ],
     "onboarding_tasks": [
         ("employee_editable", "BOOLEAN NOT NULL DEFAULT 1"),
         ("why_it_matters", "TEXT"),
@@ -101,5 +117,11 @@ def ensure_additive_columns(engine: Engine) -> list[str]:
                         text(f'ALTER TABLE "{table_name}" ADD COLUMN "{col_name}" {col_def}')
                     )
                     added.append(f"{table_name}.{col_name}")
+
+        # Enforce case-insensitive unique email index at DB level (SQLite & PostgreSQL compatible)
+        if "users" in existing_tables:
+            conn.execute(
+                text('CREATE UNIQUE INDEX IF NOT EXISTS "uq_users_email_lower" ON "users" (lower("email"))')
+            )
 
     return added

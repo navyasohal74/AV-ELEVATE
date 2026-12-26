@@ -27,6 +27,11 @@ const ManagerApprovalsPage = lazy(() => import('./pages/manager/ManagerApprovals
 
 const HRDashboard = lazy(() => import('./pages/hr/HRDashboard').then((m) => ({ default: m.HRDashboard })))
 const HREmployeesPage = lazy(() => import('./pages/hr/HREmployeesPage').then((m) => ({ default: m.HREmployeesPage })))
+const HREmployeeManagementPage = lazy(() => import('./pages/hr/HREmployeeManagementPage').then((m) => ({ default: m.HREmployeeManagementPage })))
+const HRAddEmployeePage = lazy(() => import('./pages/hr/HRAddEmployeePage').then((m) => ({ default: m.HRAddEmployeePage })))
+const HREmployeeDetailPage = lazy(() => import('./pages/hr/HREmployeeDetailPage').then((m) => ({ default: m.HREmployeeDetailPage })))
+const ActivateAccountPage = lazy(() => import('./pages/auth/ActivateAccountPage').then((m) => ({ default: m.ActivateAccountPage })))
+const ResetPasswordPage = lazy(() => import('./pages/auth/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })))
 const HRAnalyticsPage = lazy(() => import('./pages/hr/HRAnalyticsPage').then((m) => ({ default: m.HRAnalyticsPage })))
 const HRHealthPage = lazy(() => import('./pages/hr/HRHealthPage').then((m) => ({ default: m.HRHealthPage })))
 const HRFrictionPage = lazy(() => import('./pages/hr/HRFrictionPage').then((m) => ({ default: m.HRFrictionPage })))
@@ -58,6 +63,8 @@ export function App() {
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/activate" element={<ActivateAccountPage />} />
+            <Route path="/reset-password" element={<ResetPasswordPage />} />
 
           <Route
             element={
@@ -103,6 +110,9 @@ export function App() {
             {/* HR routes (strictly HR accounts) */}
             <Route path="/hr" element={<ProtectedRoute allowedRoles={['hr']}><HRDashboard /></ProtectedRoute>} />
             <Route path="/hr/employees" element={<ProtectedRoute allowedRoles={['hr']}><HREmployeesPage /></ProtectedRoute>} />
+            <Route path="/hr/management" element={<ProtectedRoute allowedRoles={['hr']}><HREmployeeManagementPage /></ProtectedRoute>} />
+            <Route path="/hr/management/new" element={<ProtectedRoute allowedRoles={['hr']}><HRAddEmployeePage /></ProtectedRoute>} />
+            <Route path="/hr/management/:employeeId" element={<ProtectedRoute allowedRoles={['hr']}><HREmployeeDetailPage /></ProtectedRoute>} />
             <Route path="/hr/analytics" element={<ProtectedRoute allowedRoles={['hr']}><HRAnalyticsPage /></ProtectedRoute>} />
             <Route path="/hr/departments" element={<ProtectedRoute allowedRoles={['hr']}><HRAnalyticsPage /></ProtectedRoute>} />
             <Route path="/hr/phases" element={<ProtectedRoute allowedRoles={['hr']}><HRAnalyticsPage /></ProtectedRoute>} />

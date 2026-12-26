@@ -13,7 +13,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-BACKEND_DIR = Path(r"c:\Users\navya\OneDrive\Desktop\NEXORA-90\backend")
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 UVICORN = str(BACKEND_DIR / ".venv" / "Scripts" / "uvicorn.exe")
 BASE = "http://127.0.0.1:8024/api/v1"
 DEMO_PW = os.getenv("DEMO_PASSWORD")
@@ -69,11 +69,11 @@ def main():
         assert st == 200 and health["status"] == "ok"
         print("1. HEALTH OK:", health)
 
-        dev_tok, dev_id = login("dev.malhotra@nexora90.local")
-        meera_tok, _ = login("meera.sethi@nexora90.local")
-        aditya_tok, _ = login("aditya.mehra@nexora90.local")
-        rhea_tok, _ = login("rhea.kapoor@nexora90.local")
-        sonal_tok, _ = login("sonal.arora@nexora90.local")
+        dev_tok, dev_id = login("dev.malhotra@elevate.local")
+        meera_tok, _ = login("meera.sethi@elevate.local")
+        aditya_tok, _ = login("aditya.mehra@elevate.local")
+        rhea_tok, _ = login("rhea.kapoor@elevate.local")
+        sonal_tok, _ = login("sonal.arora@elevate.local")
 
         # 2. Find Dev's real MISSING_MANAGER_FEEDBACK nudge & propose via Gemini
         st, ad_nudges = req("GET", "/nudges/manager", token=aditya_tok)

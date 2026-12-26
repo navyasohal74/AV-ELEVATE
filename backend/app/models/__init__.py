@@ -36,9 +36,17 @@ from app.models.onboarding import (
     OnboardingTask,
     ShadowingSession,
 )
-from app.models.organization import Department, OnboardingProfile, User
+from app.models.organization import (
+    ActivationToken,
+    Department,
+    OnboardingProfile,
+    PasswordResetToken,
+    SecurityAuditLog,
+    User,
+)
 
 __all__ = [
+    "ActivationToken",
     "CopilotConversation",
     "CopilotMessage",
     "Department",
@@ -62,9 +70,11 @@ __all__ = [
     "OnboardingProfile",
     "OnboardingTask",
     "OwnerType",
+    "PasswordResetToken",
     "PerformanceReview",
     "PolicyResource",
     "ReviewType",
+    "SecurityAuditLog",
     "ShadowingSession",
     "SmartNudge",
     "TaskStatus",

@@ -1,7 +1,23 @@
-# NEXORA 90 — Deployment Guide & Production Readiness
+# AV Elevate (by AceVector) — Deployment Guide & Production Readiness
+
+### Account Activation & SMTP Configuration
+| Variable | Production Recommendation |
+| --- | --- |
+| `FRONTEND_BASE_URL` | Exact HTTPS public frontend URL used in invitation links |
+| `ALLOWED_WORK_EMAIL_DOMAINS` | Comma-separated verified corporate domains (e.g. `company.com,subsidiary.com`). Personal domains (`gmail.com`, `yahoo.com`, `outlook.com`, etc.) and `.local` addresses are rejected automatically in production unless explicitly listed. |
+| `ACTIVATION_TOKEN_EXPIRE_HOURS` | `24–48` hours |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` / `SMTP_FROM_EMAIL` / `SMTP_USE_TLS` / `SMTP_TIMEOUT_SECONDS` / `SMTP_MAX_RETRIES` | Configure transactional SMTP provider (TLS enabled). In `APP_ENV=production`, raw development activation links are never returned in API responses. |
+
+### Verifying Real SMTP Delivery
+After configuring real `SMTP_*` values in `backend/.env` (or your secrets manager):
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -c "from app.services.email_service import send_activation_email; print(send_activation_email(recipient_email='you@your-verified-domain.com', recipient_name='SMTP Smoke Test', activation_url='https://example.invalid/activate-smoke-test', expires_hours=48))"
+```
+Expected result: `'status': 'SENT'`, `'sent': True`, and the branded HTML + plain-text email arrives in your inbox. If credentials or DNS/SPF/DKIM are wrong, the call honestly returns `'status': 'FAILED'` with the error type and attempt count.
 
 ## Deployment Status Summary
-NEXORA 90 v1.0 is verified as a complete **local/prototype enterprise SaaS application**. It is **not** claimed to be fully production-hardened out of the box. Complete the checklist below before exposing it to real employees or public traffic.
+AV Elevate v1.0 is verified as a complete **local/prototype enterprise SaaS application**. It is **not** claimed to be fully production-hardened out of the box. Complete the checklist below before exposing it to real employees or public traffic.
 
 ---
 

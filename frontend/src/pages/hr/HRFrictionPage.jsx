@@ -130,11 +130,11 @@ export function HRFrictionPage() {
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={department_distribution} margin={{ top: 8, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="department" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" vertical={false} />
+                  <XAxis dataKey="department" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis tick={{ fill: '#77766F', fontSize: 12 }} axisLine={false} tickLine={false} />
                   <Tooltip />
-                  <Bar dataKey="active_friction" fill="#0D9488" radius={[6, 6, 0, 0]} maxBarSize={48} />
+                  <Bar dataKey="active_friction" fill="#292A27" radius={[6, 6, 0, 0]} maxBarSize={48} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -147,11 +147,11 @@ export function HRFrictionPage() {
             <div className="h-56">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={severity_breakdown} margin={{ top: 8, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="severity" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" vertical={false} />
+                  <XAxis dataKey="severity" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis tick={{ fill: '#77766F', fontSize: 12 }} axisLine={false} tickLine={false} />
                   <Tooltip />
-                  <Bar dataKey="count" fill="#D97706" radius={[6, 6, 0, 0]} maxBarSize={48} />
+                  <Bar dataKey="count" fill="#A47B55" radius={[6, 6, 0, 0]} maxBarSize={48} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -165,7 +165,7 @@ export function HRFrictionPage() {
           <CardBody className="space-y-2">
             {top_blockers.map((b) => (
               <div key={b.rule_id} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
-                <span className="font-mono text-[11px] text-[#0F172A] truncate pr-2">{b.rule_id}</span>
+                <span className="font-mono text-[11px] text-[#292A27] truncate pr-2">{b.rule_id}</span>
                 <Badge variant="amber">{b.count}</Badge>
               </div>
             ))}
@@ -183,7 +183,7 @@ export function HRFrictionPage() {
                   <div className="space-y-0.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant={SEV_VARIANT[n.severity] || 'rose'}>{n.severity.toUpperCase()}</Badge>
-                      <span className="text-xs font-semibold text-[#0F172A]">{n.employee_name} ({n.department})</span>
+                      <span className="text-xs font-semibold text-[#292A27]">{n.employee_name} ({n.department})</span>
                       <Badge variant="violet">Owner: {n.owner_type.toUpperCase()}</Badge>
                     </div>
                     <p className="text-xs text-slate-700">{n.title}</p>
@@ -203,16 +203,16 @@ export function HRFrictionPage() {
 
       {auditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-xl">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#0F172A]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">
               {auditModal.history.map((h) => (
                 <div key={h.id} className="py-2.5 text-xs space-y-0.5">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#0F172A]">{h.from_status || 'INIT'} → {h.to_status.toUpperCase()}</span>
+                    <span className="font-semibold text-[#292A27]">{h.from_status || 'INIT'} → {h.to_status.toUpperCase()}</span>
                     <span className="text-[10px] text-slate-400">{new Date(h.created_at).toLocaleString()}</span>
                   </div>
                   <p className="text-slate-600">{h.actor_name} ({h.actor_role}) — {h.note}</p>

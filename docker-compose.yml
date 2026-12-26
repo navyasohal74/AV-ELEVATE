@@ -1,0 +1,54 @@
+# Reference multi-service deployment for AV Elevate (by AceVector)
+# Copy backend/.env.example -> backend/.env and fill real secrets before running:
+#   docker compose up --build -d
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: avelevate
+      POSTGRES_USER: avelevate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in shell or root .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U avelevate -d avelevate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://avelevate:${POSTGRES_PASSWORD}@db:5432/avelevate
+      UPLOAD_DIR: /app/uploads
+      VECTOR_INDEX_DIR: /app/vector_store
+      NUDGE_EVALUATOR_ENABLED: "false"
+    volumes:
+      - uploads:/app/uploads
+      - vector_store:/app/vector_store
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads:
+  vector_store:

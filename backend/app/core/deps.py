@@ -35,10 +35,17 @@ def get_current_user(
         ) from exc
 
     user = db.scalar(select(User).where(User.id == user_id))
-    if not user or not user.is_active:
+    if not user or not user.is_active or user.account_status in ("deactivated", "archived"):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="User account not found or inactive.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    token_tv = payload.get("tv")
+    if token_tv is not None and token_tv != user.token_version:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session has been revoked. Please sign in again.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user

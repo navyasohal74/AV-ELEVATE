@@ -38,7 +38,7 @@ from app.models import (
 )
 from app.models.onboarding import Milestone
 
-logger = logging.getLogger("nexora90.nudges")
+logger = logging.getLogger("avelevate.nudges")
 
 ACTIVE_STATUSES = {
     NudgeStatus.DETECTED,
@@ -570,7 +570,7 @@ def evaluate_profile_nudges(
 ) -> dict[str, int]:
     """Lightweight single-profile re-evaluation invoked after targeted mutations."""
     profile = db.scalar(select(OnboardingProfile).where(OnboardingProfile.id == profile_id))
-    if not profile:
+    if not profile or (profile.employee and profile.employee.account_status == "archived"):
         return {"created": 0, "updated": 0, "escalated": 0, "auto_resolved": 0}
     hr_user = db.scalar(select(User).where(User.role == UserRole.HR))
     user_map = {u.id: u.full_name for u in db.scalars(select(User)).all()}
@@ -586,8 +586,11 @@ def evaluate_all_nudges(
     actor_user_id: int | None = None,
     trigger: str = "manual",
 ) -> dict[str, Any]:
-    """Full idempotent transactional friction evaluation across all profiles."""
-    profiles = db.scalars(select(OnboardingProfile)).all()
+    """Full idempotent transactional friction evaluation across active (non-archived) profiles."""
+    profiles = [
+        p for p in db.scalars(select(OnboardingProfile)).all()
+        if p.employee and p.employee.account_status != "archived"
+    ]
     if not profiles:
         return {"created": 0, "updated": 0, "escalated": 0, "auto_resolved": 0, "total_active": 0}
 

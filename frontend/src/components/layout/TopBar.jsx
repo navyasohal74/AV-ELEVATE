@@ -1,13 +1,13 @@
-import { Menu, Sparkles, ShieldCheck, LogOut } from 'lucide-react'
+import { Menu, Sparkles, LogOut } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/RoleContext'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
+import { BrandMark } from '../brand/BrandLogo'
 
 const ROUTE_LABELS = {
-  '/employee': 'New Joiner Dashboard',
-  '/manager': 'Hiring Manager Dashboard',
-  '/hr': 'HR Intelligence Dashboard',
+  '/employee': 'New Joiner Workspace',
+  '/manager': 'Hiring Manager Workspace',
+  '/hr': 'HR Intelligence Workspace',
 }
 
 export function TopBar({ onMenuClick }) {
@@ -36,49 +36,46 @@ export function TopBar({ onMenuClick }) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/95 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#D8D3C8] bg-[#F7F6F1]/95 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onMenuClick}
-          className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100 cursor-pointer"
+          className="lg:hidden rounded-lg p-2 text-[#5F5E58] hover:bg-[#E6E3DA] cursor-pointer"
           aria-label="Open navigation"
         >
           <Menu className="h-5 w-5" />
         </button>
 
+        <BrandMark size="sm" className="lg:hidden" />
+
         <div className="min-w-0">
-          <div className="flex items-center gap-2 text-xs text-slate-500">
+          <div className="flex items-center gap-2 text-[13px] text-[#77766F]">
             <span className="hidden sm:inline truncate">{rootTitle}</span>
-            <span className="hidden sm:inline">/</span>
-            <span className="font-medium text-[#0F172A] truncate">{subPage}</span>
+            <span className="hidden sm:inline text-[#C4BEB2]">/</span>
+            <span className="font-semibold text-[#292A27] truncate">{subPage}</span>
           </div>
         </div>
       </div>
 
       <div className="flex items-center gap-2.5 shrink-0">
-        <Badge variant="teal" className="hidden sm:inline-flex">
-          <ShieldCheck className="h-3 w-3" />
-          JWT · RBAC Enforced
-        </Badge>
-
         <Button
           variant="subtleViolet"
           size="sm"
           onClick={() => navigate(copilotPath)}
         >
-          <Sparkles className="h-3.5 w-3.5" />
+          <Sparkles className="h-3.5 w-3.5 text-[#805B3D]" />
           <span className="hidden sm:inline">AI Copilot</span>
         </Button>
 
         {user && (
-          <div className="hidden md:flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#0F172A] text-[10px] font-semibold text-white">
+          <div className="hidden md:flex items-center gap-2 rounded-lg border border-[#D8D3C8] bg-[#FBFAF6] px-2.5 py-1.5">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#292A27] text-[10px] font-semibold text-[#FBFAF6]">
               {user.full_name.split(' ').map((p) => p[0]).join('').slice(0, 2)}
             </div>
             <div className="leading-none">
-              <p className="text-xs font-medium text-[#0F172A]">{user.full_name}</p>
-              <p className="mt-0.5 text-[10px] text-slate-500">
+              <p className="text-xs font-medium text-[#292A27]">{user.full_name}</p>
+              <p className="mt-0.5 font-mono text-[10px] text-[#77766F]">
                 {user.role.toUpperCase()} · {user.department}
               </p>
             </div>

@@ -13,7 +13,7 @@ from fastapi import HTTPException, status
 
 from app.core.config import get_settings
 
-logger = logging.getLogger("nexora90.gemini")
+logger = logging.getLogger("avelevate.gemini")
 
 
 class GeminiError(HTTPException):

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import jwt
 
-BACKEND_DIR = Path(r"c:\Users\navya\OneDrive\Desktop\NEXORA-90\backend")
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 UVICORN = str(BACKEND_DIR / ".venv" / "Scripts" / "uvicorn.exe")
 BASE = "http://127.0.0.1:8021/api/v1"
 DEMO_PW = os.getenv("DEMO_PASSWORD")
@@ -61,39 +61,39 @@ def main():
         print("0. HEALTH OK:", health)
 
         # 1. Valid employee login
-        st, dev_auth = login("dev.malhotra@nexora90.local")
+        st, dev_auth = login("dev.malhotra@elevate.local")
         assert st == 200 and dev_auth["user"]["role"] == "employee"
         assert "hashed_password" not in json.dumps(dev_auth)
         dev_tok = dev_auth["access_token"]
         dev_id = dev_auth["user"]["id"]
         print("1. EMPLOYEE LOGIN OK (no password hash leaked)")
 
-        st, isha_auth = login("isha.khanna@nexora90.local")
+        st, isha_auth = login("isha.khanna@elevate.local")
         assert st == 200
         isha_id = isha_auth["user"]["id"]
 
         # 2. Valid manager login
-        st, aditya_auth = login("aditya.mehra@nexora90.local")
+        st, aditya_auth = login("aditya.mehra@elevate.local")
         assert st == 200 and aditya_auth["user"]["role"] == "manager"
         aditya_tok = aditya_auth["access_token"]
         aditya_id = aditya_auth["user"]["id"]
         print("2. MANAGER LOGIN OK")
 
-        st, rhea_auth = login("rhea.kapoor@nexora90.local")
+        st, rhea_auth = login("rhea.kapoor@elevate.local")
         assert st == 200
         rhea_id = rhea_auth["user"]["id"]
 
         # 3. Valid HR login
-        st, sonal_auth = login("sonal.arora@nexora90.local")
+        st, sonal_auth = login("sonal.arora@elevate.local")
         assert st == 200 and sonal_auth["user"]["role"] == "hr"
         sonal_tok = sonal_auth["access_token"]
         sonal_id = sonal_auth["user"]["id"]
         print("3. HR LOGIN OK")
 
         # 4. Invalid password returns 401
-        st, _ = login("dev.malhotra@nexora90.local", "WrongPassword123!")
+        st, _ = login("dev.malhotra@elevate.local", "WrongPassword123!")
         assert st == 401, f"Expected 401, got {st}"
-        st, _ = login("nonexistent@nexora90.local", DEMO_PW)
+        st, _ = login("nonexistent@elevate.local", DEMO_PW)
         assert st == 401
         print("4. INVALID CREDENTIALS -> 401 OK")
 
@@ -122,7 +122,7 @@ def main():
             {
                 "sub": str(dev_id),
                 "role": "employee",
-                "email": "dev.malhotra@nexora90.local",
+                "email": "dev.malhotra@elevate.local",
                 "type": "access",
                 "iat": int((now - timedelta(hours=2)).timestamp()),
                 "exp": int((now - timedelta(hours=1)).timestamp()),
@@ -205,13 +205,18 @@ def main():
 
         # 16. GET /auth/me returns exact verified identity
         st, me = req("GET", "/auth/me", token=dev_tok)
-        assert st == 200 and me["email"] == "dev.malhotra@nexora90.local" and me["role"] == "employee"
+        assert st == 200 and me["email"] == "dev.malhotra@elevate.local" and me["role"] == "employee"
         print("16. /AUTH/ME IDENTITY OK:", me["full_name"], me["role"])
 
-        # 17. Logout endpoint returns 200
+        # 17. Logout revokes JWT server-side (token_version increment)
         st, lo = req("POST", "/auth/logout", {}, token=dev_tok)
         assert st == 200 and lo["status"] == "ok"
-        print("17. LOGOUT ENDPOINT OK")
+        st, _ = req("GET", "/auth/me", token=dev_tok)
+        assert st == 401, "Logged-out JWT must be rejected with 401"
+        st, dev_relogin = login("dev.malhotra@elevate.local")
+        assert st == 200
+        dev_tok = dev_relogin["access_token"]
+        print("17. LOGOUT REVOKES JWT SERVER-SIDE OK")
 
         # 18. Cross-dashboard Phase 1-3 workflow works with JWT (Dev 75 -> 80 -> 75%)
         fb_task = [t for t in all_tasks if "Manager feedback" in t["title"]][0]
@@ -223,7 +228,7 @@ def main():
         )
         assert st == 200 and upd["overall_progress_percent"] == 80
         st, dev_after = req("GET", f"/employee/{dev_id}/overview", token=dev_tok)
-        assert dev_after["profile"]["progress_percent"] == 80
+        assert st == 200 and dev_after["profile"]["progress_percent"] == 80
         st, _ = req(
             "PATCH",
             f"/manager/{aditya_id}/employees/{dev_id}/tasks/{fb_task['id']}",

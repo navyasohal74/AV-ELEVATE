@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, Lock, Mail, ShieldCheck, AlertCircle } from 'lucide-react'
 import { useAuth } from '../../context/RoleContext'
 import { ROLES } from '../../config/navigation'
 import { Button } from '../../components/ui/Button'
+import { BrandLogo } from '../../components/brand/BrandLogo'
 
 export function LoginPage() {
   const { isAuthenticated, user, login, apiStatus } = useAuth()
@@ -44,57 +45,49 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F0EEE7] flex flex-col lg:flex-row">
       {/* Left Brand Panel */}
-      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-[#0F172A] p-12 text-white">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#0F172A] font-display text-sm font-extrabold">
-            N9
-          </div>
-          <div>
-            <p className="font-display text-lg font-bold tracking-tight">NEXORA 90</p>
-            <p className="text-xs text-slate-400">Onboarding &amp; Experience Intelligence</p>
-          </div>
-        </div>
+      <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-[#292A27] p-12 text-[#FBFAF6] border-r border-[#3A3B37]">
+        <BrandLogo size="lg" darkSurface />
 
         <div className="space-y-5 max-w-md">
-          <h1 className="font-display text-3xl font-bold leading-tight tracking-tight">
-            Understand People. Detect Friction. Enable Growth.
-          </h1>
-          <p className="text-sm text-slate-300 leading-relaxed">
-            Enterprise-grade 90-day onboarding workspace with role-scoped access for new joiners,
-            hiring managers, and HR operations.
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#A47B55]">
+            AceVector · People Operations
           </p>
-          <div className="space-y-3 pt-2 text-xs text-slate-300">
+          <h1 className="font-sans text-[34px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#FBFAF6]">
+            Intelligent Onboarding. Meaningful Growth.
+          </h1>
+          <p className="text-sm text-[#C8C5BC] leading-relaxed">
+            AceVector&apos;s executive employee onboarding and experience intelligence workspace —
+            built for new joiners, hiring managers, and HR operations.
+          </p>
+          <div className="space-y-3 pt-3 border-t border-[#3A3B37] text-xs text-[#D8D3C8]">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-teal-400 shrink-0" />
+              <ShieldCheck className="h-4 w-4 text-[#A47B55] shrink-0" />
               <span>Signed JWT sessions with Argon2id password verification</span>
             </div>
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-blue-400 shrink-0" />
-              <span>Strict server-side RBAC isolating private records and manager cohorts</span>
+              <ShieldCheck className="h-4 w-4 text-[#A47B55] shrink-0" />
+              <span>Invite-only HR provisioning with strict server-side RBAC</span>
             </div>
           </div>
         </div>
 
-        <p className="text-[11px] text-slate-500">
-          NEXORA 90 · Local Development Environment
+        <p className="text-[11px] text-[#9D9A90]">
+          AV Elevate by AceVector · Enterprise Onboarding Platform
         </p>
       </div>
 
       {/* Right Login Card */}
       <div className="flex flex-1 items-center justify-center p-6 sm:p-10">
         <div className="w-full max-w-md space-y-6">
-          <div className="lg:hidden flex items-center gap-2.5 justify-center">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0F172A] text-white font-display text-xs font-extrabold">
-              N9
-            </div>
-            <span className="font-display text-lg font-bold text-[#0F172A]">NEXORA 90</span>
+          <div className="lg:hidden flex justify-center">
+            <BrandLogo size="lg" />
           </div>
 
           <div className="nx-card p-7 sm:p-8 space-y-6">
             <div className="space-y-1">
-              <h2 className="font-display text-xl font-bold text-[#0F172A]">
+              <h2 className="font-sans text-xl font-bold text-[#292A27]">
                 Sign in to your workspace
               </h2>
               <p className="text-xs text-slate-500">
@@ -125,16 +118,21 @@ export function LoginPage() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@nexora90.local"
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    placeholder="name@company.local"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-[#FBFAF6] pl-9 pr-3 text-sm text-[#292A27] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="login-password" className="text-xs font-medium text-slate-700">
-                  Password
-                </label>
+                <div className="flex items-center justify-between">
+                  <label htmlFor="login-password" className="text-xs font-medium text-slate-700">
+                    Password
+                  </label>
+                  <Link to="/reset-password" className="text-[11px] font-medium text-teal-700 hover:underline">
+                    Forgot password?
+                  </Link>
+                </div>
                 <div className="relative">
                   <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                   <input
@@ -144,7 +142,7 @@ export function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-10 text-sm text-[#0F172A] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-[#FBFAF6] pl-9 pr-10 text-sm text-[#292A27] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                   <button
                     type="button"
@@ -170,7 +168,7 @@ export function LoginPage() {
 
             <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-[11px] text-slate-500">
               <span>API status</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#0F172A]">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#292A27]">
                 <span
                   className={`h-2 w-2 rounded-full ${
                     apiStatus.state === 'connected'
@@ -190,11 +188,8 @@ export function LoginPage() {
           </div>
 
           <p className="text-center text-[11px] text-slate-400 leading-relaxed">
-            Use your provisioned NEXORA 90 credentials. Demo passwords are managed locally via{' '}
-            <code className="rounded bg-slate-100 px-1 py-0.5 text-slate-600">
-              provision_demo_users
-            </code>{' '}
-            and never embedded in the client.
+            Accounts are provisioned exclusively by AceVector HR. New joiners activate their
+            account using the one-time invitation link sent by HR.
           </p>
         </div>
       </div>

@@ -13,7 +13,7 @@ from app.core.config import get_settings
 from app.db.database import SessionLocal
 from app.services.nudge_engine import evaluate_all_nudges
 
-logger = logging.getLogger("nexora90.scheduler")
+logger = logging.getLogger("avelevate.scheduler")
 
 
 class NudgeScheduler:

@@ -20,7 +20,7 @@ import { Card, CardBody, CardHeader } from '../../components/ui/Card'
 import { EmptyState } from '../../components/ui/EmptyState'
 import { Skeleton } from '../../components/ui/Skeleton'
 
-const PIE_COLORS = ['#0D9488', '#2563EB', '#CBD5E1']
+const PIE_COLORS = ['#292A27', '#A47B55', '#C4BEB2']
 
 export function HRAnalyticsPage() {
   const { refreshTick } = useRole()
@@ -57,8 +57,8 @@ export function HRAnalyticsPage() {
         badgeVariant="teal"
       />
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-blue-900">
-        <Info className="h-4 w-4 shrink-0 mt-0.5 text-blue-600" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-[#DECAB5] bg-[#F4ECE3] px-4 py-3 text-xs text-[#4D4C46]">
+        <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#805B3D]" />
         <span>{data.data_note}</span>
       </div>
 
@@ -69,11 +69,11 @@ export function HRAnalyticsPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.department_analytics} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="department" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis domain={[0, 100]} unit="%" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" vertical={false} />
+                  <XAxis dataKey="department" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis domain={[0, 100]} unit="%" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={false} tickLine={false} />
                   <Tooltip formatter={(v) => [`${v}%`, 'Avg Completion']} />
-                  <Bar dataKey="avg_completion" fill="#0D9488" radius={[6, 6, 0, 0]} maxBarSize={52} />
+                  <Bar dataKey="avg_completion" fill="#292A27" radius={[6, 6, 0, 0]} maxBarSize={52} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -86,14 +86,14 @@ export function HRAnalyticsPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.phase_analytics} margin={{ top: 10, right: 12, left: -16, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" vertical={false} />
+                  <XAxis dataKey="label" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis tick={{ fill: '#77766F', fontSize: 12 }} axisLine={false} tickLine={false} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Bar dataKey="completed" stackId="a" fill="#0D9488" name="Completed" />
-                  <Bar dataKey="in_progress" stackId="a" fill="#2563EB" name="In Progress" />
-                  <Bar dataKey="pending" stackId="a" fill="#CBD5E1" name="Not Started" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="completed" stackId="a" fill="#292A27" name="Completed" />
+                  <Bar dataKey="in_progress" stackId="a" fill="#A47B55" name="In Progress" />
+                  <Bar dataKey="pending" stackId="a" fill="#C4BEB2" name="Not Started" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -125,11 +125,11 @@ export function HRAnalyticsPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.employee_comparison} layout="vertical" margin={{ top: 8, right: 20, left: 20, bottom: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                  <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={{ stroke: '#E2E8F0' }} tickLine={false} />
-                  <YAxis type="category" dataKey="name" width={100} tick={{ fill: '#0F172A', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#D8D3C8" horizontal={false} />
+                  <XAxis type="number" domain={[0, 100]} unit="%" tick={{ fill: '#77766F', fontSize: 12 }} axisLine={{ stroke: '#D8D3C8' }} tickLine={false} />
+                  <YAxis type="category" dataKey="name" width={100} tick={{ fill: '#292A27', fontSize: 11 }} axisLine={false} tickLine={false} />
                   <Tooltip formatter={(v) => [`${v}%`, 'Progress']} />
-                  <Bar dataKey="progress" fill="#6D28D9" radius={[0, 6, 6, 0]} maxBarSize={26} />
+                  <Bar dataKey="progress" fill="#A47B55" radius={[0, 6, 6, 0]} maxBarSize={26} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -143,7 +143,7 @@ export function HRAnalyticsPage() {
           <EmptyState
             icon={TrendingUp}
             title="No historical trend snapshots yet"
-            description="NEXORA 90 does not fabricate past quarters or mock trend lines. Historical comparisons will populate automatically as onboarding snapshots accumulate over time."
+            description="AV Elevate does not fabricate past quarters or mock trend lines. Historical comparisons will populate automatically as onboarding snapshots accumulate over time."
           />
         </CardBody>
       </Card>

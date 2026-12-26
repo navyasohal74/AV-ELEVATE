@@ -96,7 +96,7 @@ export function ManagerApprovalsPage() {
                       {i.ai_generated && <Badge variant="violet"><Sparkles className="h-2.5 w-2.5" />AI Proposed</Badge>}
                       <span className="text-xs text-slate-500">{i.employee_name} · Owner: {i.owner_name || i.owner_type}</span>
                     </div>
-                    <h3 className="text-sm font-bold text-[#0F172A]">{i.problem_summary}</h3>
+                    <h3 className="text-sm font-bold text-[#292A27]">{i.problem_summary}</h3>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => openAudit(i)}>
                     <History className="h-3.5 w-3.5" /> Audit
@@ -105,7 +105,7 @@ export function ManagerApprovalsPage() {
 
                 {i.evidence?.length > 0 && (
                   <div className="rounded-lg bg-slate-50 border border-slate-100 p-3 text-xs text-slate-600">
-                    <strong className="text-[#0F172A]">Verified Evidence: </strong>{i.evidence.join(' · ')}
+                    <strong className="text-[#292A27]">Verified Evidence: </strong>{i.evidence.join(' · ')}
                   </div>
                 )}
 
@@ -172,9 +172,9 @@ export function ManagerApprovalsPage() {
 
       {auditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
-          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white shadow-xl">
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#0F172A]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">
@@ -184,7 +184,7 @@ export function ManagerApprovalsPage() {
                 auditModal.history.map((h) => (
                   <div key={h.id} className="py-2.5 text-xs space-y-0.5">
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-[#0F172A]">{h.event_type.toUpperCase()} ({h.from_status || 'INIT'} → {h.to_status})</span>
+                      <span className="font-semibold text-[#292A27]">{h.event_type.toUpperCase()} ({h.from_status || 'INIT'} → {h.to_status})</span>
                       <span className="text-[10px] text-slate-400">{new Date(h.created_at).toLocaleString()}</span>
                     </div>
                     <p className="text-slate-600">{h.actor_name} ({h.actor_role}) — {h.note}</p>
