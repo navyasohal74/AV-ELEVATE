@@ -36,7 +36,7 @@ def _utcnow() -> datetime:
 
 
 def list_managers_directory(db: Session) -> list[dict]:
-    """Return all users who currently manage at least one onboarding profile (incl. HR head Sonal)."""
+    """Return all users who currently manage at least one onboarding profile (incl. HR head Ananya)."""
     manager_ids = set(
         db.scalars(select(OnboardingProfile.manager_id).where(OnboardingProfile.manager_id.is_not(None))).all()
     )
@@ -366,6 +366,8 @@ def update_manager_task(db: Session, manager_id: int, employee_id: int, task_id:
             profile.manager_feedback_pending = False
             if profile.health_status == HealthIndicator.WATCH:
                 profile.health_status = HealthIndicator.ON_TRACK
+            if "manager feedback pending" in (profile.scenario_summary or "").lower():
+                profile.scenario_summary = "Technical training and manager feedback completed; progressing through Day 30–90 milestones."
             open_nudges = db.scalars(
                 select(SmartNudge).where(
                     SmartNudge.profile_id == profile.id,

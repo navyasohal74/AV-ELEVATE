@@ -70,7 +70,7 @@ def run_unit_checks():
         )
         db.add(real_emp)
         db.commit()
-        dev_before = db.query(User).filter_by(email="dev.malhotra@elevate.local").first()
+        dev_before = db.query(User).filter_by(email="aarav.mehta@elevate.local").first()
         dev_hash = dev_before.hashed_password
         # Reverse -> @nexora90.local -> forward -> @elevate.local
         r1 = migrate_email_domains(db, rollback=True)
@@ -78,7 +78,7 @@ def run_unit_checks():
         assert db.query(User).filter_by(email="real.hire@acevector.com").first() is not None
         r2 = migrate_email_domains(db, rollback=False)
         assert r2["users_updated"] == 13
-        dev_after = db.query(User).filter_by(email="dev.malhotra@elevate.local").first()
+        dev_after = db.query(User).filter_by(email="aarav.mehta@elevate.local").first()
         assert dev_after.hashed_password == dev_hash
         # Idempotent re-run updates 0 rows
         r3 = migrate_email_domains(db, rollback=False)
@@ -116,6 +116,7 @@ def run_unit_checks():
         "smtp_password": "",
         "smtp_from_email": "noreply@acevector.com",
         "smtp_use_tls": False,
+        "smtp_timeout_seconds": 10,
         "smtp_max_retries": 3,
     })()
     fake_server = MagicMock()
@@ -163,24 +164,24 @@ def main():
                 time.sleep(0.25)
 
         # 4. Login with @elevate.local + Logout revokes JWT server-side (token_version)
-        st, dev_l = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": DEMO_PW})
+        st, dev_l = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": DEMO_PW})
         assert st == 200
-        dev_tok = dev_l["access_token"]
-        st, _ = req("GET", "/auth/me", token=dev_tok)
+        aarav_tok = dev_l["access_token"]
+        st, _ = req("GET", "/auth/me", token=aarav_tok)
         assert st == 200
-        st, _ = req("POST", "/auth/logout", {}, token=dev_tok)
+        st, _ = req("POST", "/auth/logout", {}, token=aarav_tok)
         assert st == 200
-        st, _ = req("GET", "/auth/me", token=dev_tok)
+        st, _ = req("GET", "/auth/me", token=aarav_tok)
         assert st == 401, f"Revoked JWT after logout must return 401, got {st}"
         print("4. SERVER-SIDE JWT REVOCATION ON LOGOUT OK")
 
         # 5. Non-enumerating password reset request + confirm revokes prior session
-        st, dev_l2 = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": DEMO_PW})
+        st, dev_l2 = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": DEMO_PW})
         assert st == 200
         dev_tok2 = dev_l2["access_token"]
         st, r_unknown = req("POST", "/auth/password-reset/request", {"email": "nobody@acevector.com"})
         assert st == 200 and r_unknown["status"] == "ok" and "token" not in json.dumps(r_unknown).lower()
-        st, r_known = req("POST", "/auth/password-reset/request", {"email": "dev.malhotra@elevate.local"})
+        st, r_known = req("POST", "/auth/password-reset/request", {"email": "aarav.mehta@elevate.local"})
         assert st == 200 and r_known["message"] == r_unknown["message"] and "token" not in json.dumps(r_known).lower()
 
         # Simulate token click via DB-hashed insert (since SMTP is unconfigured and public API never leaks token!)
@@ -192,7 +193,7 @@ def main():
         raw_reset = secrets.token_urlsafe(32)
         db = SessionLocal()
         try:
-            u = db.query(User).filter_by(email="dev.malhotra@elevate.local").first()
+            u = db.query(User).filter_by(email="aarav.mehta@elevate.local").first()
             db.add(PasswordResetToken(
                 user_id=u.id,
                 token_hash=hash_activation_token(raw_reset),
@@ -208,7 +209,7 @@ def main():
         assert st == 200
         st, _ = req("GET", "/auth/me", token=dev_tok2)
         assert st == 401, "Old JWT must be revoked after password reset!"
-        st, _ = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": "NewResetPass!2026"})
+        st, _ = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": "NewResetPass!2026"})
         assert st == 200
         # Reused reset token blocked
         st, _ = req("POST", "/auth/password-reset/confirm", {"token": raw_reset, "password": "AnotherPass!2026", "confirm_password": "AnotherPass!2026"})
@@ -216,10 +217,10 @@ def main():
         print("5. PASSWORD RESET (NON-ENUMERATING / REVOKES SESSIONS / ONE-TIME) OK")
 
         # 6. Security audit logs HR-only
-        st, hr_l = req("POST", "/auth/login", {"email": "sonal.arora@elevate.local", "password": DEMO_PW})
+        st, hr_l = req("POST", "/auth/login", {"email": "ananya.sharma@elevate.local", "password": DEMO_PW})
         assert st == 200
         hr_tok = hr_l["access_token"]
-        st, dev_l3 = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": "NewResetPass!2026"})
+        st, dev_l3 = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": "NewResetPass!2026"})
         assert st == 200
         st, _ = req("GET", "/hr/management/audit-logs", token=dev_l3["access_token"])
         assert st == 403

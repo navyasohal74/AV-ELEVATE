@@ -408,5 +408,6 @@ def get_hr_employee_journey(db: Session, employee_id: int) -> dict:
     return {
         "profile": emp_svc.serialize_profile(profile),
         "phases": emp_svc.get_phases_payload(db, profile),
+        "milestones": emp_svc.get_milestones_for_profile(db, profile),
         "development": emp_svc.get_development_payload(db, profile),
     }

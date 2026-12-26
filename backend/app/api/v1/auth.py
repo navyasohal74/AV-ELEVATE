@@ -165,8 +165,10 @@ def verify_password_reset(
 @router.post("/password-reset/confirm")
 def confirm_password_reset(
     body: PasswordResetConfirmRequest,
+    request: Request,
     db: Session = Depends(get_db),
 ):
+    _check_auth_rate_limit(request, "reset_confirm")
     return lifecycle_svc.confirm_password_reset(
         db,
         raw_token=body.token,
@@ -187,9 +189,11 @@ def verify_invite_token(
 @router.post("/activate", response_model=ActivationCompleteResponse)
 def activate_account(
     body: ActivateAccountRequest,
+    request: Request,
     db: Session = Depends(get_db),
 ) -> ActivationCompleteResponse:
     """Consume a valid one-time activation token, hash password with Argon2id, and activate user."""
+    _check_auth_rate_limit(request, "activate")
     return ActivationCompleteResponse(
         **lifecycle_svc.activate_account_with_token(
             db,

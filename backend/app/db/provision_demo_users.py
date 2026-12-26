@@ -20,16 +20,16 @@ from app.models import User
 
 DEMO_USER_EMAILS = [
     # New Joiners
-    "dev.malhotra@elevate.local",
-    "isha.khanna@elevate.local",
-    "karan.bedi@elevate.local",
-    "meera.sethi@elevate.local",
-    "arjun.rao@elevate.local",
+    "aarav.mehta@elevate.local",
+    "priya.nair@elevate.local",
+    "rohan.gupta@elevate.local",
+    "sneha.iyer@elevate.local",
+    "kabir.malhotra@elevate.local",
     # Hiring Managers & HR Lead
-    "aditya.mehra@elevate.local",
-    "rhea.kapoor@elevate.local",
-    "sonal.arora@elevate.local",
-    "manav.khanna@elevate.local",
+    "rahul.verma@elevate.local",
+    "neha.kapoor@elevate.local",
+    "ananya.sharma@elevate.local",
+    "vikram.singh@elevate.local",
 ]
 
 

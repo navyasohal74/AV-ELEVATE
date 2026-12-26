@@ -21,6 +21,6 @@ def health_check(db: Session = Depends(get_db)) -> HealthCheckResponse:
         app_name=settings.app_name,
         environment=settings.app_env,
         phase="v1.0-ga",
-        database="sqlite",
+        database=db.get_bind().dialect.name,
         table_count=len(tables),
     )

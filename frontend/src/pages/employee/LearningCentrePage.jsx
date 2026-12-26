@@ -21,7 +21,7 @@ export function LearningCentrePage() {
   const [feedback, setFeedback] = useState(null)
   const [submitting, setSubmitting] = useState(false)
 
-  const list = resources || []
+  const list = useMemo(() => resources || [], [resources])
   const categories = useMemo(
     () => ['all', ...Array.from(new Set(list.map((r) => r.category)))],
     [list],

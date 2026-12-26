@@ -467,7 +467,7 @@ def create_employee_with_onboarding(
     buddy_id = payload.get("buddy_id")
     if buddy_id is not None:
         buddy = db.get(User, buddy_id)
-        if not buddy or buddy.account_status == "deactivated":
+        if not buddy or buddy.account_status in ("deactivated", "archived"):
             raise HTTPException(status_code=404, detail="Selected onboarding buddy not found or inactive.")
 
     start_dt: date = payload["start_date"]
@@ -763,8 +763,8 @@ def verify_activation_token(db: Session, raw_token: str) -> dict[str, Any]:
         return {"valid": False, "message": "This activation link has expired. Contact HR for a new invite."}
 
     user = rec.user
-    if not user or user.account_status == "deactivated":
-        return {"valid": False, "message": "This account has been deactivated."}
+    if not user or user.account_status in ("deactivated", "archived"):
+        return {"valid": False, "message": "This account is deactivated or archived."}
 
     return {
         "valid": True,
@@ -802,8 +802,8 @@ def activate_account_with_token(
         raise HTTPException(status_code=400, detail="This activation link has expired.")
 
     user = rec.user
-    if not user or user.account_status == "deactivated":
-        raise HTTPException(status_code=403, detail="This account has been deactivated.")
+    if not user or user.account_status in ("deactivated", "archived"):
+        raise HTTPException(status_code=403, detail="This account is deactivated or archived.")
 
     now = _utcnow()
     user.hashed_password = hash_password(password)
@@ -853,7 +853,7 @@ def request_password_reset(db: Session, email_raw: str) -> dict[str, Any]:
         "If an active account matches that email address, password reset instructions have been processed."
     )
 
-    if not user or not user.is_active or user.account_status == "deactivated":
+    if not user or not user.is_active or user.account_status in ("deactivated", "archived"):
         return {"status": "ok", "message": generic_msg, "email_delivery_configured": is_email_configured()}
 
     now = _utcnow()

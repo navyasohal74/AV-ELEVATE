@@ -98,6 +98,7 @@ export function CopilotWorkspace({ scope }) {
   const [reindexing, setReindexing] = useState(false)
   const [reindexNotice, setReindexNotice] = useState(null)
   const endRef = useRef(null)
+  const msgSeqRef = useRef(0)
 
   const loadContext = useCallback(async () => {
     setLoading(true)
@@ -146,8 +147,9 @@ export function CopilotWorkspace({ scope }) {
     setDraft('')
     setChatError(null)
 
+    const seq = ++msgSeqRef.current
     const optimisticUserMsg = {
-      id: `tmp-${Date.now()}`,
+      id: `tmp-${seq}`,
       sender: 'user',
       content: q,
       citations: [],
@@ -158,10 +160,11 @@ export function CopilotWorkspace({ scope }) {
     try {
       const res = await copilotService.ask(q, { scope, conversationId })
       setConversationId(res.conversation_id)
+      const aSeq = ++msgSeqRef.current
       setMessages((prev) => [
         ...prev,
         {
-          id: `asst-${Date.now()}`,
+          id: `asst-${aSeq}`,
           sender: 'assistant',
           content: res.answer,
           citations: res.citations || [],

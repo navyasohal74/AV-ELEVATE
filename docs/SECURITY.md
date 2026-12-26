@@ -18,7 +18,7 @@
 ## Server-Side RBAC & IDOR Protection
 - **Employees:** Restricted to own records via `assert_self_employee(employee_id, current_user)`. Cannot access directories, manager endpoints, HR endpoints, or other employees' documents/tasks/goals/feedback/notifications.
 - **Managers:** Scoped strictly to direct reports via `assert_self_manager` + `_assert_assigned` (`OnboardingProfile.manager_id == current_user.id`). Cannot update employee-owned or HR-owned tasks, cannot access unassigned teams, and cannot act on HR-only interventions or org memory.
-- **Dual-hat HR leads:** `require_manager_access` permits HR accounts **only** when they directly manage at least one `OnboardingProfile` (e.g., `Sonal Arora`).
+- **Dual-hat HR leads:** `require_manager_access` permits HR accounts **only** when they directly manage at least one `OnboardingProfile` (e.g., `Ananya Sharma`).
 - **HR:** Organisation-wide access via `require_hr`, with privacy safeguards on feedback and Onboarding Memory.
 - **Legacy routes hardened in Phase 8:** `/api/v1/manager/{id}/interventions/{id}/decision`, `/api/v1/hr/interventions/{id}/decision`, and `PATCH /api/v1/manager/{id}/nudges/{id}` now delegate directly to Phase 7 `decide_intervention_v2` and Phase 6 `transition_nudge_status` so audit logs, rejection reasons, and duplicate-execution `409` guards cannot be bypassed.
 

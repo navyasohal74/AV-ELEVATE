@@ -4,11 +4,11 @@ Preserves all Phase 1 records (departments, managers, 5 new joiners) and adds:
 - Realistic onboarding buddies & department peers
 - 20 role-specific onboarding tasks per employee whose completion counts match
   the exact required progress percentages:
-    Dev Malhotra  = 15 / 20 (75%)
-    Isha Khanna   =  9 / 20 (45%)
-    Karan Bedi    = 18 / 20 (90%)
-    Meera Sethi   =  7 / 20 (35%)
-    Arjun Rao     = 12 / 20 (60%)
+    Aarav Mehta  = 15 / 20 (75%)
+    Priya Nair   =  9 / 20 (45%)
+    Rohan Gupta    = 18 / 20 (90%)
+    Sneha Iyer   =  7 / 20 (35%)
+    Kabir Malhotra     = 12 / 20 (60%)
 - Milestones (including Go-live readiness)
 - Required joining documents per employee
 - Approved policies, POSH training & role-specific learning resources with knowledge checks
@@ -55,10 +55,10 @@ def _utcnow() -> datetime:
 def _ensure_buddies(db, departments: dict[str, Department]) -> dict[str, User]:
     """Create onboarding buddies / team peers without touching the 5 new joiners."""
     buddies_spec = [
-        ("Kabir Sharma", "kabir.sharma@elevate.local", "Senior Software Engineer", "Technology"),
-        ("Ananya Nair", "ananya.nair@elevate.local", "Senior Product Engineer", "Technology"),
-        ("Neha Verma", "neha.verma@elevate.local", "People Partner", "HR"),
-        ("Rohan Kulkarni", "rohan.kulkarni@elevate.local", "Senior Customer Success Manager", "Customer Success"),
+        ("Siddharth Joshi", "siddharth.joshi@elevate.local", "Senior Software Engineer", "Technology"),
+        ("Divya Menon", "divya.menon@elevate.local", "Senior Product Engineer", "Technology"),
+        ("Kunal Bansal", "kunal.bansal@elevate.local", "People Partner", "HR"),
+        ("Tanvi Deshmukh", "tanvi.deshmukh@elevate.local", "Senior Customer Success Manager", "Customer Success"),
     ]
     result: dict[str, User] = {}
     for full_name, email, designation, dept_name in buddies_spec:
@@ -105,28 +105,28 @@ BASE_TASK_BLUEPRINT = [
 ]
 
 ROLE_CUSTOM_TITLES = {
-    "Dev Malhotra": {
+    "Aarav Mehta": {
         "Job-specific learning": "Technical training & engineering stack onboarding",
         "Role shadowing": "Code review & production release shadowing",
         "Business overview": "Platform architecture & product domain overview",
         "Role alignment discussion": "Manager feedback on technical training & role alignment",
     },
-    "Isha Khanna": {
+    "Priya Nair": {
         "Job-specific learning": "Product engineering & design-system training",
         "Role shadowing": "Sprint planning & product discovery shadowing",
         "Business overview": "Customer journey & product metrics overview",
     },
-    "Karan Bedi": {
+    "Rohan Gupta": {
         "Job-specific learning": "ATS workflow & structured interviewing training",
         "Role shadowing": "Live candidate screening & debrief shadowing",
         "Business overview": "Hiring plan & department workforce overview",
     },
-    "Meera Sethi": {
+    "Sneha Iyer": {
         "Job-specific learning": "HRIS & employee lifecycle operations training",
         "Role shadowing": "Onboarding ops & policy helpdesk shadowing",
         "Business overview": "People strategy & functional business orientation",
     },
-    "Arjun Rao": {
+    "Kabir Malhotra": {
         "Job-specific learning": "Customer & product training certification",
         "Role shadowing": "QBR & customer escalation shadowing",
         "Business overview": "Functional business & revenue retention overview",
@@ -137,39 +137,39 @@ ROLE_CUSTOM_TITLES = {
 # Index 0..19 -> TaskStatus.COMPLETED / IN_PROGRESS / PENDING
 EMPLOYEE_TASK_STATES = {
     # 15 / 20 = 75% — Technical training completed; manager feedback pending
-    "Dev Malhotra": {
+    "Aarav Mehta": {
         "completed": set(range(0, 15)),
         "in_progress": {15},
         # 16, 17 (manager feedback/role alignment pending!), 18, 19 remain NOT STARTED
     },
     # 9 / 20 = 45% — Job-specific training and role shadowing in progress
-    "Isha Khanna": {
+    "Priya Nair": {
         "completed": {0, 1, 2, 3, 4, 5, 6, 8, 9},
         "in_progress": {12, 13},  # Job-specific learning & role shadowing in progress
     },
     # 18 / 20 = 90% — Almost completed onboarding; 90-day milestone review approaching
-    "Karan Bedi": {
+    "Rohan Gupta": {
         "completed": set(range(0, 18)),
         "in_progress": {18},  # 90-day milestone review approaching
     },
     # 7 / 20 = 35% — POSH training and business orientation pending
-    "Meera Sethi": {
+    "Sneha Iyer": {
         "completed": {0, 1, 2, 3, 4, 5, 6},
         "in_progress": {8},  # systems setup in progress; POSH (10) & business orientation (7) NOT STARTED
     },
     # 12 / 20 = 60% — Customer and product training completed; functional business overview pending
-    "Arjun Rao": {
+    "Kabir Malhotra": {
         "completed": {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12},  # includes customer & product training (12)
         "in_progress": {13},  # business overview (14) remains NOT STARTED / pending
     },
 }
 
 BUDDY_MAP = {
-    "Dev Malhotra": "Kabir Sharma",
-    "Isha Khanna": "Ananya Nair",
-    "Karan Bedi": "Neha Verma",
-    "Meera Sethi": "Neha Verma",
-    "Arjun Rao": "Rohan Kulkarni",
+    "Aarav Mehta": "Siddharth Joshi",
+    "Priya Nair": "Divya Menon",
+    "Rohan Gupta": "Kunal Bansal",
+    "Sneha Iyer": "Kunal Bansal",
+    "Kabir Malhotra": "Tanvi Deshmukh",
 }
 
 
@@ -493,7 +493,7 @@ def _seed_employee_details(db, profile: OnboardingProfile, buddies: dict[str, Us
             if owner_type == OwnerType.MANAGER and profile.manager_id:
                 responsible_id = profile.manager_id
             elif owner_type == OwnerType.HR:
-                hr_lead = db.scalar(select(User).where(User.email == "sonal.arora@elevate.local"))
+                hr_lead = db.scalar(select(User).where(User.email == "ananya.sharma@elevate.local"))
                 responsible_id = hr_lead.id if hr_lead else None
 
             dep_id = created_tasks[dep_idx].id if dep_idx is not None else None
@@ -538,11 +538,11 @@ def _seed_employee_details(db, profile: OnboardingProfile, buddies: dict[str, Us
             ms_status = TaskStatus.COMPLETED if (today - start_dt).days > target_day + 2 and profile.progress_percent >= 60 else (
                 TaskStatus.IN_PROGRESS if abs((today - start_dt).days - target_day) <= 10 else TaskStatus.PENDING
             )
-            if name == "Karan Bedi" and target_day <= 60:
+            if name == "Rohan Gupta" and target_day <= 60:
                 ms_status = TaskStatus.COMPLETED
-            elif name == "Dev Malhotra" and target_day <= 30:
+            elif name == "Aarav Mehta" and target_day <= 30:
                 ms_status = TaskStatus.COMPLETED
-            elif name == "Meera Sethi" and target_day == 0:
+            elif name == "Sneha Iyer" and target_day == 0:
                 ms_status = TaskStatus.COMPLETED
             db.add(
                 Milestone(
@@ -587,11 +587,11 @@ def _seed_employee_details(db, profile: OnboardingProfile, buddies: dict[str, Us
     ).all()
     if not existing_shadow:
         shadow_specs = {
-            "Dev Malhotra": [("Kabir Sharma", "Production deployment & monitoring walkthrough", TaskStatus.COMPLETED), ("Ananya Nair", "Architecture RFC review session", TaskStatus.PENDING)],
-            "Isha Khanna": [("Ananya Nair", "Product discovery & PRD review shadowing", TaskStatus.IN_PROGRESS), ("Rohan Kulkarni", "Customer feedback triage call", TaskStatus.PENDING)],
-            "Karan Bedi": [("Neha Verma", "Offer calibration & stakeholder debrief", TaskStatus.COMPLETED), ("Sonal Arora", "Quarterly workforce planning preview", TaskStatus.COMPLETED)],
-            "Meera Sethi": [("Neha Verma", "Employee onboarding ops queue shadowing", TaskStatus.PENDING), ("Sonal Arora", "Policy exception handling walkthrough", TaskStatus.PENDING)],
-            "Arjun Rao": [("Rohan Kulkarni", "Enterprise account QBR shadowing", TaskStatus.COMPLETED), ("Rhea Kapoor", "Product roadmap briefing for CS", TaskStatus.PENDING)],
+            "Aarav Mehta": [("Siddharth Joshi", "Production deployment & monitoring walkthrough", TaskStatus.COMPLETED), ("Divya Menon", "Architecture RFC review session", TaskStatus.PENDING)],
+            "Priya Nair": [("Divya Menon", "Product discovery & PRD review shadowing", TaskStatus.IN_PROGRESS), ("Tanvi Deshmukh", "Customer feedback triage call", TaskStatus.PENDING)],
+            "Rohan Gupta": [("Kunal Bansal", "Offer calibration & stakeholder debrief", TaskStatus.COMPLETED), ("Ananya Sharma", "Quarterly workforce planning preview", TaskStatus.COMPLETED)],
+            "Sneha Iyer": [("Kunal Bansal", "Employee onboarding ops queue shadowing", TaskStatus.PENDING), ("Ananya Sharma", "Policy exception handling walkthrough", TaskStatus.PENDING)],
+            "Kabir Malhotra": [("Tanvi Deshmukh", "Enterprise account QBR shadowing", TaskStatus.COMPLETED), ("Neha Kapoor", "Product roadmap briefing for CS", TaskStatus.PENDING)],
         }
         for idx, (mentor, topic, st) in enumerate(shadow_specs.get(name, [])):
             db.add(
@@ -628,31 +628,31 @@ def _seed_employee_details(db, profile: OnboardingProfile, buddies: dict[str, Us
     ).all()
     if not existing_goals:
         goals_map = {
-            "Dev Malhotra": [
+            "Aarav Mehta": [
                 ("role_expectation", "Ship first two scoped backend/frontend PRs with clean test coverage", OnboardingPhase.DAY_1_30, 100, TaskStatus.COMPLETED, "Completed both PRs and resolved peer review comments quickly."),
                 ("personal_goal", "Deepen distributed systems & API performance skills", OnboardingPhase.DAY_30_90, 60, TaskStatus.IN_PROGRESS, "Reviewing caching patterns and database query plans."),
-                ("competency", "Software engineering reliability & technical communication", OnboardingPhase.DAY_30_90, 50, TaskStatus.IN_PROGRESS, "Waiting on manager feedback from Aditya to calibrate focus areas."),
+                ("competency", "Software engineering reliability & technical communication", OnboardingPhase.DAY_30_90, 50, TaskStatus.IN_PROGRESS, "Waiting on manager feedback from Rahul to calibrate focus areas."),
                 ("skill", "Automated testing & observability instrumentation", OnboardingPhase.DAY_30_90, 40, TaskStatus.IN_PROGRESS, ""),
             ],
-            "Isha Khanna": [
+            "Priya Nair": [
                 ("role_expectation", "Contribute independently to one sprint feature discovery-to-ship cycle", OnboardingPhase.DAY_30_90, 45, TaskStatus.IN_PROGRESS, "Shadowing sprint planning and customer calls with Ananya."),
                 ("personal_goal", "Strengthen product understanding across core onboarding workflows", OnboardingPhase.DAY_1_30, 55, TaskStatus.IN_PROGRESS, ""),
                 ("competency", "Cross-functional collaboration with Design, PM & CS", OnboardingPhase.DAY_30_90, 40, TaskStatus.IN_PROGRESS, ""),
                 ("skill", "Feature instrumentation & product analytics interpretation", OnboardingPhase.DAY_30_90, 25, TaskStatus.PENDING, ""),
             ],
-            "Karan Bedi": [
+            "Rohan Gupta": [
                 ("role_expectation", "Own end-to-end screening pipeline for 3 open requisitions", OnboardingPhase.DAY_30_90, 95, TaskStatus.IN_PROGRESS, "Pipeline SLA consistently under 48 hours."),
                 ("personal_goal", "Master structured recruitment processes and debrief facilitation", OnboardingPhase.DAY_1_30, 100, TaskStatus.COMPLETED, "Completed shadowing and calibrated scorecards with hiring leads."),
                 ("competency", "Hiring manager stakeholder management", OnboardingPhase.DAY_30_90, 85, TaskStatus.IN_PROGRESS, "Preparing summary for 90-day milestone review."),
                 ("skill", "Talent analytics & funnel conversion reporting", OnboardingPhase.DAY_30_90, 75, TaskStatus.IN_PROGRESS, ""),
             ],
-            "Meera Sethi": [
+            "Sneha Iyer": [
                 ("role_expectation", "Process onboarding checklists and compliance trackers with zero missed SLAs", OnboardingPhase.DAY_1_30, 40, TaskStatus.IN_PROGRESS, ""),
                 ("personal_goal", "Build fluency in people operations workflows & HRIS hygiene", OnboardingPhase.DAY_1_30, 35, TaskStatus.IN_PROGRESS, ""),
                 ("competency", "Company policy understanding (POSH, Leave, Data Privacy)", OnboardingPhase.DAY_1_30, 20, TaskStatus.PENDING, "Need to prioritize POSH training module this week."),
                 ("skill", "Confidential employee communication & documentation audits", OnboardingPhase.DAY_30_90, 20, TaskStatus.PENDING, ""),
             ],
-            "Arjun Rao": [
+            "Kabir Malhotra": [
                 ("role_expectation", "Lead onboarding kickoff check-ins for 5 new customer accounts", OnboardingPhase.DAY_30_90, 65, TaskStatus.IN_PROGRESS, ""),
                 ("personal_goal", "Complete product mastery certification & customer health playbook", OnboardingPhase.DAY_1_30, 100, TaskStatus.COMPLETED, "Certification completed; applying health scoring in shadowing calls."),
                 ("competency", "Customer understanding & proactive renewal storytelling", OnboardingPhase.DAY_30_90, 55, TaskStatus.IN_PROGRESS, ""),
@@ -692,15 +692,15 @@ def _seed_employee_details(db, profile: OnboardingProfile, buddies: dict[str, Us
         completed_at = None
         if res.title == "Day 1 Joining Essentials & Benefits Guide":
             status, passed, completed_at = "completed", True, _utcnow() - timedelta(days=10)
-        elif res.title == "POSH Awareness & Respectful Workplace" and name != "Meera Sethi":
+        elif res.title == "POSH Awareness & Respectful Workplace" and name != "Sneha Iyer":
             status, passed, completed_at = "completed", True, _utcnow() - timedelta(days=8)
         elif res.title == "Code of Conduct & Workplace Ethics" and profile.progress_percent >= 60:
             status, passed, completed_at = "completed", True, _utcnow() - timedelta(days=7)
-        elif res.title == "Engineering Architecture & PR Standards" and name == "Dev Malhotra":
+        elif res.title == "Engineering Architecture & PR Standards" and name == "Aarav Mehta":
             status, passed, completed_at = "completed", True, _utcnow() - timedelta(days=5)
-        elif res.title == "Product Discovery & Cross-Functional Rituals" and name == "Isha Khanna":
+        elif res.title == "Product Discovery & Cross-Functional Rituals" and name == "Priya Nair":
             status = "in_progress"
-        elif res.title == "Customer Success Lifecycle & Product Mastery" and name == "Arjun Rao":
+        elif res.title == "Customer Success Lifecycle & Product Mastery" and name == "Kabir Malhotra":
             status, passed, completed_at = "completed", True, _utcnow() - timedelta(days=4)
 
         db.add(

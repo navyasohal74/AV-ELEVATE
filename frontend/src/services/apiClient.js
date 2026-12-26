@@ -47,7 +47,7 @@ function notifyUnauthorized(path, status) {
 }
 
 async function parseError(response) {
-  let detail = null
+  let detail
   try {
     detail = await response.json()
   } catch {

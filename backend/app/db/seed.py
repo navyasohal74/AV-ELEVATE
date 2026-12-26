@@ -40,10 +40,10 @@ def seed_database() -> None:
 
         # 2. Hiring Managers & HR Lead
         managers_spec = [
-            ("Aditya Mehra", "aditya.mehra@elevate.local", UserRole.MANAGER, "Engineering Manager", "Technology"),
-            ("Rhea Kapoor", "rhea.kapoor@elevate.local", UserRole.MANAGER, "Product Engineering Manager", "Technology"),
-            ("Sonal Arora", "sonal.arora@elevate.local", UserRole.HR, "Head of People & Talent", "HR"),
-            ("Manav Khanna", "manav.khanna@elevate.local", UserRole.MANAGER, "Customer Success Manager", "Customer Success"),
+            ("Rahul Verma", "rahul.verma@elevate.local", UserRole.MANAGER, "Engineering Manager", "Technology"),
+            ("Neha Kapoor", "neha.kapoor@elevate.local", UserRole.MANAGER, "Product Engineering Manager", "Technology"),
+            ("Ananya Sharma", "ananya.sharma@elevate.local", UserRole.HR, "Head of People & Talent", "HR"),
+            ("Vikram Singh", "vikram.singh@elevate.local", UserRole.MANAGER, "Customer Success Manager", "Customer Success"),
         ]
         users_by_name: dict[str, User] = {}
         for full_name, email, role, designation, dept_name in managers_spec:
@@ -64,11 +64,11 @@ def seed_database() -> None:
         today = date.today()
         employees_spec = [
             {
-                "full_name": "Dev Malhotra",
-                "email": "dev.malhotra@elevate.local",
+                "full_name": "Aarav Mehta",
+                "email": "aarav.mehta@elevate.local",
                 "department": "Technology",
                 "designation": "Software Engineer",
-                "manager": "Aditya Mehra",
+                "manager": "Rahul Verma",
                 "progress": 75,
                 "phase": OnboardingPhase.DAY_30_90,
                 "days_elapsed": 52,
@@ -77,11 +77,11 @@ def seed_database() -> None:
                 "scenario": "Technical training completed; manager feedback pending.",
             },
             {
-                "full_name": "Isha Khanna",
-                "email": "isha.khanna@elevate.local",
+                "full_name": "Priya Nair",
+                "email": "priya.nair@elevate.local",
                 "department": "Technology",
                 "designation": "Product Engineer",
-                "manager": "Rhea Kapoor",
+                "manager": "Neha Kapoor",
                 "progress": 45,
                 "phase": OnboardingPhase.DAY_1_30,
                 "days_elapsed": 24,
@@ -90,11 +90,11 @@ def seed_database() -> None:
                 "scenario": "Job-specific training and role shadowing in progress.",
             },
             {
-                "full_name": "Karan Bedi",
-                "email": "karan.bedi@elevate.local",
+                "full_name": "Rohan Gupta",
+                "email": "rohan.gupta@elevate.local",
                 "department": "HR",
                 "designation": "Talent Acquisition Associate",
-                "manager": "Sonal Arora",
+                "manager": "Ananya Sharma",
                 "progress": 90,
                 "phase": OnboardingPhase.DAY_30_90,
                 "days_elapsed": 81,
@@ -103,11 +103,11 @@ def seed_database() -> None:
                 "scenario": "Almost completed onboarding; 90-day milestone review approaching.",
             },
             {
-                "full_name": "Meera Sethi",
-                "email": "meera.sethi@elevate.local",
+                "full_name": "Sneha Iyer",
+                "email": "sneha.iyer@elevate.local",
                 "department": "HR",
                 "designation": "People Operations Associate",
-                "manager": "Sonal Arora",
+                "manager": "Ananya Sharma",
                 "progress": 35,
                 "phase": OnboardingPhase.DAY_1_30,
                 "days_elapsed": 19,
@@ -116,11 +116,11 @@ def seed_database() -> None:
                 "scenario": "POSH training and business orientation pending.",
             },
             {
-                "full_name": "Arjun Rao",
-                "email": "arjun.rao@elevate.local",
+                "full_name": "Kabir Malhotra",
+                "email": "kabir.malhotra@elevate.local",
                 "department": "Customer Success",
                 "designation": "Customer Success Associate",
-                "manager": "Manav Khanna",
+                "manager": "Vikram Singh",
                 "progress": 60,
                 "phase": OnboardingPhase.DAY_30_90,
                 "days_elapsed": 40,

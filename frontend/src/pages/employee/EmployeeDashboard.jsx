@@ -66,7 +66,7 @@ export function EmployeeDashboard() {
 
   if (!data) return null
 
-  const { profile, stats, next_milestone, upcoming_activities, pending_activities, completed_activities, phase_summaries, announcements, recommendations } = data
+  const { profile, stats, next_milestone, pending_activities, completed_activities, phase_summaries, announcements, recommendations } = data
   const healthBadge =
     profile.health_status === 'at_risk'
       ? { label: 'Needs Attention', variant: 'rose' }

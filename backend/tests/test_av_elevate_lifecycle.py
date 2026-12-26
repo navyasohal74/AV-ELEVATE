@@ -76,13 +76,13 @@ def main():
                 time.sleep(0.25)
 
         # 1. Existing seeded accounts login cleanly
-        st, dev_login = login("dev.malhotra@elevate.local")
+        st, aarav_login = login("aarav.mehta@elevate.local")
         assert st == 200
-        dev_tok, dev_id = dev_login["access_token"], dev_login["user"]["id"]
-        st, ad_login = login("aditya.mehra@elevate.local")
+        aarav_tok, aarav_id = aarav_login["access_token"], aarav_login["user"]["id"]
+        st, ad_login = login("rahul.verma@elevate.local")
         assert st == 200
         ad_tok, ad_id = ad_login["access_token"], ad_login["user"]["id"]
-        st, hr_login = login("sonal.arora@elevate.local")
+        st, hr_login = login("ananya.sharma@elevate.local")
         assert st == 200
         hr_tok, hr_id = hr_login["access_token"], hr_login["user"]["id"]
         print("1. SEEDED LOGINS (EMPLOYEE/MANAGER/HR) OK")
@@ -94,7 +94,7 @@ def main():
         print("2. ROOT BRANDING (AV Elevate by AceVector) OK")
 
         # 3. RBAC: Employee & Manager blocked (403) from HR Employee Management
-        for bad_tok in (dev_tok, ad_tok):
+        for bad_tok in (aarav_tok, ad_tok):
             st, _ = req("GET", "/hr/management/meta", token=bad_tok)
             assert st == 403
             st, _ = req("GET", "/hr/management/employees", token=bad_tok)
@@ -126,7 +126,7 @@ def main():
                 "department_id": tech_dept["id"],
                 "designation": "Engineer",
                 "start_date": date.today().isoformat(),
-                "manager_id": dev_id,
+                "manager_id": aarav_id,
             },
             token=hr_tok,
         )
@@ -173,7 +173,7 @@ def main():
         assert gen["documents_created"] == 5
         assert gen["resources_assigned"] >= 1
         assert emp["account_status"] == "pending_activation" and emp["is_active"] is False
-        assert emp["role"] == "employee" and emp["created_by_name"] == "Sonal Arora"
+        assert emp["role"] == "employee" and emp["created_by_name"] == "Ananya Sharma"
         assert created["activation"]["email_delivery"]["sent"] is False
         dev_url = created["activation"]["dev_activation_url"]
         assert dev_url and "token=" in dev_url
@@ -281,7 +281,7 @@ def main():
         priya_tok = priya_login["access_token"]
         st, priya_ov = req("GET", f"/employee/{new_emp_id}/overview", token=priya_tok)
         assert st == 200 and priya_ov["stats"]["total_tasks"] == 20
-        st, _ = req("GET", f"/employee/{dev_id}/overview", token=priya_tok)
+        st, _ = req("GET", f"/employee/{aarav_id}/overview", token=priya_tok)
         assert st == 403
         st, _ = req("GET", "/hr/management/employees", token=priya_tok)
         assert st == 403

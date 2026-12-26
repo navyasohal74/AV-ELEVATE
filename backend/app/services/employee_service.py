@@ -530,8 +530,8 @@ async def save_document_upload(
             detail=f"Unsupported file type '{ext}'. Allowed: {', '.join(sorted(ALLOWED_UPLOAD_EXTENSIONS))}.",
         )
 
-    content = await upload.read()
     max_bytes = settings.max_upload_size_mb * 1024 * 1024
+    content = await upload.read(max_bytes + 1)
     if len(content) == 0:
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
     if len(content) > max_bytes:

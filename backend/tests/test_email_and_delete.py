@@ -251,15 +251,15 @@ def main():
             except Exception:
                 time.sleep(0.25)
 
-        st, hr_l = req("POST", "/auth/login", {"email": "sonal.arora@elevate.local", "password": DEMO_PW})
+        st, hr_l = req("POST", "/auth/login", {"email": "ananya.sharma@elevate.local", "password": DEMO_PW})
         assert st == 200
         hr_tok = hr_l["access_token"]
-        st, ad_l = req("POST", "/auth/login", {"email": "aditya.mehra@elevate.local", "password": DEMO_PW})
+        st, ad_l = req("POST", "/auth/login", {"email": "rahul.verma@elevate.local", "password": DEMO_PW})
         assert st == 200
         ad_tok, ad_id = ad_l["access_token"], ad_l["user"]["id"]
-        st, dev_l = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": DEMO_PW})
+        st, dev_l = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": DEMO_PW})
         assert st == 200
-        dev_tok, dev_id = dev_l["access_token"], dev_l["user"]["id"]
+        aarav_tok, aarav_id = dev_l["access_token"], dev_l["user"]["id"]
 
         # 4. Meta exposes allowed_work_email_domains & SMTP ready
         st, meta = req("GET", "/hr/management/meta", token=hr_tok)
@@ -308,7 +308,7 @@ def main():
         print("5. CASE-INSENSITIVE DUPLICATE EMAIL (409) OK")
 
         # 8. Employee & Manager denied (403) on delete/archive/restore endpoints
-        for tok in (dev_tok, ad_tok):
+        for tok in (aarav_tok, ad_tok):
             st, _ = req("GET", f"/hr/management/employees/{maya_id}/delete-eligibility", token=tok)
             assert st == 403
             st, _ = req("POST", f"/hr/management/employees/{maya_id}/archive", {}, token=tok)
@@ -331,34 +331,34 @@ def main():
         assert st == 404
         print("7. PERMANENT DELETE (ELIGIBLE UNACTIVATED EMPLOYEE, ZERO ORPHANS) OK")
 
-        # 10. Permanent delete BLOCKED (409) for Dev Malhotra (activated + history!)
-        st, elig_d = req("GET", f"/hr/management/employees/{dev_id}/delete-eligibility", token=hr_tok)
+        # 10. Permanent delete BLOCKED (409) for Aarav Mehta (activated + history!)
+        st, elig_d = req("GET", f"/hr/management/employees/{aarav_id}/delete-eligibility", token=hr_tok)
         assert st == 200 and elig_d["eligible"] is False and len(elig_d["reasons"]) >= 2
-        st, _ = req("DELETE", f"/hr/management/employees/{dev_id}?confirm_email=dev.malhotra@elevate.local", token=hr_tok)
+        st, _ = req("DELETE", f"/hr/management/employees/{aarav_id}?confirm_email=aarav.mehta@elevate.local", token=hr_tok)
         assert st == 409
         print("8. PERMANENT DELETE BLOCKED FOR EMPLOYEE WITH HISTORY (409) OK:", elig_d["reasons"][:2])
 
         # 11. Safe Archive -> revokes JWT, blocks login, hides from active lists -> Restore brings back!
-        st, arch = req("POST", f"/hr/management/employees/{dev_id}/archive", {"reason": "QA archive test"}, token=hr_tok)
+        st, arch = req("POST", f"/hr/management/employees/{aarav_id}/archive", {"reason": "QA archive test"}, token=hr_tok)
         assert st == 200 and arch["account_status"] == "archived" and arch["is_active"] is False
-        st, _ = req("GET", "/auth/me", token=dev_tok)
+        st, _ = req("GET", "/auth/me", token=aarav_tok)
         assert st == 401, "Archived employee active JWT must be revoked!"
-        st, _ = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": DEMO_PW})
+        st, _ = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": DEMO_PW})
         assert st == 401, "Archived employee must not be able to log in!"
         st, active_hr = req("GET", "/hr/employees", token=hr_tok)
-        assert all(r["employee_id"] != dev_id for r in active_hr), "Archived employee must not appear in active HR list!"
+        assert all(r["employee_id"] != aarav_id for r in active_hr), "Archived employee must not appear in active HR list!"
         st, ad_team = req("GET", f"/manager/{ad_id}/employees", token=ad_tok)
-        assert all(r["employee_id"] != dev_id for r in ad_team), "Archived employee must not appear in active manager team!"
+        assert all(r["employee_id"] != aarav_id for r in ad_team), "Archived employee must not appear in active manager team!"
         st, arch_list = req("GET", "/hr/management/employees?account_status=archived", token=hr_tok)
-        assert any(r["employee_id"] == dev_id for r in arch_list)
-        st, _ = req("POST", f"/hr/management/employees/{dev_id}/activation-invite", {}, token=hr_tok)
+        assert any(r["employee_id"] == aarav_id for r in arch_list)
+        st, _ = req("POST", f"/hr/management/employees/{aarav_id}/activation-invite", {}, token=hr_tok)
         assert st == 400, "Cannot send invite to archived employee!"
 
-        # Restore Dev cleanly and confirm historical tasks preserved + login works!
-        st, rest = req("POST", f"/hr/management/employees/{dev_id}/restore", {}, token=hr_tok)
+        # Restore Aarav cleanly and confirm historical tasks preserved + login works!
+        st, rest = req("POST", f"/hr/management/employees/{aarav_id}/restore", {}, token=hr_tok)
         assert st == 200 and rest["account_status"] == "active" and rest["is_active"] is True
         assert rest["progress_percent"] == 75 and len(rest["completed_tasks"]) == 15
-        st, _ = req("POST", "/auth/login", {"email": "dev.malhotra@elevate.local", "password": DEMO_PW})
+        st, _ = req("POST", "/auth/login", {"email": "aarav.mehta@elevate.local", "password": DEMO_PW})
         assert st == 200
         print("9. ARCHIVE -> REVOKE -> HIDE -> BLOCK INVITE -> RESTORE (HISTORY PRESERVED) OK")
 

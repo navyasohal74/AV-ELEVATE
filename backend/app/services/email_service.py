@@ -6,6 +6,7 @@ Invariants:
 - Never logs raw activation/reset tokens or SMTP credentials.
 """
 
+import html
 import logging
 import smtplib
 import time
@@ -105,22 +106,23 @@ def _send_with_retry(msg: EmailMessage, *, recipient_email: str, template: str) 
 
 
 def _branded_html(title: str, greeting: str, body_html: str, button_label: str, url: str, footnote: str) -> str:
+    safe_url = html.escape(url, quote=True)
     return f"""<!doctype html>
 <html>
-  <body style="font-family: Inter, Arial, sans-serif; background:#F8FAFC; color:#0F172A; padding:24px;">
-    <div style="max-width:520px; margin:0 auto; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:28px;">
+  <body style="font-family: Inter, Arial, sans-serif; background:#F0EEE7; color:#292A27; padding:24px;">
+    <div style="max-width:520px; margin:0 auto; background:#FBFAF6; border:1px solid #D8D3C8; border-radius:12px; padding:28px;">
       <div style="margin-bottom:18px;">
-        <span style="display:inline-block; background:#0F172A; color:#FFFFFF; font-weight:800; font-size:13px; padding:6px 10px; border-radius:8px; letter-spacing:0.5px;">AV</span>
+        <span style="display:inline-block; background:#292A27; color:#FBFAF6; font-weight:800; font-size:13px; padding:6px 10px; border-radius:8px; letter-spacing:0.5px;">AV</span>
         <span style="font-weight:700; font-size:16px; margin-left:8px; vertical-align:middle;">AV Elevate</span>
-        <span style="font-size:12px; color:#64748B; margin-left:4px; vertical-align:middle;">by AceVector</span>
+        <span style="font-size:12px; color:#77766F; margin-left:4px; vertical-align:middle;">by AceVector</span>
       </div>
-      <h2 style="font-size:18px; margin:0 0 12px 0;">{title}</h2>
-      <p style="font-size:14px; line-height:1.6; color:#334155;">{greeting}</p>
-      <p style="font-size:14px; line-height:1.6; color:#334155;">{body_html}</p>
+      <h2 style="font-size:18px; margin:0 0 12px 0;">{html.escape(title)}</h2>
+      <p style="font-size:14px; line-height:1.6; color:#3F3E39;">{greeting}</p>
+      <p style="font-size:14px; line-height:1.6; color:#3F3E39;">{body_html}</p>
       <div style="margin:22px 0;">
-        <a href="{url}" style="display:inline-block; background:#0F172A; color:#FFFFFF; text-decoration:none; font-size:14px; font-weight:600; padding:11px 20px; border-radius:8px;">{button_label}</a>
+        <a href="{safe_url}" style="display:inline-block; background:#805B3D; color:#FBFAF6; text-decoration:none; font-size:14px; font-weight:600; padding:11px 20px; border-radius:8px;">{html.escape(button_label)}</a>
       </div>
-      <p style="font-size:12px; line-height:1.5; color:#64748B; border-top:1px solid #F1F5F9; padding-top:14px; margin-bottom:0;">{footnote}</p>
+      <p style="font-size:12px; line-height:1.5; color:#77766F; border-top:1px solid #E6E3DA; padding-top:14px; margin-bottom:0;">{html.escape(footnote)}</p>
     </div>
   </body>
 </html>"""
@@ -149,8 +151,8 @@ def send_activation_email(
     msg.add_alternative(
         _branded_html(
             "Activate your AV Elevate account",
-            f"Hello {recipient_name},",
-            f"Welcome to AceVector! HR has prepared your 90-day onboarding workspace. Use the secure one-time link below (expires in {expires_hours} hours) to set your password and activate your account.",
+            f"Hello {html.escape(recipient_name)},",
+            f"Welcome to AceVector! HR has prepared your 90-day onboarding workspace. Use the secure one-time link below (expires in {int(expires_hours)} hours) to set your password and activate your account.",
             "Activate Account",
             activation_url,
             "If you were not expecting this invitation, please contact AceVector HR. — AV Elevate by AceVector",
@@ -182,8 +184,8 @@ def send_password_reset_email(
     msg.add_alternative(
         _branded_html(
             "Reset your password",
-            f"Hello {recipient_name},",
-            f"We received a request to reset your AV Elevate password. Click below to set a new password (link expires in {expires_minutes} minutes and signs out existing sessions).",
+            f"Hello {html.escape(recipient_name)},",
+            f"We received a request to reset your AV Elevate password. Click below to set a new password (link expires in {int(expires_minutes)} minutes and signs out existing sessions).",
             "Reset Password",
             reset_url,
             "If you did not request this reset, no action is needed and your current password stays active. — AV Elevate by AceVector",

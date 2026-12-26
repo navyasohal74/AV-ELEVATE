@@ -3,7 +3,7 @@
 Key design guarantees:
 - Every alert cites concrete SQLite database evidence (never fabricated).
 - Intelligent owner attribution routes reminders to the TRUE responsible owner
-  (e.g., Dev's pending manager feedback notifies Aditya Mehra, not Dev).
+  (e.g., Aarav's pending manager feedback notifies Rahul Verma, not Aarav).
 - Deduplication via `dedupe_key` prevents duplicate active nudges.
 - Re-evaluation automatically resolves nudges when their trigger clears.
 - Full immutable audit trail stored in `nudge_audit_logs`.
