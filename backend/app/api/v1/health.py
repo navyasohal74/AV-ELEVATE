@@ -20,7 +20,7 @@ def health_check(db: Session = Depends(get_db)) -> HealthCheckResponse:
         status="ok",
         app_name=settings.app_name,
         environment=settings.app_env,
-        phase="phase-5-gemini-rag-copilot",
+        phase="phase-6-smart-nudges",
         database="sqlite",
         table_count=len(tables),
     )

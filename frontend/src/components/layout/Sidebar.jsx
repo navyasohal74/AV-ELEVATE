@@ -47,8 +47,8 @@ export function Sidebar({ mobileOpen, onClose }) {
               <span className="font-display text-sm font-bold tracking-tight text-[#0F172A]">
                 NEXORA 90
               </span>
-              <span className="rounded bg-violet-50 border border-violet-100 px-1.5 py-0.5 text-[10px] font-medium text-violet-700">
-                P5
+              <span className="rounded bg-amber-50 border border-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
+                P6
               </span>
             </div>
             <p className="text-[11px] text-slate-500">Experience Intelligence</p>

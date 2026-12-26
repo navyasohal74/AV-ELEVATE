@@ -67,15 +67,19 @@ class SmartNudge(Base):
     __tablename__ = "smart_nudges"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    profile_id: Mapped[int] = mapped_column(
-        ForeignKey("onboarding_profiles.id", ondelete="CASCADE"), nullable=False, index=True
+    profile_id: Mapped[int | None] = mapped_column(
+        ForeignKey("onboarding_profiles.id", ondelete="CASCADE"), nullable=True, index=True
     )
     task_id: Mapped[int | None] = mapped_column(
         ForeignKey("onboarding_tasks.id", ondelete="SET NULL"), nullable=True
     )
+    rule_id: Mapped[str | None] = mapped_column(String(60), nullable=True, index=True)
+    dedupe_key: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
     friction_type: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     message: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    recommended_action: Mapped[str | None] = mapped_column(Text, nullable=True)
     owner_type: Mapped[OwnerType] = mapped_column(
         SAEnum(OwnerType), nullable=False, index=True
     )
@@ -86,10 +90,43 @@ class SmartNudge(Base):
         SAEnum(NudgeSeverity), default=NudgeSeverity.MEDIUM, nullable=False
     )
     status: Mapped[NudgeStatus] = mapped_column(
-        SAEnum(NudgeStatus), default=NudgeStatus.OPEN, nullable=False, index=True
+        SAEnum(NudgeStatus), default=NudgeStatus.ACTIVE, nullable=False, index=True
     )
+    acknowledged_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    acknowledged_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolved_by_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    escalated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    escalation_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    last_evaluated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, onupdate=_utcnow
+    )
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class NudgeAuditLog(Base):
+    """Immutable audit trail for SmartNudge lifecycle transitions and evidence snapshots."""
+
+    __tablename__ = "nudge_audit_logs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    nudge_id: Mapped[int] = mapped_column(
+        ForeignKey("smart_nudges.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    from_status: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    to_status: Mapped[str] = mapped_column(String(40), nullable=False)
+    actor_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    actor_role: Mapped[str] = mapped_column(String(30), default="system", nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evidence_snapshot_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
 class Intervention(Base):

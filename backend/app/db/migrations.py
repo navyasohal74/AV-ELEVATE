@@ -43,6 +43,19 @@ ADDITIVE_COLUMNS: dict[str, list[tuple[str, str]]] = {
         ("feedback_type", "VARCHAR(40) NOT NULL DEFAULT 'general'"),
         ("responses_json", "TEXT"),
     ],
+    "smart_nudges": [
+        ("rule_id", "VARCHAR(60)"),
+        ("dedupe_key", "VARCHAR(160)"),
+        ("evidence_json", "TEXT"),
+        ("recommended_action", "TEXT"),
+        ("acknowledged_by_id", "INTEGER"),
+        ("acknowledged_at", "DATETIME"),
+        ("resolved_by_id", "INTEGER"),
+        ("escalated_at", "DATETIME"),
+        ("escalation_reason", "TEXT"),
+        ("last_evaluated_at", "DATETIME"),
+        ("updated_at", "DATETIME"),
+    ],
 }
 
 

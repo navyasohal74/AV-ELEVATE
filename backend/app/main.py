@@ -6,6 +6,7 @@ from app.api.v1.router import api_router
 from app.core.config import get_settings
 from app.db.database import Base, engine
 from app.db.migrations import ensure_additive_columns
+from app.services.nudge_scheduler import scheduler
 import app.models  # noqa: F401 - register all ORM tables before create_all
 
 settings = get_settings()
@@ -13,10 +14,15 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Ensure SQLite schema and additive Phase 2 columns exist on startup."""
+    """Ensure SQLite schema, additive columns, and single-instance nudge scheduler."""
     Base.metadata.create_all(bind=engine)
     ensure_additive_columns(engine)
-    yield
+    if settings.nudge_evaluator_enabled:
+        await scheduler.start()
+    try:
+        yield
+    finally:
+        await scheduler.stop()
 
 
 app = FastAPI(

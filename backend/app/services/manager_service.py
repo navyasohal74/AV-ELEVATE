@@ -377,6 +377,8 @@ def update_manager_task(db: Session, manager_id: int, employee_id: int, task_id:
 
     pct, completed, total = emp_svc.recalculate_profile_progress(db, profile)
     db.commit()
+    from app.services.nudge_engine import evaluate_profile_nudges
+    evaluate_profile_nudges(db, profile.id, actor_user_id=manager_id, trigger="manager_task_update")
     db.refresh(task)
 
     all_tasks = db.scalars(select(OnboardingTask).where(OnboardingTask.profile_id == profile.id)).all()
@@ -462,6 +464,8 @@ def assign_buddy(db: Session, manager_id: int, employee_id: int, buddy_id: int) 
         raise HTTPException(status_code=400, detail="An employee cannot be their own buddy.")
     profile.buddy_id = buddy.id
     db.commit()
+    from app.services.nudge_engine import evaluate_profile_nudges
+    evaluate_profile_nudges(db, profile.id, actor_user_id=manager_id, trigger="buddy_assignment")
     db.refresh(profile)
     return {"employee_id": employee_id, "buddy": emp_svc.serialize_contact(buddy, "buddy")}
 

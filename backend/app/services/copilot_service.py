@@ -21,10 +21,17 @@ from app.services import employee_service as emp_svc
 from app.services import hr_service as hr_svc
 from app.services import manager_service as mgr_svc
 from app.services.gemini_service import generate_grounded_response, is_gemini_configured
+from app.services.nudge_engine import (
+    get_employee_notifications,
+    get_hr_friction_summary,
+    get_manager_nudges_summary,
+)
+from app.services.nudge_scheduler import scheduler as nudge_scheduler
 from app.services.rag_service import load_manifest, retrieve_relevant_chunks
 
 SUGGESTED_QUESTIONS = {
     "employee": [
+        "What should I address today?",
         "What should I focus on this week?",
         "Which onboarding tasks are still pending?",
         "Explain the leave policy.",
@@ -32,12 +39,14 @@ SUGGESTED_QUESTIONS = {
         "Which learning resources are relevant to my role?",
     ],
     "manager": [
+        "Which onboarding blockers require my attention?",
         "Which of my joiners need attention?",
         "What manager responsibilities are pending?",
         "Summarise my team's onboarding progress.",
         "Recommend actions for employees whose milestones are approaching.",
     ],
     "hr": [
+        "What are the most frequent onboarding bottlenecks?",
         "Which department has the lowest onboarding completion?",
         "What are the recurring onboarding bottlenecks?",
         "Summarise onboarding health across the organisation.",
@@ -82,6 +91,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
         ov = emp_svc.get_overview_payload(db, profile)
         tasks = emp_svc.get_tasks_for_profile(db, profile)
         resources = emp_svc.list_learning_resources(db, profile)
+        my_notifs = get_employee_notifications(db, user)
         ctx = {
             "employee": ov["profile"]["full_name"],
             "department": ov["profile"]["department"],
@@ -106,6 +116,16 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
                 for t in tasks if t["status"] != "completed"
             ],
             "completed_tasks_count": sum(1 for t in tasks if t["status"] == "completed"),
+            "my_smart_notifications": [
+                {
+                    "rule_id": n["rule_id"],
+                    "title": n["title"],
+                    "severity": n["severity"],
+                    "status": n["status"],
+                    "recommended_action": n["recommended_action"],
+                }
+                for n in my_notifs["active"][:8]
+            ],
             "learning_resources": [
                 {
                     "title": r["title"],
@@ -128,6 +148,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
 
     if effective_scope == "manager":
         ov = mgr_svc.get_manager_overview(db, user.id)
+        mgr_nudges = get_manager_nudges_summary(db, user)
         ctx = {
             "manager": ov["manager"]["full_name"],
             "department": ov["manager"]["department"],
@@ -152,13 +173,19 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
             "open_nudges": [
                 {
                     "employee": n["employee_name"],
+                    "rule_id": n["rule_id"],
                     "title": n["title"],
                     "severity": n["severity"],
+                    "status": n["status"],
                     "responsible_owner_type": n["owner_type"],
+                    "responsible_owner_name": n["responsible_owner_name"],
                     "message": n["message"],
+                    "evidence": n["evidence"],
+                    "recommended_action": n["recommended_action"],
                 }
-                for n in ov["nudges"] if n["status"] != "resolved"
-            ],
+                for n in mgr_nudges["nudges"] if n["status"] not in ("resolved", "dismissed")
+            ][:15],
+            "nudge_risk_summary": mgr_nudges["summary"],
             "interventions": [
                 {
                     "employee": i["employee_name"],
@@ -182,6 +209,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
     ov = hr_svc.get_hr_overview(db)
     health = hr_svc.get_hr_health_indicators(db)
     feedback = hr_svc.get_hr_feedback_summary(db)
+    friction = get_hr_friction_summary(db, nudge_scheduler.status())
     ctx = {
         "scope": "Organisation-wide HR Analytics (confidential feedback anonymised)",
         "stats": ov["stats"],
@@ -219,6 +247,12 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
             "avg_clarity": feedback["avg_clarity"],
             "by_category": feedback["by_category"],
             "by_department": feedback["by_department"],
+        },
+        "smart_nudge_friction_summary": {
+            "metrics": friction["metrics"],
+            "department_distribution": friction["department_distribution"],
+            "severity_breakdown": friction["severity_breakdown"],
+            "top_blockers": friction["top_blockers"],
         },
         "historical_trends_available": False,
     }

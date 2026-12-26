@@ -49,11 +49,16 @@ class NudgeSeverity(str, Enum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
+    CRITICAL = "critical"
 
 
 class NudgeStatus(str, Enum):
-    OPEN = "open"
+    DETECTED = "detected"
+    ACTIVE = "active"
+    OPEN = "open"  # Legacy alias treated identically to ACTIVE
     ACKNOWLEDGED = "acknowledged"
+    IN_PROGRESS = "in_progress"
+    ESCALATED = "escalated"
     RESOLVED = "resolved"
     DISMISSED = "dismissed"
 

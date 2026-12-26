@@ -317,6 +317,9 @@ def update_task_status(db: Session, profile: OnboardingProfile, task_id: int, ne
 
     pct, completed, total = recalculate_profile_progress(db, profile)
     db.commit()
+    # Lightweight single-profile friction re-evaluation (no full DB scan)
+    from app.services.nudge_engine import evaluate_profile_nudges
+    evaluate_profile_nudges(db, profile.id, actor_user_id=profile.employee_id, trigger="employee_task_update")
     db.refresh(task)
 
     all_tasks = db.scalars(

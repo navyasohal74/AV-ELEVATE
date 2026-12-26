@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     knowledge_base_dir: str = "./knowledge_base"
     vector_index_dir: str = "./vector_store"
 
+    # Smart Nudges & Friction Detection scheduler (Phase 6)
+    nudge_evaluator_enabled: bool = True
+    nudge_evaluator_interval_seconds: int = 3600
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
