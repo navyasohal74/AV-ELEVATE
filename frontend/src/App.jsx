@@ -1,6 +1,9 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { RoleProvider } from './context/RoleContext'
+import { RoleProvider, useAuth } from './context/RoleContext'
+import { ROLES } from './config/navigation'
+import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { AppShell } from './components/layout/AppShell'
+import { LoginPage } from './pages/auth/LoginPage'
 import { EmployeeDashboard } from './pages/employee/EmployeeDashboard'
 import { OnboardingJourneyPage } from './pages/employee/OnboardingJourneyPage'
 import { DocumentCentrePage } from './pages/employee/DocumentCentrePage'
@@ -22,76 +25,97 @@ import { HRInterventionsPage } from './pages/hr/HRInterventionsPage'
 import { ModulePlaceholder } from './pages/shared/ModulePlaceholder'
 import { NotFoundPage } from './pages/shared/NotFoundPage'
 
+function RoleHomeRedirect() {
+  const { user, isAuthenticated, authLoading } = useAuth()
+  if (authLoading) return null
+  if (!isAuthenticated || !user) return <Navigate to="/login" replace />
+  return <Navigate to={ROLES[user.role]?.defaultPath || '/employee'} replace />
+}
+
 export function App() {
   return (
     <RoleProvider>
       <BrowserRouter>
         <Routes>
-          <Route element={<AppShell />}>
-            <Route index element={<Navigate to="/employee" replace />} />
+          <Route path="/login" element={<LoginPage />} />
 
-            {/* New Joiner Dashboard & Phase 2 sub-routes */}
-            <Route path="/employee" element={<EmployeeDashboard />} />
-            <Route path="/employee/timeline" element={<OnboardingJourneyPage />} />
-            <Route path="/employee/tasks" element={<OnboardingJourneyPage />} />
-            <Route path="/employee/documents" element={<DocumentCentrePage />} />
-            <Route path="/employee/resources" element={<LearningCentrePage />} />
-            <Route path="/employee/people" element={<PeopleConnectionsPage />} />
-            <Route path="/employee/feedback" element={<FeedbackSurveysPage />} />
-            <Route path="/employee/reviews" element={<FeedbackSurveysPage />} />
-            <Route path="/employee/development" element={<DevelopmentPage />} />
-            <Route path="/employee/copilot" element={<CopilotPage />} />
+          <Route
+            element={
+              <ProtectedRoute allowedRoles={['employee', 'manager', 'hr']}>
+                <AppShell />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<RoleHomeRedirect />} />
 
-            {/* Hiring Manager Dashboard & Phase 3 routes */}
-            <Route path="/manager" element={<ManagerDashboard />} />
-            <Route path="/manager/team" element={<ManagerTeamPage />} />
-            <Route path="/manager/team/:employeeId" element={<ManagerEmployeeDetailPage />} />
-            <Route path="/manager/goals" element={<ManagerTeamPage />} />
-            <Route path="/manager/buddies" element={<ManagerTeamPage />} />
-            <Route path="/manager/shadowing" element={<ManagerTeamPage />} />
-            <Route path="/manager/nudges" element={<ManagerNudgesPage />} />
-            <Route path="/manager/approvals" element={<ManagerApprovalsPage />} />
+            {/* Employee routes (strictly employee accounts) */}
+            <Route path="/employee" element={<ProtectedRoute allowedRoles={['employee']}><EmployeeDashboard /></ProtectedRoute>} />
+            <Route path="/employee/timeline" element={<ProtectedRoute allowedRoles={['employee']}><OnboardingJourneyPage /></ProtectedRoute>} />
+            <Route path="/employee/tasks" element={<ProtectedRoute allowedRoles={['employee']}><OnboardingJourneyPage /></ProtectedRoute>} />
+            <Route path="/employee/documents" element={<ProtectedRoute allowedRoles={['employee']}><DocumentCentrePage /></ProtectedRoute>} />
+            <Route path="/employee/resources" element={<ProtectedRoute allowedRoles={['employee']}><LearningCentrePage /></ProtectedRoute>} />
+            <Route path="/employee/people" element={<ProtectedRoute allowedRoles={['employee']}><PeopleConnectionsPage /></ProtectedRoute>} />
+            <Route path="/employee/feedback" element={<ProtectedRoute allowedRoles={['employee']}><FeedbackSurveysPage /></ProtectedRoute>} />
+            <Route path="/employee/reviews" element={<ProtectedRoute allowedRoles={['employee']}><FeedbackSurveysPage /></ProtectedRoute>} />
+            <Route path="/employee/development" element={<ProtectedRoute allowedRoles={['employee']}><DevelopmentPage /></ProtectedRoute>} />
+            <Route path="/employee/copilot" element={<ProtectedRoute allowedRoles={['employee']}><CopilotPage /></ProtectedRoute>} />
+
+            {/* Manager routes (managers + HR leads managing direct reports) */}
+            <Route path="/manager" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerDashboard /></ProtectedRoute>} />
+            <Route path="/manager/team" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerTeamPage /></ProtectedRoute>} />
+            <Route path="/manager/team/:employeeId" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerEmployeeDetailPage /></ProtectedRoute>} />
+            <Route path="/manager/goals" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerTeamPage /></ProtectedRoute>} />
+            <Route path="/manager/buddies" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerTeamPage /></ProtectedRoute>} />
+            <Route path="/manager/shadowing" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerTeamPage /></ProtectedRoute>} />
+            <Route path="/manager/nudges" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerNudgesPage /></ProtectedRoute>} />
+            <Route path="/manager/approvals" element={<ProtectedRoute allowedRoles={['manager']} allowManagingHr><ManagerApprovalsPage /></ProtectedRoute>} />
             <Route
               path="/manager/copilot"
               element={
-                <ModulePlaceholder
-                  title="AI Manager Copilot"
-                  description="Manager-scoped Gemini insights and team attention briefs."
-                  targetPhase="Phase 5"
-                  backTo="/manager"
-                />
+                <ProtectedRoute allowedRoles={['manager']} allowManagingHr>
+                  <ModulePlaceholder
+                    title="AI Manager Copilot"
+                    description="Manager-scoped Gemini insights and team attention briefs."
+                    targetPhase="Phase 5"
+                    backTo="/manager"
+                  />
+                </ProtectedRoute>
               }
             />
 
-            {/* HR Dashboard & Phase 3 routes */}
-            <Route path="/hr" element={<HRDashboard />} />
-            <Route path="/hr/employees" element={<HREmployeesPage />} />
-            <Route path="/hr/analytics" element={<HRAnalyticsPage />} />
-            <Route path="/hr/departments" element={<HRAnalyticsPage />} />
-            <Route path="/hr/phases" element={<HRAnalyticsPage />} />
-            <Route path="/hr/health" element={<HRHealthPage />} />
-            <Route path="/hr/risks" element={<HRHealthPage />} />
-            <Route path="/hr/interventions" element={<HRInterventionsPage />} />
+            {/* HR routes (strictly HR accounts) */}
+            <Route path="/hr" element={<ProtectedRoute allowedRoles={['hr']}><HRDashboard /></ProtectedRoute>} />
+            <Route path="/hr/employees" element={<ProtectedRoute allowedRoles={['hr']}><HREmployeesPage /></ProtectedRoute>} />
+            <Route path="/hr/analytics" element={<ProtectedRoute allowedRoles={['hr']}><HRAnalyticsPage /></ProtectedRoute>} />
+            <Route path="/hr/departments" element={<ProtectedRoute allowedRoles={['hr']}><HRAnalyticsPage /></ProtectedRoute>} />
+            <Route path="/hr/phases" element={<ProtectedRoute allowedRoles={['hr']}><HRAnalyticsPage /></ProtectedRoute>} />
+            <Route path="/hr/health" element={<ProtectedRoute allowedRoles={['hr']}><HRHealthPage /></ProtectedRoute>} />
+            <Route path="/hr/risks" element={<ProtectedRoute allowedRoles={['hr']}><HRHealthPage /></ProtectedRoute>} />
+            <Route path="/hr/interventions" element={<ProtectedRoute allowedRoles={['hr']}><HRInterventionsPage /></ProtectedRoute>} />
             <Route
               path="/hr/memory"
               element={
-                <ModulePlaceholder
-                  title="Onboarding Memory"
-                  description="Recurring organisational problems distilled from confidential employee feedback."
-                  targetPhase="Phase 7"
-                  backTo="/hr"
-                />
+                <ProtectedRoute allowedRoles={['hr']}>
+                  <ModulePlaceholder
+                    title="Onboarding Memory"
+                    description="Recurring organisational problems distilled from confidential employee feedback."
+                    targetPhase="Phase 7"
+                    backTo="/hr"
+                  />
+                </ProtectedRoute>
               }
             />
             <Route
               path="/hr/copilot"
               element={
-                <ModulePlaceholder
-                  title="AI HR Copilot"
-                  description="Org-wide RAG + database intelligence assistant for HR leaders."
-                  targetPhase="Phase 5"
-                  backTo="/hr"
-                />
+                <ProtectedRoute allowedRoles={['hr']}>
+                  <ModulePlaceholder
+                    title="AI HR Copilot"
+                    description="Org-wide RAG + database intelligence assistant for HR leaders."
+                    targetPhase="Phase 5"
+                    backTo="/hr"
+                  />
+                </ProtectedRoute>
               }
             />
 

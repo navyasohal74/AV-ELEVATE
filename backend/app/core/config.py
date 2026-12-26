@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     secret_key: str = "dev-only-change-before-production"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60
 
     # File upload settings (Phase 2 Document Centre)
     upload_dir: str = "./uploads"

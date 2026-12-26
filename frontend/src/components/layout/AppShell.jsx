@@ -1,24 +1,10 @@
-import { useEffect, useState } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { useState } from 'react'
+import { Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
-import { useRole } from '../../context/RoleContext'
 
 export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { setActiveRole } = useRole()
-  const location = useLocation()
-
-  // Keep sidebar perspective synchronized when user visits a role URL directly
-  useEffect(() => {
-    if (location.pathname.startsWith('/manager')) {
-      setActiveRole('manager')
-    } else if (location.pathname.startsWith('/hr')) {
-      setActiveRole('hr')
-    } else if (location.pathname.startsWith('/employee')) {
-      setActiveRole('employee')
-    }
-  }, [location.pathname, setActiveRole])
 
   return (
     <div className="flex min-h-screen bg-[#F8FAFC] text-[#0F172A]">

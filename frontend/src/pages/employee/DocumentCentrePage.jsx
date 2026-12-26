@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { FileText, Upload, Download, CheckCircle2, Clock, AlertCircle, ShieldCheck } from 'lucide-react'
 import { employeeService } from '../../services/employeeService'
+import { apiClient } from '../../services/apiClient'
 import { useEmployeeData } from '../../hooks/useEmployeeData'
 import { useRole } from '../../context/RoleContext'
 import { SectionHeader } from '../../components/ui/SectionHeader'
@@ -127,15 +128,20 @@ export function DocumentCentrePage() {
 
               <div className="flex items-center gap-2 pl-6 sm:pl-0 shrink-0">
                 {doc.download_url && (
-                  <a
-                    href={doc.download_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-[#0F172A] hover:bg-slate-50"
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={async () => {
+                      try {
+                        await apiClient.downloadBlob(doc.download_url, doc.original_filename || 'document')
+                      } catch (err) {
+                        setNotice({ type: 'error', text: err?.message || 'Download failed.' })
+                      }
+                    }}
                   >
                     <Download className="h-3.5 w-3.5" />
                     Download
-                  </a>
+                  </Button>
                 )}
                 <input
                   ref={(el) => (fileInputs.current[doc.id] = el)}

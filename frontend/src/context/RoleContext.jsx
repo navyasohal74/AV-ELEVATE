@@ -1,27 +1,20 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { ROLES } from '../config/navigation'
-import { apiClient } from '../services/apiClient'
-import { employeeService } from '../services/employeeService'
-import { managerService } from '../services/managerService'
+import { apiClient, clearStoredToken, getStoredToken } from '../services/apiClient'
+import { authService } from '../services/authService'
 
 const RoleContext = createContext(null)
 
 /**
- * Provides active workspace role (employee | manager | hr), live FastAPI health,
- * and preview selectors for Phase 2/3 (replaced by JWT auth & RBAC in Phase 4).
+ * Authenticated session context for NEXORA 90.
+ *
+ * Identity, role, and scoped IDs come strictly from the verified FastAPI JWT
+ * session (GET /api/v1/auth/me). Arbitrary frontend role switching and preview
+ * user selectors have been removed in Phase 4.
  */
 export function RoleProvider({ children }) {
-  const [activeRole, setActiveRole] = useState('employee')
-  const [employees, setEmployees] = useState([])
-  const [managers, setManagers] = useState([])
-  const [activeEmployeeId, setActiveEmployeeIdState] = useState(() => {
-    const saved = window.localStorage.getItem('nexora_active_employee_id')
-    return saved ? Number(saved) : null
-  })
-  const [activeManagerId, setActiveManagerIdState] = useState(() => {
-    const saved = window.localStorage.getItem('nexora_active_manager_id')
-    return saved ? Number(saved) : null
-  })
+  const [user, setUser] = useState(null)
+  const [authLoading, setAuthLoading] = useState(true)
   const [apiStatus, setApiStatus] = useState({
     state: 'checking',
     service: null,
@@ -29,24 +22,11 @@ export function RoleProvider({ children }) {
   })
   const [refreshTick, setRefreshTick] = useState(0)
 
-  const setActiveEmployeeId = useCallback((id) => {
-    setActiveEmployeeIdState(id)
-    if (id != null) {
-      window.localStorage.setItem('nexora_active_employee_id', String(id))
-    }
-  }, [])
-
-  const setActiveManagerId = useCallback((id) => {
-    setActiveManagerIdState(id)
-    if (id != null) {
-      window.localStorage.setItem('nexora_active_manager_id', String(id))
-    }
-  }, [])
-
   const triggerEmployeeRefresh = useCallback(() => {
     setRefreshTick((t) => t + 1)
   }, [])
 
+  // Bootstrap API health + restore authenticated session if a token exists
   useEffect(() => {
     let cancelled = false
 
@@ -60,39 +40,34 @@ export function RoleProvider({ children }) {
             database: health?.database || 'sqlite',
           })
         }
-        const [empDir, mgrDir] = await Promise.all([
-          employeeService.getDirectory(),
-          managerService.getDirectory(),
-        ])
-        if (!cancelled && Array.isArray(empDir)) {
-          setEmployees(empDir)
-          setActiveEmployeeIdState((prev) => {
-            if (prev && empDir.some((e) => e.id === prev)) return prev
-            const fallback = empDir[0]?.id ?? null
-            if (fallback != null) {
-              window.localStorage.setItem('nexora_active_employee_id', String(fallback))
-            }
-            return fallback
-          })
-        }
-        if (!cancelled && Array.isArray(mgrDir)) {
-          setManagers(mgrDir)
-          setActiveManagerIdState((prev) => {
-            if (prev && mgrDir.some((m) => m.id === prev)) return prev
-            const fallback = mgrDir[0]?.id ?? null
-            if (fallback != null) {
-              window.localStorage.setItem('nexora_active_manager_id', String(fallback))
-            }
-            return fallback
-          })
-        }
       } catch {
         if (!cancelled) {
-          setApiStatus({
-            state: 'offline',
-            service: null,
-            database: null,
-          })
+          setApiStatus({ state: 'offline', service: null, database: null })
+        }
+      }
+
+      const token = getStoredToken()
+      if (!token) {
+        if (!cancelled) {
+          setUser(null)
+          setAuthLoading(false)
+        }
+        return
+      }
+
+      try {
+        const me = await authService.me()
+        if (!cancelled) {
+          setUser(me)
+        }
+      } catch {
+        clearStoredToken()
+        if (!cancelled) {
+          setUser(null)
+        }
+      } finally {
+        if (!cancelled) {
+          setAuthLoading(false)
         }
       }
     }
@@ -101,27 +76,53 @@ export function RoleProvider({ children }) {
     return () => {
       cancelled = true
     }
-  }, [refreshTick])
+  }, [])
 
+  // Listen for centralised 401 expiry events from apiClient
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      clearStoredToken()
+      setUser(null)
+    }
+    window.addEventListener('nexora:unauthorized', handleUnauthorized)
+    return () => window.removeEventListener('nexora:unauthorized', handleUnauthorized)
+  }, [])
+
+  const login = useCallback(async (email, password) => {
+    const res = await authService.login(email, password)
+    setUser(res.user)
+    setRefreshTick((t) => t + 1)
+    return res.user
+  }, [])
+
+  const logout = useCallback(async () => {
+    await authService.logout()
+    setUser(null)
+  }, [])
+
+  const activeRole = user?.role || 'employee'
   const roleMeta = ROLES[activeRole] || ROLES.employee
-  const activeEmployee = employees.find((e) => e.id === activeEmployeeId) || null
-  const activeManager = managers.find((m) => m.id === activeManagerId) || null
+
+  // Backwards-compatible IDs strictly bound to the authenticated backend user
+  const activeEmployeeId = user?.role === 'employee' ? user.id : null
+  const activeManagerId =
+    user?.role === 'manager' || (user?.role === 'hr' && user.managed_employees_count > 0)
+      ? user.id
+      : null
 
   return (
     <RoleContext.Provider
       value={{
+        user,
+        isAuthenticated: Boolean(user),
+        authLoading,
+        login,
+        logout,
         activeRole,
-        setActiveRole,
         roleMeta,
         apiStatus,
-        employees,
         activeEmployeeId,
-        activeEmployee,
-        setActiveEmployeeId,
-        managers,
         activeManagerId,
-        activeManager,
-        setActiveManagerId,
         refreshTick,
         triggerEmployeeRefresh,
       }}
@@ -131,10 +132,14 @@ export function RoleProvider({ children }) {
   )
 }
 
-export function useRole() {
+export function useAuth() {
   const ctx = useContext(RoleContext)
   if (!ctx) {
-    throw new Error('useRole must be used within a RoleProvider')
+    throw new Error('useAuth must be used within a RoleProvider')
   }
   return ctx
+}
+
+export function useRole() {
+  return useAuth()
 }

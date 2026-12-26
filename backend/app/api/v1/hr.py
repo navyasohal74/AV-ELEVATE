@@ -1,14 +1,20 @@
-"""Organisation-wide HR Intelligence FastAPI routes for Phase 3."""
+"""Organisation-wide HR Intelligence FastAPI routes protected by strict HR RBAC."""
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.core.deps import require_hr
 from app.db.database import get_db
+from app.models import User
 from app.schemas.manager_hr import AssignableOwnerItem, InterventionDecisionRequest
 from app.services import hr_service as hr_svc
 from app.services import manager_service as mgr_svc
 
-router = APIRouter(prefix="/hr", tags=["HR Intelligence"])
+router = APIRouter(
+    prefix="/hr",
+    tags=["HR Intelligence"],
+    dependencies=[Depends(require_hr)],
+)
 
 
 @router.get("/overview")
@@ -71,6 +77,9 @@ def get_interventions(status: str | None = Query(default=None), db: Session = De
 def decide_intervention(
     intervention_id: int,
     body: InterventionDecisionRequest,
+    current_user: User = Depends(require_hr),
     db: Session = Depends(get_db),
 ):
-    return mgr_svc.decide_intervention(db, intervention_id, body.model_dump(exclude_unset=True))
+    payload = body.model_dump(exclude_unset=True)
+    payload["actor_user_id"] = current_user.id  # Never trust client-supplied actor ID
+    return mgr_svc.decide_intervention(db, intervention_id, payload)

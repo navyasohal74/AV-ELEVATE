@@ -1,13 +1,7 @@
-import { NavLink, useNavigate } from 'react-router-dom'
-import { X, Compass, UserCog, Building2, Database } from 'lucide-react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { X, Database, LogOut, Users } from 'lucide-react'
 import { ROLE_NAVIGATION, ROLES } from '../../config/navigation'
-import { useRole } from '../../context/RoleContext'
-
-const ROLE_ICONS = {
-  employee: Compass,
-  manager: UserCog,
-  hr: Building2,
-}
+import { useAuth } from '../../context/RoleContext'
 
 const ACCENT_ACTIVE = {
   blue: 'bg-blue-50 text-blue-700 border-blue-100',
@@ -16,20 +10,20 @@ const ACCENT_ACTIVE = {
   amber: 'bg-amber-50 text-amber-700 border-amber-100',
 }
 
-const ROLE_BUTTON_ACTIVE = {
-  employee: 'bg-white text-blue-700 shadow-xs border-slate-200',
-  manager: 'bg-white text-violet-700 shadow-xs border-slate-200',
-  hr: 'bg-white text-teal-700 shadow-xs border-slate-200',
-}
-
 export function Sidebar({ mobileOpen, onClose }) {
-  const { activeRole, setActiveRole, apiStatus } = useRole()
+  const { user, apiStatus, logout } = useAuth()
   const navigate = useNavigate()
-  const navGroups = ROLE_NAVIGATION[activeRole] || ROLE_NAVIGATION.employee
+  const location = useLocation()
 
-  const handleRoleSwitch = (roleId) => {
-    setActiveRole(roleId)
-    navigate(ROLES[roleId].defaultPath)
+  // HR leads who also directly manage joiners (e.g. Sonal Arora) can view their direct reports nav
+  const isManagingHr = user?.role === 'hr' && user.managed_employees_count > 0
+  const viewingManagerSection = isManagingHr && location.pathname.startsWith('/manager')
+  const navRole = viewingManagerSection ? 'manager' : user?.role || 'employee'
+  const navGroups = ROLE_NAVIGATION[navRole] || ROLE_NAVIGATION.employee
+
+  const handleLogout = async () => {
+    await logout()
+    navigate('/login', { replace: true })
     onClose?.()
   }
 
@@ -39,7 +33,10 @@ export function Sidebar({ mobileOpen, onClose }) {
       <div className="flex h-16 shrink-0 items-center justify-between px-5 border-b border-slate-100">
         <button
           type="button"
-          onClick={() => handleRoleSwitch(activeRole)}
+          onClick={() => {
+            navigate(ROLES[user?.role || 'employee']?.defaultPath || '/employee')
+            onClose?.()
+          }}
           className="flex items-center gap-2.5 text-left cursor-pointer group"
         >
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F172A] text-white font-display text-xs font-extrabold tracking-tight">
@@ -50,8 +47,8 @@ export function Sidebar({ mobileOpen, onClose }) {
               <span className="font-display text-sm font-bold tracking-tight text-[#0F172A]">
                 NEXORA 90
               </span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
-                P1
+              <span className="rounded bg-teal-50 border border-teal-100 px-1.5 py-0.5 text-[10px] font-medium text-teal-700">
+                P4
               </span>
             </div>
             <p className="text-[11px] text-slate-500">Experience Intelligence</p>
@@ -67,33 +64,32 @@ export function Sidebar({ mobileOpen, onClose }) {
         </button>
       </div>
 
-      {/* Role perspective switcher */}
-      <div className="px-4 pt-4 pb-3">
-        <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-          Workspace View
-        </p>
-        <div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">
-          {Object.values(ROLES).map((role) => {
-            const Icon = ROLE_ICONS[role.id]
-            const isActive = activeRole === role.id
-            return (
-              <button
-                key={role.id}
-                type="button"
-                onClick={() => handleRoleSwitch(role.id)}
-                title={role.label}
-                className={`flex flex-col items-center justify-center gap-1 rounded-md border py-1.5 px-1 text-[11px] font-medium transition-all cursor-pointer ${
-                  isActive
-                    ? ROLE_BUTTON_ACTIVE[role.id]
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" strokeWidth={1.9} />
-                <span className="truncate max-w-full">{role.shortLabel}</span>
-              </button>
-            )
-          })}
+      {/* Authenticated Role Label (no arbitrary role switching) */}
+      <div className="px-4 pt-4 pb-2 space-y-2">
+        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            Authenticated Role
+          </p>
+          <p className="mt-0.5 text-xs font-semibold text-[#0F172A]">
+            {ROLES[user?.role || 'employee']?.label}
+          </p>
+          <p className="text-[11px] text-slate-500 truncate">{user?.department}</p>
         </div>
+
+        {/* Authorised dual-hat link strictly for HR users who manage direct reports */}
+        {isManagingHr && (
+          <button
+            type="button"
+            onClick={() => {
+              navigate(viewingManagerSection ? '/hr' : '/manager')
+              onClose?.()
+            }}
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-[11px] font-medium text-violet-700 hover:bg-violet-100 cursor-pointer transition-colors"
+          >
+            <Users className="h-3.5 w-3.5" />
+            {viewingManagerSection ? 'Back to HR Operations' : `My Direct Reports (${user.managed_employees_count})`}
+          </button>
+        )}
       </div>
 
       {/* Navigation groups */}
@@ -115,7 +111,7 @@ export function Sidebar({ mobileOpen, onClose }) {
                       className={({ isActive }) =>
                         `flex items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-[13px] font-medium transition-colors ${
                           isActive
-                            ? ACCENT_ACTIVE[item.accent || ROLES[activeRole].accent]
+                            ? ACCENT_ACTIVE[item.accent || ROLES[navRole].accent]
                             : 'border-transparent text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]'
                         }`
                       }
@@ -138,15 +134,13 @@ export function Sidebar({ mobileOpen, onClose }) {
         ))}
       </nav>
 
-      {/* Footer: live backend connectivity indicator */}
+      {/* Footer: live backend connectivity & sign out */}
       <div className="shrink-0 border-t border-slate-100 p-4 space-y-2.5">
         <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
           <div className="flex items-center gap-2 min-w-0">
             <Database className="h-3.5 w-3.5 shrink-0 text-slate-500" />
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[#0F172A] truncate">
-                FastAPI Backend
-              </p>
+              <p className="text-[11px] font-medium text-[#0F172A] truncate">FastAPI Backend</p>
               <p className="text-[10px] text-slate-500 truncate">
                 {apiStatus.state === 'connected'
                   ? `Connected · ${apiStatus.database}`
@@ -167,21 +161,25 @@ export function Sidebar({ mobileOpen, onClose }) {
             aria-label={`API status: ${apiStatus.state}`}
           />
         </div>
-        <p className="px-1 text-[10px] text-slate-400 leading-snug">
-          Understand People. Detect Friction. Enable Growth.
-        </p>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-700 cursor-pointer transition-colors"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          Sign Out
+        </button>
       </div>
     </div>
   )
 
   return (
     <>
-      {/* Desktop persistent sidebar */}
       <aside className="hidden lg:block lg:w-64 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen">
         {sidebarContent}
       </aside>
 
-      {/* Mobile drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
