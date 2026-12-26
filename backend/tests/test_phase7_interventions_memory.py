@@ -66,7 +66,7 @@ def main():
                 time.sleep(0.25)
 
         st, health = req("GET", "/health")
-        assert st == 200 and health["phase"] == "phase-7-interventions-memory"
+        assert st == 200 and health["status"] == "ok"
         print("1. HEALTH OK:", health)
 
         dev_tok, dev_id = login("dev.malhotra@nexora90.local")

@@ -1,34 +1,48 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { RoleProvider, useAuth } from './context/RoleContext'
 import { ROLES } from './config/navigation'
 import { ProtectedRoute } from './components/auth/ProtectedRoute'
 import { AppShell } from './components/layout/AppShell'
 import { LoginPage } from './pages/auth/LoginPage'
-import { EmployeeDashboard } from './pages/employee/EmployeeDashboard'
-import { OnboardingJourneyPage } from './pages/employee/OnboardingJourneyPage'
-import { DocumentCentrePage } from './pages/employee/DocumentCentrePage'
-import { LearningCentrePage } from './pages/employee/LearningCentrePage'
-import { PeopleConnectionsPage } from './pages/employee/PeopleConnectionsPage'
-import { FeedbackSurveysPage } from './pages/employee/FeedbackSurveysPage'
-import { DevelopmentPage } from './pages/employee/DevelopmentPage'
-import { EmployeeNotificationsPage } from './pages/employee/EmployeeNotificationsPage'
-import { EmployeeSupportActionsPage } from './pages/employee/EmployeeSupportActionsPage'
-import { CopilotPage } from './pages/employee/CopilotPage'
-import { CopilotWorkspace } from './components/copilot/CopilotWorkspace'
-import { ManagerDashboard } from './pages/manager/ManagerDashboard'
-import { ManagerTeamPage } from './pages/manager/ManagerTeamPage'
-import { ManagerEmployeeDetailPage } from './pages/manager/ManagerEmployeeDetailPage'
-import { ManagerNudgesPage } from './pages/manager/ManagerNudgesPage'
-import { ManagerApprovalsPage } from './pages/manager/ManagerApprovalsPage'
-import { HRDashboard } from './pages/hr/HRDashboard'
-import { HREmployeesPage } from './pages/hr/HREmployeesPage'
-import { HRAnalyticsPage } from './pages/hr/HRAnalyticsPage'
-import { HRHealthPage } from './pages/hr/HRHealthPage'
-import { HRFrictionPage } from './pages/hr/HRFrictionPage'
-import { HRInterventionsPage } from './pages/hr/HRInterventionsPage'
-import { HROnboardingMemoryPage } from './pages/hr/HROnboardingMemoryPage'
-import { ModulePlaceholder } from './pages/shared/ModulePlaceholder'
 import { NotFoundPage } from './pages/shared/NotFoundPage'
+
+const EmployeeDashboard = lazy(() => import('./pages/employee/EmployeeDashboard').then((m) => ({ default: m.EmployeeDashboard })))
+const OnboardingJourneyPage = lazy(() => import('./pages/employee/OnboardingJourneyPage').then((m) => ({ default: m.OnboardingJourneyPage })))
+const DocumentCentrePage = lazy(() => import('./pages/employee/DocumentCentrePage').then((m) => ({ default: m.DocumentCentrePage })))
+const LearningCentrePage = lazy(() => import('./pages/employee/LearningCentrePage').then((m) => ({ default: m.LearningCentrePage })))
+const PeopleConnectionsPage = lazy(() => import('./pages/employee/PeopleConnectionsPage').then((m) => ({ default: m.PeopleConnectionsPage })))
+const FeedbackSurveysPage = lazy(() => import('./pages/employee/FeedbackSurveysPage').then((m) => ({ default: m.FeedbackSurveysPage })))
+const DevelopmentPage = lazy(() => import('./pages/employee/DevelopmentPage').then((m) => ({ default: m.DevelopmentPage })))
+const EmployeeNotificationsPage = lazy(() => import('./pages/employee/EmployeeNotificationsPage').then((m) => ({ default: m.EmployeeNotificationsPage })))
+const EmployeeSupportActionsPage = lazy(() => import('./pages/employee/EmployeeSupportActionsPage').then((m) => ({ default: m.EmployeeSupportActionsPage })))
+const CopilotPage = lazy(() => import('./pages/employee/CopilotPage').then((m) => ({ default: m.CopilotPage })))
+const CopilotWorkspace = lazy(() => import('./components/copilot/CopilotWorkspace').then((m) => ({ default: m.CopilotWorkspace })))
+
+const ManagerDashboard = lazy(() => import('./pages/manager/ManagerDashboard').then((m) => ({ default: m.ManagerDashboard })))
+const ManagerTeamPage = lazy(() => import('./pages/manager/ManagerTeamPage').then((m) => ({ default: m.ManagerTeamPage })))
+const ManagerEmployeeDetailPage = lazy(() => import('./pages/manager/ManagerEmployeeDetailPage').then((m) => ({ default: m.ManagerEmployeeDetailPage })))
+const ManagerNudgesPage = lazy(() => import('./pages/manager/ManagerNudgesPage').then((m) => ({ default: m.ManagerNudgesPage })))
+const ManagerApprovalsPage = lazy(() => import('./pages/manager/ManagerApprovalsPage').then((m) => ({ default: m.ManagerApprovalsPage })))
+
+const HRDashboard = lazy(() => import('./pages/hr/HRDashboard').then((m) => ({ default: m.HRDashboard })))
+const HREmployeesPage = lazy(() => import('./pages/hr/HREmployeesPage').then((m) => ({ default: m.HREmployeesPage })))
+const HRAnalyticsPage = lazy(() => import('./pages/hr/HRAnalyticsPage').then((m) => ({ default: m.HRAnalyticsPage })))
+const HRHealthPage = lazy(() => import('./pages/hr/HRHealthPage').then((m) => ({ default: m.HRHealthPage })))
+const HRFrictionPage = lazy(() => import('./pages/hr/HRFrictionPage').then((m) => ({ default: m.HRFrictionPage })))
+const HRInterventionsPage = lazy(() => import('./pages/hr/HRInterventionsPage').then((m) => ({ default: m.HRInterventionsPage })))
+const HROnboardingMemoryPage = lazy(() => import('./pages/hr/HROnboardingMemoryPage').then((m) => ({ default: m.HROnboardingMemoryPage })))
+
+function PageFallback() {
+  return (
+    <div className="flex min-h-[260px] items-center justify-center">
+      <div className="flex items-center gap-2.5 text-sm text-slate-500">
+        <span className="h-4 w-4 rounded-full border-2 border-slate-200 border-t-blue-600 animate-spin" />
+        <span>Loading workspace…</span>
+      </div>
+    </div>
+  )
+}
 
 function RoleHomeRedirect() {
   const { user, isAuthenticated, authLoading } = useAuth()
@@ -41,8 +55,9 @@ export function App() {
   return (
     <RoleProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/login" element={<LoginPage />} />
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
 
           <Route
             element={
@@ -108,6 +123,7 @@ export function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </RoleProvider>
   )

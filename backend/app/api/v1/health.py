@@ -20,7 +20,7 @@ def health_check(db: Session = Depends(get_db)) -> HealthCheckResponse:
         status="ok",
         app_name=settings.app_name,
         environment=settings.app_env,
-        phase="phase-7-interventions-memory",
+        phase="v1.0-ga",
         database="sqlite",
         table_count=len(tables),
     )

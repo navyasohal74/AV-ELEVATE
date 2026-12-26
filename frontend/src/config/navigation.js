@@ -1,25 +1,18 @@
 import {
   LayoutDashboard,
   Route,
-  CheckSquare,
   FileText,
   BookOpen,
   Users,
   MessageSquareHeart,
-  Award,
   Sparkles,
-  Target,
   TrendingUp,
-  UserCheck,
-  Eye,
   BellRing,
   ShieldCheck,
   Building2,
   BarChart3,
   Activity,
-  AlertTriangle,
   BrainCircuit,
-  Layers,
 } from 'lucide-react'
 
 export const ROLES = {
@@ -31,7 +24,7 @@ export const ROLES = {
     accent: 'blue',
     badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
     description: 'Personal 90-day onboarding journey & AI Copilot',
-    personaNote: 'Phase 2 preview selector — RBAC auth arrives in Phase 4',
+    personaNote: 'JWT-authenticated employee workspace with self-only access',
   },
   manager: {
     id: 'manager',
@@ -41,7 +34,7 @@ export const ROLES = {
     accent: 'violet',
     badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
     description: 'Team progress, blockers, nudges & intervention approvals',
-    personaNote: 'Phase 1 shell — Assigned direct reports wired in Phase 3/4',
+    personaNote: 'Scoped strictly to assigned direct reports',
   },
   hr: {
     id: 'hr',
@@ -51,7 +44,7 @@ export const ROLES = {
     accent: 'teal',
     badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
     description: 'Organisation health, onboarding memory & interventions',
-    personaNote: 'Phase 1 shell — Org-wide analytics wired in Phase 3/4',
+    personaNote: 'Organisation-wide analytics with privacy cohort safeguards',
   },
 }
 

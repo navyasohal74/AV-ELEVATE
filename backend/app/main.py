@@ -1,6 +1,8 @@
+import logging
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import get_settings
@@ -9,12 +11,18 @@ from app.db.migrations import ensure_additive_columns
 from app.services.nudge_scheduler import scheduler
 import app.models  # noqa: F401 - register all ORM tables before create_all
 
+logger = logging.getLogger("nexora90.app")
 settings = get_settings()
+_is_prod = settings.app_env.lower() == "production"
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Ensure SQLite schema, additive columns, and single-instance nudge scheduler."""
+    if _is_prod and settings.secret_key.startswith(("dev-only", "replace-with")):
+        logger.warning(
+            "SECURITY WARNING: SECRET_KEY appears to be a default placeholder in production mode."
+        )
     Base.metadata.create_all(bind=engine)
     ensure_additive_columns(engine)
     if settings.nudge_evaluator_enabled:
@@ -28,16 +36,30 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     description="AI-native employee onboarding and experience intelligence platform.",
-    version="0.2.0",
+    version="1.0.0",
+    debug=bool(settings.debug and not _is_prod),
+    docs_url=None if (_is_prod and not settings.debug) else "/docs",
+    redoc_url=None if (_is_prod and not settings.debug) else "/redoc",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Never leak internal stack traces or secrets in unexpected 500 responses."""
+    logger.error("unhandled_error path=%s error_type=%s", request.url.path, type(exc).__name__)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "An internal server error occurred."},
+    )
+
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
 
 app.include_router(api_router, prefix=settings.api_v1_prefix)
@@ -48,6 +70,6 @@ def root() -> dict[str, str]:
     return {
         "product": "NEXORA 90",
         "tagline": "Understand People. Detect Friction. Enable Growth.",
-        "phase": "Phase 2 — New Joiner Onboarding Experience",
-        "docs": "/docs",
+        "version": "1.0.0",
+        "docs": "/docs" if not (_is_prod and not settings.debug) else "disabled",
     }

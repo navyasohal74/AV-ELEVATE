@@ -152,6 +152,7 @@ def download_document(
         path=file_path,
         filename=doc.original_filename or file_path.name,
         media_type=doc.content_type or "application/octet-stream",
+        content_disposition_type="attachment",
     )
 
 
@@ -319,10 +320,10 @@ def post_copilot_message(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Explicitly returns 503 until Phase 5 Gemini + RAG integration is built."""
+    """Deprecated Phase 2 placeholder — use POST /api/v1/copilot/chat."""
     assert_self_employee(employee_id, current_user)
     svc.get_employee_profile(db, current_user.id)
     raise HTTPException(
-        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-        detail="Live Gemini AI & RAG retrieval will be activated in Phase 5. No simulated AI responses are enabled.",
+        status_code=status.HTTP_410_GONE,
+        detail="This endpoint has been superseded by POST /api/v1/copilot/chat (live Gemini + FAISS RAG).",
     )

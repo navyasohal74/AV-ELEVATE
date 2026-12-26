@@ -1,9 +1,13 @@
 import { useNavigate } from 'react-router-dom'
 import { Compass } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
+import { useAuth } from '../../context/RoleContext'
+import { ROLES } from '../../config/navigation'
 
 export function NotFoundPage() {
   const navigate = useNavigate()
+  const { user } = useAuth()
+  const homePath = user ? ROLES[user.role]?.defaultPath || '/login' : '/login'
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center text-center px-6">
@@ -15,7 +19,7 @@ export function NotFoundPage() {
         The route you requested does not exist in NEXORA 90.
       </p>
       <div className="mt-5">
-        <Button variant="primary" onClick={() => navigate('/employee')}>
+        <Button variant="primary" onClick={() => navigate(homePath)}>
           Return to Dashboard
         </Button>
       </div>

@@ -8,6 +8,7 @@ from app.db.database import get_db
 from app.models import User
 from app.schemas.manager_hr import AssignableOwnerItem, InterventionDecisionRequest
 from app.services import hr_service as hr_svc
+from app.services import intervention_service as int_svc
 from app.services import manager_service as mgr_svc
 
 router = APIRouter(
@@ -80,6 +81,11 @@ def decide_intervention(
     current_user: User = Depends(require_hr),
     db: Session = Depends(get_db),
 ):
-    payload = body.model_dump(exclude_unset=True)
-    payload["actor_user_id"] = current_user.id  # Never trust client-supplied actor ID
-    return mgr_svc.decide_intervention(db, intervention_id, payload)
+    return int_svc.decide_intervention_v2(
+        db,
+        intervention_id,
+        action=body.action,
+        actor=current_user,
+        note=body.resolution_notes,
+        owner_user_id=body.owner_user_id,
+    )

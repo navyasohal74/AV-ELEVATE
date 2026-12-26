@@ -63,7 +63,7 @@ def main():
                 time.sleep(0.25)
 
         st, health = req("GET", "/health")
-        assert st == 200 and health["phase"] == "phase-5-gemini-rag-copilot"
+        assert st == 200 and health["status"] == "ok"
         print("1. HEALTH OK:", health)
 
         # Login all 3 roles

@@ -41,6 +41,26 @@ const SCOPE_META = {
   },
 }
 
+function renderInlineMarkdown(text) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((seg, i) => {
+    if (seg.startsWith('**') && seg.endsWith('**') && seg.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#0F172A]">
+          {seg.slice(2, -2)}
+        </strong>
+      )
+    }
+    if (seg.startsWith('*') && seg.endsWith('*') && seg.length > 2) {
+      return (
+        <em key={i} className="italic text-slate-900">
+          {seg.slice(1, -1)}
+        </em>
+      )
+    }
+    return <span key={i}>{seg}</span>
+  })
+}
+
 function FormattedAnswer({ text }) {
   const lines = (text || '').split('\n')
   return (
@@ -48,24 +68,15 @@ function FormattedAnswer({ text }) {
       {lines.map((line, idx) => {
         const trimmed = line.trim()
         if (!trimmed) return <div key={idx} className="h-1" />
-        const parts = trimmed.split(/(\*\*[^*]+\*\*)/g).map((seg, i) =>
-          seg.startsWith('**') && seg.endsWith('**') ? (
-            <strong key={i} className="font-semibold text-[#0F172A]">
-              {seg.slice(2, -2)}
-            </strong>
-          ) : (
-            <span key={i}>{seg}</span>
-          ),
-        )
         if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
           return (
             <div key={idx} className="flex gap-2 pl-2">
               <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-500" />
-              <p className="min-w-0">{parts}</p>
+              <p className="min-w-0">{renderInlineMarkdown(trimmed.slice(2))}</p>
             </div>
           )
         }
-        return <p key={idx}>{parts}</p>
+        return <p key={idx}>{renderInlineMarkdown(trimmed)}</p>
       })}
     </div>
   )

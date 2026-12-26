@@ -270,11 +270,20 @@ def get_hr_feedback_summary(db: Session) -> dict:
 
     by_category: dict[str, list[FeedbackSurvey]] = defaultdict(list)
     by_dept: dict[str, list[FeedbackSurvey]] = defaultdict(list)
+    dept_unique_employees: dict[str, set[int]] = defaultdict(set)
     for r in records:
         by_category[r.feedback_type].append(r)
         u = users.get(r.employee_id)
         if u and u.department:
             by_dept[u.department.name].append(r)
+            dept_unique_employees[u.department.name].add(r.employee_id)
+
+    # Also check total cohort size per department to prevent re-identification
+    min_cohort = 2
+    dept_headcount: dict[str, int] = defaultdict(int)
+    for p in db.scalars(select(OnboardingProfile)).all():
+        if p.employee and p.employee.department:
+            dept_headcount[p.employee.department.name] += 1
 
     categories = [
         {
@@ -286,32 +295,39 @@ def get_hr_feedback_summary(db: Session) -> dict:
         for cat, items in sorted(by_category.items())
     ]
 
-    departments = [
-        {
-            "department": dept,
-            "responses": len(items),
-            "avg_satisfaction": round(sum(x.satisfaction_score for x in items) / len(items), 2),
-            "avg_clarity": round(sum(x.clarity_score for x in items) / len(items), 2),
-        }
-        for dept, items in sorted(by_dept.items())
-    ]
+    departments = []
+    for dept, items in sorted(by_dept.items()):
+        suppressed = dept_headcount.get(dept, 0) < min_cohort or len(dept_unique_employees[dept]) < min_cohort
+        departments.append(
+            {
+                "department": dept,
+                "responses": len(items),
+                "avg_satisfaction": None if suppressed else round(sum(x.satisfaction_score for x in items) / len(items), 2),
+                "avg_clarity": None if suppressed else round(sum(x.clarity_score for x in items) / len(items), 2),
+                "suppressed_small_cohort": suppressed,
+            }
+        )
 
-    # Respect confidentiality: omit employee names from raw comment feed
-    recent_anonymous = [
-        {
-            "id": r.id,
-            "category": r.feedback_type,
-            "department": users[r.employee_id].department.name if r.employee_id in users else "Unknown",
-            "satisfaction_score": r.satisfaction_score,
-            "clarity_score": r.clarity_score,
-            "comment": r.comment,
-            "submitted_at": r.submitted_at,
-        }
-        for r in records[:10]
-    ]
+    # Respect confidentiality: mask employee identity AND small-cohort departments
+    recent_anonymous = []
+    for r in records[:10]:
+        dept_name = users[r.employee_id].department.name if r.employee_id in users and users[r.employee_id].department else "Unknown"
+        suppressed = dept_headcount.get(dept_name, 0) < min_cohort
+        recent_anonymous.append(
+            {
+                "id": r.id,
+                "category": r.feedback_type,
+                "department": "Suppressed (small cohort)" if suppressed else dept_name,
+                "satisfaction_score": r.satisfaction_score,
+                "clarity_score": r.clarity_score,
+                "comment": None if suppressed else r.comment,
+                "submitted_at": r.submitted_at,
+                "suppressed_small_cohort": suppressed,
+            }
+        )
 
     return {
-        "confidentiality_note": "Employee identities are masked in HR feedback summaries to protect psychological safety and confidentiality.",
+        "confidentiality_note": "Employee identities are masked and departments with fewer than 2 joiners are suppressed in HR feedback summaries to prevent re-identification.",
         "total_responses": total,
         "avg_satisfaction": avg_sat,
         "avg_clarity": avg_clarity,

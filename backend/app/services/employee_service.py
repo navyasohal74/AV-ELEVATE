@@ -540,13 +540,29 @@ async def save_document_upload(
             detail=f"File exceeds maximum size of {settings.max_upload_size_mb} MB.",
         )
 
-    emp_dir = (Path(settings.upload_dir).resolve() / "documents" / str(profile.employee_id))
+    emp_dir = (Path(settings.upload_dir).resolve() / "documents" / str(profile.employee_id)).resolve()
     emp_dir.mkdir(parents=True, exist_ok=True)
+
+    # Validate magic-byte file signatures for binary document formats
+    _MAGIC_PREFIXES: dict[str, tuple[bytes, ...]] = {
+        ".pdf": (b"%PDF",),
+        ".png": (b"\x89PNG\r\n\x1a\n",),
+        ".jpg": (b"\xff\xd8\xff",),
+        ".jpeg": (b"\xff\xd8\xff",),
+        ".docx": (b"PK\x03\x04",),
+    }
+    expected_sigs = _MAGIC_PREFIXES.get(ext)
+    if expected_sigs and not any(content.startswith(sig) for sig in expected_sigs):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"File content does not match the '{ext}' document format.",
+        )
+
     stored_name = f"{uuid.uuid4().hex}{ext}"
     target_path = (emp_dir / stored_name).resolve()
 
     # Prevent path traversal outside employee directory
-    if not str(target_path).startswith(str(emp_dir.resolve())):
+    if not target_path.is_relative_to(emp_dir):
         raise HTTPException(status_code=400, detail="Invalid file path.")
 
     target_path.write_bytes(content)
@@ -595,9 +611,9 @@ def resolve_document_path(db: Session, employee_id: int, document_id: int) -> tu
         raise HTTPException(status_code=404, detail="No file has been uploaded for this document yet.")
 
     settings = get_settings()
-    emp_dir = (Path(settings.upload_dir).resolve() / "documents" / str(employee_id))
+    emp_dir = (Path(settings.upload_dir).resolve() / "documents" / str(employee_id)).resolve()
     file_path = (emp_dir / doc.stored_filename).resolve()
-    if not str(file_path).startswith(str(emp_dir)) or not file_path.exists():
+    if not file_path.is_relative_to(emp_dir) or not file_path.exists():
         raise HTTPException(status_code=404, detail="Stored file not found on disk.")
 
     return file_path, doc
@@ -1151,10 +1167,9 @@ def get_copilot_context_payload(db: Session, profile: OnboardingProfile) -> dict
         "How should I prepare for my upcoming milestone review?",
     ]
     return {
-        "ai_status": "pending_phase_5",
+        "ai_status": "active",
         "ai_status_message": (
-            "Live Gemini API and RAG knowledge retrieval will be connected in Phase 5. "
-            "No hardcoded or simulated AI responses are generated."
+            "Live Gemini API and FAISS RAG retrieval are active via /api/v1/copilot/chat."
         ),
         "employee_context": overview["profile"],
         "stats": overview["stats"],

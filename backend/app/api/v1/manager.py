@@ -19,7 +19,9 @@ from app.schemas.manager_hr import (
     ShadowingCreateRequest,
     ShadowingUpdateRequest,
 )
+from app.services import intervention_service as int_svc
 from app.services import manager_service as svc
+from app.services import nudge_engine as nudge_eng
 
 router = APIRouter(prefix="/manager", tags=["Hiring Manager"])
 
@@ -172,7 +174,14 @@ def patch_nudge(
     db: Session = Depends(get_db),
 ):
     assert_self_manager(manager_id, current_user)
-    return svc.update_nudge_status(db, current_user.id, nudge_id, body.status)
+    return nudge_eng.transition_nudge_status(
+        db,
+        nudge_id,
+        body.status,
+        current_user,
+        note=None,
+        scope="manager",
+    )
 
 
 @router.post("/{manager_id}/interventions/{intervention_id}/decision")
@@ -184,11 +193,11 @@ def decide_intervention(
     db: Session = Depends(get_db),
 ):
     assert_self_manager(manager_id, current_user)
-    payload = body.model_dump(exclude_unset=True)
-    payload["actor_user_id"] = current_user.id  # Never trust client-supplied actor ID
-    return svc.decide_intervention(
+    return int_svc.decide_intervention_v2(
         db,
         intervention_id,
-        payload,
-        restrict_to_manager_id=current_user.id,
+        action=body.action,
+        actor=current_user,
+        note=body.resolution_notes,
+        owner_user_id=body.owner_user_id,
     )

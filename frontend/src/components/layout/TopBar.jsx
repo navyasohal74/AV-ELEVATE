@@ -49,8 +49,8 @@ export function TopBar({ onMenuClick }) {
 
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs text-slate-500">
-            <span className="truncate">{rootTitle}</span>
-            <span>/</span>
+            <span className="hidden sm:inline truncate">{rootTitle}</span>
+            <span className="hidden sm:inline">/</span>
             <span className="font-medium text-[#0F172A] truncate">{subPage}</span>
           </div>
         </div>

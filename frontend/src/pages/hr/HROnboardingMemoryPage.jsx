@@ -60,6 +60,7 @@ export function HROnboardingMemoryPage() {
   if (error) return <Card><CardBody><EmptyState icon={AlertCircle} title="Could not load Onboarding Memory" description={error} /></CardBody></Card>
 
   const { privacy_policy, department_comparisons, themes } = data
+  const suppressedDeptCount = (department_comparisons || []).filter((d) => d.suppressed).length
 
   return (
     <div className="space-y-6">
@@ -93,7 +94,7 @@ export function HROnboardingMemoryPage() {
         <MetricCard label="Total Themes" value={data.total_themes} icon={BrainCircuit} tone="violet" />
         <MetricCard label="Verified Recurring" value={data.verified_recurring_count} icon={ShieldCheck} tone="teal" />
         <MetricCard label="Emerging Patterns" value={data.emerging_count} icon={AlertCircle} tone="amber" />
-        <MetricCard label="Suppressed Cohorts" value={data.suppressed_count} helper={`Threshold < ${privacy_policy.min_cohort_threshold}`} icon={Lock} tone="slate" />
+        <MetricCard label="Suppressed Cohorts" value={suppressedDeptCount} helper={`Threshold < ${privacy_policy.min_cohort_threshold}`} icon={Lock} tone="slate" />
       </div>
 
       {/* Department Comparison with Small-Cohort Suppression */}
