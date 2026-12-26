@@ -15,6 +15,7 @@ from app.models.enums import (
 from app.models.intelligence import (
     FeedbackSurvey,
     Intervention,
+    InterventionAuditLog,
     NudgeAuditLog,
     OnboardingMemoryTheme,
     PerformanceReview,
@@ -46,6 +47,7 @@ __all__ = [
     "Goal",
     "HealthIndicator",
     "Intervention",
+    "InterventionAuditLog",
     "InterventionStatus",
     "IntroductionRequest",
     "LearningProgress",

@@ -12,6 +12,7 @@ import { PeopleConnectionsPage } from './pages/employee/PeopleConnectionsPage'
 import { FeedbackSurveysPage } from './pages/employee/FeedbackSurveysPage'
 import { DevelopmentPage } from './pages/employee/DevelopmentPage'
 import { EmployeeNotificationsPage } from './pages/employee/EmployeeNotificationsPage'
+import { EmployeeSupportActionsPage } from './pages/employee/EmployeeSupportActionsPage'
 import { CopilotPage } from './pages/employee/CopilotPage'
 import { CopilotWorkspace } from './components/copilot/CopilotWorkspace'
 import { ManagerDashboard } from './pages/manager/ManagerDashboard'
@@ -25,6 +26,7 @@ import { HRAnalyticsPage } from './pages/hr/HRAnalyticsPage'
 import { HRHealthPage } from './pages/hr/HRHealthPage'
 import { HRFrictionPage } from './pages/hr/HRFrictionPage'
 import { HRInterventionsPage } from './pages/hr/HRInterventionsPage'
+import { HROnboardingMemoryPage } from './pages/hr/HROnboardingMemoryPage'
 import { ModulePlaceholder } from './pages/shared/ModulePlaceholder'
 import { NotFoundPage } from './pages/shared/NotFoundPage'
 
@@ -62,6 +64,7 @@ export function App() {
             <Route path="/employee/reviews" element={<ProtectedRoute allowedRoles={['employee']}><FeedbackSurveysPage /></ProtectedRoute>} />
             <Route path="/employee/development" element={<ProtectedRoute allowedRoles={['employee']}><DevelopmentPage /></ProtectedRoute>} />
             <Route path="/employee/notifications" element={<ProtectedRoute allowedRoles={['employee']}><EmployeeNotificationsPage /></ProtectedRoute>} />
+            <Route path="/employee/support" element={<ProtectedRoute allowedRoles={['employee']}><EmployeeSupportActionsPage /></ProtectedRoute>} />
             <Route path="/employee/copilot" element={<ProtectedRoute allowedRoles={['employee']}><CopilotPage /></ProtectedRoute>} />
 
             {/* Manager routes (managers + HR leads managing direct reports) */}
@@ -92,19 +95,7 @@ export function App() {
             <Route path="/hr/friction" element={<ProtectedRoute allowedRoles={['hr']}><HRFrictionPage /></ProtectedRoute>} />
             <Route path="/hr/risks" element={<ProtectedRoute allowedRoles={['hr']}><HRFrictionPage /></ProtectedRoute>} />
             <Route path="/hr/interventions" element={<ProtectedRoute allowedRoles={['hr']}><HRInterventionsPage /></ProtectedRoute>} />
-            <Route
-              path="/hr/memory"
-              element={
-                <ProtectedRoute allowedRoles={['hr']}>
-                  <ModulePlaceholder
-                    title="Onboarding Memory"
-                    description="Recurring organisational problems distilled from confidential employee feedback."
-                    targetPhase="Phase 7"
-                    backTo="/hr"
-                  />
-                </ProtectedRoute>
-              }
-            />
+            <Route path="/hr/memory" element={<ProtectedRoute allowedRoles={['hr']}><HROnboardingMemoryPage /></ProtectedRoute>} />
             <Route
               path="/hr/copilot"
               element={

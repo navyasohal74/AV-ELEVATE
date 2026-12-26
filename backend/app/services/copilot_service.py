@@ -21,6 +21,12 @@ from app.services import employee_service as emp_svc
 from app.services import hr_service as hr_svc
 from app.services import manager_service as mgr_svc
 from app.services.gemini_service import generate_grounded_response, is_gemini_configured
+from app.services.intervention_service import (
+    get_employee_support_actions,
+    get_manager_interventions,
+    get_outcome_metrics,
+)
+from app.services.memory_service import get_hr_memory_payload, get_manager_memory_tips
 from app.services.nudge_engine import (
     get_employee_notifications,
     get_hr_friction_summary,
@@ -31,6 +37,7 @@ from app.services.rag_service import load_manifest, retrieve_relevant_chunks
 
 SUGGESTED_QUESTIONS = {
     "employee": [
+        "What support actions are planned for me?",
         "What should I address today?",
         "What should I focus on this week?",
         "Which onboarding tasks are still pending?",
@@ -39,6 +46,7 @@ SUGGESTED_QUESTIONS = {
         "Which learning resources are relevant to my role?",
     ],
     "manager": [
+        "Which interventions are awaiting my approval?",
         "Which onboarding blockers require my attention?",
         "Which of my joiners need attention?",
         "What manager responsibilities are pending?",
@@ -46,6 +54,8 @@ SUGGESTED_QUESTIONS = {
         "Recommend actions for employees whose milestones are approaching.",
     ],
     "hr": [
+        "What onboarding issues keep recurring?",
+        "Which interventions appear most effective?",
         "What are the most frequent onboarding bottlenecks?",
         "Which department has the lowest onboarding completion?",
         "What are the recurring onboarding bottlenecks?",
@@ -92,6 +102,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
         tasks = emp_svc.get_tasks_for_profile(db, profile)
         resources = emp_svc.list_learning_resources(db, profile)
         my_notifs = get_employee_notifications(db, user)
+        my_support = get_employee_support_actions(db, user)
         ctx = {
             "employee": ov["profile"]["full_name"],
             "department": ov["profile"]["department"],
@@ -126,6 +137,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
                 }
                 for n in my_notifs["active"][:8]
             ],
+            "my_support_actions": my_support,
             "learning_resources": [
                 {
                     "title": r["title"],
@@ -149,6 +161,7 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
     if effective_scope == "manager":
         ov = mgr_svc.get_manager_overview(db, user.id)
         mgr_nudges = get_manager_nudges_summary(db, user)
+        mgr_ints = get_manager_interventions(db, user)
         ctx = {
             "manager": ov["manager"]["full_name"],
             "department": ov["manager"]["department"],
@@ -186,6 +199,17 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
                 for n in mgr_nudges["nudges"] if n["status"] not in ("resolved", "dismissed")
             ][:15],
             "nudge_risk_summary": mgr_nudges["summary"],
+            "pending_interventions": [
+                {
+                    "id": i["id"],
+                    "employee": i["employee_name"],
+                    "problem": i["problem_summary"],
+                    "status": i["status"],
+                    "recommended_action": i["recommended_action"],
+                }
+                for i in mgr_ints["interventions"]
+            ],
+            "org_best_practice_guidelines": get_manager_memory_tips(db),
             "interventions": [
                 {
                     "employee": i["employee_name"],
@@ -210,6 +234,8 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
     health = hr_svc.get_hr_health_indicators(db)
     feedback = hr_svc.get_hr_feedback_summary(db)
     friction = get_hr_friction_summary(db, nudge_scheduler.status())
+    mem = get_hr_memory_payload(db)
+    outcomes = get_outcome_metrics(db)
     ctx = {
         "scope": "Organisation-wide HR Analytics (confidential feedback anonymised)",
         "stats": ov["stats"],
@@ -254,6 +280,19 @@ def _build_role_context(db: Session, user: User, effective_scope: str) -> tuple[
             "severity_breakdown": friction["severity_breakdown"],
             "top_blockers": friction["top_blockers"],
         },
+        "intervention_outcomes": outcomes,
+        "onboarding_memory_themes": [
+            {
+                "theme": t["theme_title"],
+                "category": t["source_category"],
+                "pattern_type": t["pattern_type"],
+                "occurrences": t["occurrence_count"],
+                "confidence": t["confidence_level"],
+                "suppressed_small_cohort": t["suppressed_small_cohort"],
+                "recommended_improvement": t["recommended_improvement"],
+            }
+            for t in mem["themes"]
+        ],
         "historical_trends_available": False,
     }
     system = (

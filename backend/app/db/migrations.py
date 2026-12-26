@@ -56,6 +56,31 @@ ADDITIVE_COLUMNS: dict[str, list[tuple[str, str]]] = {
         ("last_evaluated_at", "DATETIME"),
         ("updated_at", "DATETIME"),
     ],
+    "interventions": [
+        ("category", "VARCHAR(60) NOT NULL DEFAULT 'manager'"),
+        ("intervention_type", "VARCHAR(80) NOT NULL DEFAULT 'schedule_checkin'"),
+        ("priority", "VARCHAR(20) NOT NULL DEFAULT 'medium'"),
+        ("evidence_json", "TEXT"),
+        ("root_cause_hypothesis", "TEXT"),
+        ("expected_outcome", "TEXT"),
+        ("triggering_nudge_ids_json", "TEXT"),
+        ("idempotency_key", "VARCHAR(160)"),
+        ("ai_generated", "BOOLEAN NOT NULL DEFAULT 0"),
+        ("execution_status", "VARCHAR(40) NOT NULL DEFAULT 'pending'"),
+        ("execution_result_json", "TEXT"),
+        ("modification_notes", "TEXT"),
+        ("progress_at_creation", "INTEGER"),
+        ("resolved_at", "DATETIME"),
+    ],
+    "onboarding_memory_themes": [
+        ("source_category", "VARCHAR(60) NOT NULL DEFAULT 'nudges'"),
+        ("pattern_type", "VARCHAR(40) NOT NULL DEFAULT 'verified_recurring'"),
+        ("aggregation_period", "VARCHAR(40) NOT NULL DEFAULT 'current_cohort'"),
+        ("confidence_level", "VARCHAR(20) NOT NULL DEFAULT 'medium'"),
+        ("suppressed_small_cohort", "BOOLEAN NOT NULL DEFAULT 0"),
+        ("evidence_json", "TEXT"),
+        ("created_at", "DATETIME"),
+    ],
 }
 
 

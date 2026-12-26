@@ -142,7 +142,16 @@ class Intervention(Base):
         ForeignKey("smart_nudges.id", ondelete="SET NULL"), nullable=True
     )
     problem_summary: Mapped[str] = mapped_column(String(240), nullable=False)
+    category: Mapped[str] = mapped_column(String(60), default="manager", nullable=False)
+    intervention_type: Mapped[str] = mapped_column(String(80), default="schedule_checkin", nullable=False)
+    priority: Mapped[str] = mapped_column(String(20), default="medium", nullable=False)
     context_investigation: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evidence_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    root_cause_hypothesis: Mapped[str | None] = mapped_column(Text, nullable=True)
+    expected_outcome: Mapped[str | None] = mapped_column(Text, nullable=True)
+    triggering_nudge_ids_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(160), nullable=True, index=True)
+    ai_generated: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     owner_type: Mapped[OwnerType] = mapped_column(SAEnum(OwnerType), nullable=False)
     owner_user_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True
@@ -155,27 +164,60 @@ class Intervention(Base):
         nullable=False,
         index=True,
     )
+    execution_status: Mapped[str] = mapped_column(String(40), default="pending", nullable=False)
+    execution_result_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    modification_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    progress_at_creation: Mapped[int | None] = mapped_column(Integer, nullable=True)
     approved_by_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     approved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     executed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     resolution_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
 
+class InterventionAuditLog(Base):
+    """Immutable audit events for every intervention lifecycle action."""
+
+    __tablename__ = "intervention_audit_logs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    intervention_id: Mapped[int] = mapped_column(
+        ForeignKey("interventions.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    event_type: Mapped[str] = mapped_column(String(60), nullable=False)
+    from_status: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    to_status: Mapped[str] = mapped_column(String(40), nullable=False)
+    actor_user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    actor_role: Mapped[str] = mapped_column(String(30), default="system", nullable=False)
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evidence_snapshot_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
+
+
 class OnboardingMemoryTheme(Base):
-    """Recurring organisational onboarding problem distilled from feedback."""
+    """Recurring organisational onboarding problem distilled from aggregated records."""
 
     __tablename__ = "onboarding_memory_themes"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     theme_title: Mapped[str] = mapped_column(String(180), nullable=False, unique=True)
     description: Mapped[str] = mapped_column(Text, nullable=False)
+    source_category: Mapped[str] = mapped_column(String(60), default="nudges", nullable=False)
+    pattern_type: Mapped[str] = mapped_column(String(40), default="verified_recurring", nullable=False)
+    aggregation_period: Mapped[str] = mapped_column(String(40), default="current_cohort", nullable=False)
     affected_department: Mapped[str | None] = mapped_column(String(100), nullable=True)
     occurrence_count: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    confidence_level: Mapped[str] = mapped_column(String(20), default="medium", nullable=False)
+    suppressed_small_cohort: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    evidence_json: Mapped[str | None] = mapped_column(Text, nullable=True)
     recommended_improvement: Mapped[str] = mapped_column(Text, nullable=False)
     severity: Mapped[NudgeSeverity] = mapped_column(
         SAEnum(NudgeSeverity), default=NudgeSeverity.MEDIUM, nullable=False
     )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     last_detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)

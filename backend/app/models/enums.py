@@ -67,6 +67,7 @@ class InterventionStatus(str, Enum):
     DETECTED = "detected"
     INVESTIGATING = "investigating"
     AWAITING_APPROVAL = "awaiting_approval"
+    CHANGES_REQUESTED = "changes_requested"
     APPROVED = "approved"
     REJECTED = "rejected"
     EXECUTED = "executed"

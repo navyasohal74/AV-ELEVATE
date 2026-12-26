@@ -73,6 +73,7 @@ export const ROLE_NAVIGATION = {
         { label: 'Feedback & Surveys', to: '/employee/feedback', icon: MessageSquareHeart },
         { label: 'Development', to: '/employee/development', icon: TrendingUp },
         { label: 'Notifications', to: '/employee/notifications', icon: BellRing, accent: 'amber' },
+        { label: 'Support Actions', to: '/employee/support', icon: ShieldCheck, accent: 'teal' },
       ],
     },
     {
@@ -114,7 +115,7 @@ export const ROLE_NAVIGATION = {
         { label: 'Health & Feedback', to: '/hr/health', icon: Activity, accent: 'teal' },
         { label: 'Friction & Nudges', to: '/hr/friction', icon: BellRing, accent: 'amber' },
         { label: 'Interventions', to: '/hr/interventions', icon: ShieldCheck, accent: 'violet' },
-        { label: 'Onboarding Memory', to: '/hr/memory', icon: BrainCircuit, accent: 'violet', targetPhase: 'Phase 7' },
+        { label: 'Onboarding Memory', to: '/hr/memory', icon: BrainCircuit, accent: 'violet' },
         { label: 'AI HR Copilot', to: '/hr/copilot', icon: Sparkles, accent: 'violet' },
       ],
     },
