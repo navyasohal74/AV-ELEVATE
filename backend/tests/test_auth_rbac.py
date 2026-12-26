@@ -57,7 +57,7 @@ def main():
                 time.sleep(0.25)
 
         st, health = req("GET", "/health")
-        assert st == 200 and health["phase"] == "phase-4-auth-rbac"
+        assert st == 200 and health["status"] == "ok"
         print("0. HEALTH OK:", health)
 
         # 1. Valid employee login

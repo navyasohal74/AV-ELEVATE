@@ -77,7 +77,7 @@ export const ROLE_NAVIGATION = {
     {
       section: 'Intelligence',
       items: [
-        { label: 'AI Copilot', to: '/employee/copilot', icon: Sparkles, accent: 'violet', targetPhase: 'Phase 5' },
+        { label: 'AI Copilot', to: '/employee/copilot', icon: Sparkles, accent: 'violet' },
       ],
     },
   ],
@@ -94,7 +94,7 @@ export const ROLE_NAVIGATION = {
     {
       section: 'Intelligence',
       items: [
-        { label: 'AI Manager Copilot', to: '/manager/copilot', icon: Sparkles, accent: 'violet', targetPhase: 'Phase 5' },
+        { label: 'AI Manager Copilot', to: '/manager/copilot', icon: Sparkles, accent: 'violet' },
       ],
     },
   ],
@@ -113,7 +113,7 @@ export const ROLE_NAVIGATION = {
         { label: 'Health & Feedback', to: '/hr/health', icon: Activity, accent: 'teal' },
         { label: 'Interventions', to: '/hr/interventions', icon: ShieldCheck, accent: 'violet' },
         { label: 'Onboarding Memory', to: '/hr/memory', icon: BrainCircuit, accent: 'violet', targetPhase: 'Phase 7' },
-        { label: 'AI HR Copilot', to: '/hr/copilot', icon: Sparkles, accent: 'violet', targetPhase: 'Phase 5' },
+        { label: 'AI HR Copilot', to: '/hr/copilot', icon: Sparkles, accent: 'violet' },
       ],
     },
   ],

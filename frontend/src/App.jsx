@@ -12,6 +12,7 @@ import { PeopleConnectionsPage } from './pages/employee/PeopleConnectionsPage'
 import { FeedbackSurveysPage } from './pages/employee/FeedbackSurveysPage'
 import { DevelopmentPage } from './pages/employee/DevelopmentPage'
 import { CopilotPage } from './pages/employee/CopilotPage'
+import { CopilotWorkspace } from './components/copilot/CopilotWorkspace'
 import { ManagerDashboard } from './pages/manager/ManagerDashboard'
 import { ManagerTeamPage } from './pages/manager/ManagerTeamPage'
 import { ManagerEmployeeDetailPage } from './pages/manager/ManagerEmployeeDetailPage'
@@ -73,12 +74,7 @@ export function App() {
               path="/manager/copilot"
               element={
                 <ProtectedRoute allowedRoles={['manager']} allowManagingHr>
-                  <ModulePlaceholder
-                    title="AI Manager Copilot"
-                    description="Manager-scoped Gemini insights and team attention briefs."
-                    targetPhase="Phase 5"
-                    backTo="/manager"
-                  />
+                  <CopilotWorkspace scope="manager" />
                 </ProtectedRoute>
               }
             />
@@ -109,12 +105,7 @@ export function App() {
               path="/hr/copilot"
               element={
                 <ProtectedRoute allowedRoles={['hr']}>
-                  <ModulePlaceholder
-                    title="AI HR Copilot"
-                    description="Org-wide RAG + database intelligence assistant for HR leaders."
-                    targetPhase="Phase 5"
-                    backTo="/hr"
-                  />
+                  <CopilotWorkspace scope="hr" />
                 </ProtectedRoute>
               }
             />

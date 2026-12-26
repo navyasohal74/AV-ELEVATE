@@ -25,10 +25,13 @@ class Settings(BaseSettings):
     upload_dir: str = "./uploads"
     max_upload_size_mb: int = 10
 
-    # Gemini AI & RAG settings (activated in Phase 5)
+    # Gemini AI & RAG settings (Phase 5)
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_chat_model: str = "gemini-3.1-flash-lite"
+    gemini_embedding_model: str = "gemini-embedding-001"
+    gemini_timeout_seconds: int = 30
     knowledge_base_dir: str = "./knowledge_base"
+    vector_index_dir: str = "./vector_store"
 
     @property
     def cors_origin_list(self) -> list[str]:

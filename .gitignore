@@ -36,6 +36,8 @@ dist/
 Thumbs.db
 desktop.ini
 
-# Uploaded documents
+# Uploaded documents & local vector index
 backend/uploads/
 uploads/
+backend/vector_store/
+vector_store/
