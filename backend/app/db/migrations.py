@@ -100,9 +100,21 @@ ADDITIVE_COLUMNS: dict[str, list[tuple[str, str]]] = {
 }
 
 
+def _normalize_column_type(col_def: str, dialect_name: str) -> str:
+    """Map SQLite-oriented column DDL to PostgreSQL-compatible types/defaults when needed."""
+    if dialect_name == "postgresql":
+        return (
+            col_def.replace("DATETIME", "TIMESTAMP WITH TIME ZONE")
+            .replace("BOOLEAN NOT NULL DEFAULT 1", "BOOLEAN NOT NULL DEFAULT TRUE")
+            .replace("BOOLEAN NOT NULL DEFAULT 0", "BOOLEAN NOT NULL DEFAULT FALSE")
+        )
+    return col_def
+
+
 def ensure_additive_columns(engine: Engine) -> list[str]:
-    """Add any missing columns defined above to an existing SQLite database."""
+    """Add any missing columns defined above to an existing SQLite or PostgreSQL database."""
     inspector = inspect(engine)
+    dialect_name = engine.dialect.name
     existing_tables = set(inspector.get_table_names())
     added: list[str] = []
 
@@ -113,8 +125,9 @@ def ensure_additive_columns(engine: Engine) -> list[str]:
             existing_cols = {col["name"] for col in inspector.get_columns(table_name)}
             for col_name, col_def in columns:
                 if col_name not in existing_cols:
+                    ddl_def = _normalize_column_type(col_def, dialect_name)
                     conn.execute(
-                        text(f'ALTER TABLE "{table_name}" ADD COLUMN "{col_name}" {col_def}')
+                        text(f'ALTER TABLE "{table_name}" ADD COLUMN "{col_name}" {ddl_def}')
                     )
                     added.append(f"{table_name}.{col_name}")
 

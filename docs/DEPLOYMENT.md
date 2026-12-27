@@ -16,8 +16,33 @@ cd backend
 ```
 Expected result: `'status': 'SENT'`, `'sent': True`, and the branded HTML + plain-text email arrives in your inbox. If credentials or DNS/SPF/DKIM are wrong, the call honestly returns `'status': 'FAILED'` with the error type and attempt count.
 
+## Recommended Evaluator Deployment Architecture
+
+**Vercel / Cloudflare Pages (Frontend)** + **Render Docker Web Service (FastAPI Backend)** + **Neon PostgreSQL**
+
+1. **PostgreSQL (Neon):** Create a free project and copy its `postgresql+psycopg://...?sslmode=require` connection string into `DATABASE_URL`.
+2. **Backend (Render Docker):**
+   - Root Directory: `backend` (uses `backend/Dockerfile`, which honors `${PORT:-8000}` and includes `psycopg[binary]`).
+   - Health Check Path: `/api/v1/health`.
+   - Workers: **1 instance** (matches in-process rate limiter & `NudgeScheduler`).
+   - Set all required environment variables below in Render's dashboard (never in Git).
+   - *Storage note:* Render Free tier uses an ephemeral disk (uploads reset on restart/deploy; FAISS index rebuilds via `POST /api/v1/copilot/reindex`). For persistent uploads & FAISS across restarts without re-indexing, attach a 1 GB persistent disk (paid Starter tier) mounted at `/app/uploads` and `/app/vector_store`.
+3. **Frontend (Vercel or Cloudflare Pages):**
+   - Root Directory: `frontend`.
+   - Build Command: `npm ci && npm run build`; Output Directory: `dist`.
+   - Environment Variable: `VITE_API_BASE_URL=https://<your-render-backend>/api/v1`.
+   - SPA deep-link rewrites are preconfigured in `frontend/vercel.json` and `frontend/public/_redirects`.
+4. **One-Time Post-Deploy Initialisation (Render Shell / Console):**
+   ```bash
+   python -m app.db.seed_phase3
+   python -m app.db.provision_demo_users
+   ```
+   Then sign in as HR (`ananya.sharma@elevate.local`) and trigger `POST /api/v1/copilot/reindex` to build the FAISS index.
+
+---
+
 ## Deployment Status Summary
-AV Elevate v1.0 is verified as a complete **local/prototype enterprise SaaS application**. It is **not** claimed to be fully production-hardened out of the box. Complete the checklist below before exposing it to real employees or public traffic.
+AV Elevate v1.0 is verified locally and pre-configured for containerised or PaaS evaluator deployment (Option A above). Complete the production hardening checklist below before exposing it to real corporate employee PII.
 
 ---
 

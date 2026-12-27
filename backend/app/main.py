@@ -16,13 +16,23 @@ settings = get_settings()
 _is_prod = settings.app_env.lower() == "production"
 
 
+def _validate_production_config() -> None:
+    """Fail fast in production when SECRET_KEY is missing, a placeholder, or too short."""
+    key = (settings.secret_key or "").strip()
+    if _is_prod and (
+        len(key) < 32
+        or key.startswith(("dev-only", "replace-with", "changeme"))
+    ):
+        raise RuntimeError(
+            "Invalid SECRET_KEY for APP_ENV=production. Generate a strong 48+ byte secret with: "
+            "python -c \"import secrets; print(secrets.token_urlsafe(48))\""
+        )
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Ensure SQLite schema, additive columns, and single-instance nudge scheduler."""
-    if _is_prod and settings.secret_key.startswith(("dev-only", "replace-with")):
-        logger.warning(
-            "SECURITY WARNING: SECRET_KEY appears to be a default placeholder in production mode."
-        )
+    """Validate production config, ensure schema/additive columns, and manage nudge scheduler."""
+    _validate_production_config()
     Base.metadata.create_all(bind=engine)
     ensure_additive_columns(engine)
     if settings.nudge_evaluator_enabled:
