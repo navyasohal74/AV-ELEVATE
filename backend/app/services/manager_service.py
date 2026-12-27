@@ -4,6 +4,7 @@ Every query enforces manager-to-direct-report scoping via `_assert_assigned`
 so Phase 4 JWT authentication can inject `current_user.id` directly.
 """
 
+import re
 from datetime import date, datetime, timezone
 from fastapi import HTTPException, status
 from sqlalchemy import func, select
@@ -334,6 +335,37 @@ def get_assigned_employee_detail(db: Session, manager_id: int, employee_id: int)
     }
 
 
+_FEEDBACK_CLAUSE_RE = re.compile(
+    r"^\s*manager feedback\s+(?:pending|in progress|completed)\s*$",
+    re.IGNORECASE,
+)
+
+
+def _sync_feedback_scenario_summary(current_summary: str | None, new_status: TaskStatus) -> str:
+    """Update only the manager-feedback clause in scenario_summary reversibly without hardcoding role text."""
+    state_phrase = (
+        "manager feedback completed"
+        if new_status == TaskStatus.COMPLETED
+        else "manager feedback in progress"
+        if new_status == TaskStatus.IN_PROGRESS
+        else "manager feedback pending"
+    )
+    raw = (current_summary or "").strip().rstrip(".")
+    clauses = [c.strip() for c in raw.split(";") if c.strip()] if raw else []
+
+    updated = False
+    for idx, clause in enumerate(clauses):
+        if _FEEDBACK_CLAUSE_RE.match(clause):
+            clauses[idx] = state_phrase.capitalize() if idx == 0 else state_phrase
+            updated = True
+            break
+
+    if not updated:
+        clauses.append(state_phrase.capitalize() if not clauses else state_phrase)
+
+    return "; ".join(clauses) + "."
+
+
 def update_manager_task(db: Session, manager_id: int, employee_id: int, task_id: int, status_raw: str) -> dict:
     """Strictly permits managers to update MANAGER-owned tasks for assigned employees."""
     profile = _assert_assigned(db, manager_id, employee_id)
@@ -360,14 +392,13 @@ def update_manager_task(db: Session, manager_id: int, employee_id: int, task_id:
     task.completed_at = _utcnow() if new_status == TaskStatus.COMPLETED else None
     db.flush()
 
-    # Cross-dashboard intelligence sync: if feedback task completes, clear pending flag & resolve nudge!
+    # Cross-dashboard intelligence sync: keep feedback flag, health status & scenario summary consistent and reversible
     if "feedback" in task.title.lower() or "role alignment" in task.title.lower():
+        profile.scenario_summary = _sync_feedback_scenario_summary(profile.scenario_summary, new_status)
         if new_status == TaskStatus.COMPLETED:
             profile.manager_feedback_pending = False
             if profile.health_status == HealthIndicator.WATCH:
                 profile.health_status = HealthIndicator.ON_TRACK
-            if "manager feedback pending" in (profile.scenario_summary or "").lower():
-                profile.scenario_summary = "Technical training and manager feedback completed; progressing through Day 30–90 milestones."
             open_nudges = db.scalars(
                 select(SmartNudge).where(
                     SmartNudge.profile_id == profile.id,
@@ -380,6 +411,8 @@ def update_manager_task(db: Session, manager_id: int, employee_id: int, task_id:
                 n.resolved_at = _utcnow()
         else:
             profile.manager_feedback_pending = True
+            if profile.health_status == HealthIndicator.ON_TRACK:
+                profile.health_status = HealthIndicator.WATCH
 
     pct, completed, total = emp_svc.recalculate_profile_progress(db, profile)
     db.commit()
@@ -398,6 +431,7 @@ def update_manager_task(db: Session, manager_id: int, employee_id: int, task_id:
         "total_tasks": total,
         "manager_feedback_pending": profile.manager_feedback_pending,
         "health_status": profile.health_status.value,
+        "scenario_summary": profile.scenario_summary,
     }
 
 
