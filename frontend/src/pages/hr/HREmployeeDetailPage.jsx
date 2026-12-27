@@ -107,7 +107,7 @@ export function HREmployeeDetailPage() {
     try {
       const updated = await hrManagementService.updateEmployee(employeeId, { is_active: nextActive })
       setEmp(updated)
-      setNotice(nextActive ? 'Account reactivated.' : 'Account deactivated. Unused activation invites revoked.')
+      setNotice(nextActive ? 'Account reactivated.' : 'Account deactivated.')
     } catch (err) {
       setNotice(err?.message || 'Status update failed.')
     } finally {
@@ -171,7 +171,7 @@ export function HREmployeeDetailPage() {
                   try {
                     const updated = await hrManagementService.restoreEmployee(employeeId)
                     setEmp(updated)
-                    setNotice('Employee restored cleanly.')
+                    setNotice('Employee restored.')
                   } catch (err) {
                     setNotice(err?.message || 'Restore failed.')
                   } finally {
@@ -236,7 +236,7 @@ export function HREmployeeDetailPage() {
 
       {editing && (
         <Card>
-          <CardHeader icon={Pencil} iconTone="violet" title="Edit Permitted Profile Fields" />
+          <CardHeader icon={Pencil} iconTone="violet" title="Edit Profile" />
           <CardBody>
             <form onSubmit={handleSave} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1">
@@ -328,7 +328,7 @@ export function HREmployeeDetailPage() {
               <div><p className="text-slate-500">Current Phase</p><p className="mt-0.5 font-semibold text-[#292A27]">{emp.current_phase_label}</p></div>
               <div><p className="text-slate-500">Reporting Manager</p><p className="mt-0.5 font-semibold text-[#292A27]">{emp.manager?.full_name || 'Unassigned'}</p></div>
               <div><p className="text-slate-500">Onboarding Buddy</p><p className="mt-0.5 font-semibold text-[#292A27]">{emp.buddy?.full_name || 'Unassigned'}</p></div>
-              <div><p className="text-slate-500">Created By</p><p className="mt-0.5 font-semibold text-[#292A27]">{emp.created_by_name || 'Seeded Record'}</p></div>
+              <div><p className="text-slate-500">Created By</p><p className="mt-0.5 font-semibold text-[#292A27]">{emp.created_by_name || 'System'}</p></div>
             </div>
 
             <div className="space-y-1.5 pt-2">
@@ -440,7 +440,7 @@ export function HREmployeeDetailPage() {
                   <div className="min-w-0">
                     <p className="font-medium text-[#292A27]">{t.title}</p>
                     <p className="text-[11px] text-slate-500">
-                      {t.phase_label} · Owner: {t.owner_type.toUpperCase()} · Due {t.due_date}
+                      {t.phase_label} · Owner: {t.owner_type === 'hr' ? 'HR' : t.owner_type.charAt(0).toUpperCase() + t.owner_type.slice(1)} · Due {t.due_date}
                     </p>
                   </div>
                   <Badge variant="neutral">{t.status_label}</Badge>
@@ -479,7 +479,7 @@ export function HREmployeeDetailPage() {
               navigate('/hr/management', { replace: true })
             } else {
               load()
-              setNotice('Employee safely archived. All historical records remain preserved.')
+              setNotice('Employee archived. Existing records have been kept.')
             }
           }}
         />

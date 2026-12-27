@@ -90,9 +90,6 @@ export function HREmployeeManagementPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Employee Directory"
-        subtitle="Manage AceVector new joiner accounts, onboarding progress, and invite-only activation status."
-        badge="HR Only"
-        badgeVariant="teal"
         actions={
           <Button variant="primary" size="sm" onClick={() => navigate('/hr/management/new')}>
             <UserPlus className="h-3.5 w-3.5" />
@@ -187,7 +184,7 @@ export function HREmployeeManagementPage() {
             <EmptyState
               icon={Users}
               title="No employees match your filters"
-              description="Try clearing filters or add a new employee to generate their 90-day onboarding journey."
+              description="Try clearing filters or add a new employee."
               action={
                 <Button variant="primary" size="sm" onClick={() => navigate('/hr/management/new')}>
                   <UserPlus className="h-3.5 w-3.5" />
@@ -264,7 +261,7 @@ export function HREmployeeManagementPage() {
                             type="button"
                             onClick={() => setDeleteTarget(emp)}
                             className="inline-flex items-center rounded-lg border border-slate-200 bg-[#FBFAF6] p-1.5 text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
-                            title={emp.account_status === 'archived' ? 'Check permanent delete eligibility' : 'Archive or delete employee'}
+                            title={emp.account_status === 'archived' ? 'Deletion options' : 'Remove employee'}
                             aria-label={`Remove ${emp.full_name}`}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
@@ -297,7 +294,7 @@ export function HREmployeeManagementPage() {
             setNotice(
               action === 'deleted'
                 ? `${name} was permanently deleted.`
-                : `${name} was safely archived. Historical records remain preserved.`,
+                : `${name} was archived. Existing records have been kept.`,
             )
             load()
           }}

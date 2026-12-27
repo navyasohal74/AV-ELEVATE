@@ -113,9 +113,6 @@ export function HRAddEmployeePage() {
     <div className="space-y-6 max-w-3xl">
       <SectionHeader
         title="Add New Employee"
-        subtitle="Create an invite-only employee account and automatically generate their 90-day AV Elevate onboarding journey."
-        badge="Invite Only"
-        badgeVariant="teal"
         actions={
           <Button variant="secondary" size="sm" onClick={() => navigate('/hr/management')}>
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -136,13 +133,13 @@ export function HRAddEmployeePage() {
           <CardHeader
             icon={CheckCircle2}
             iconTone="teal"
-            title="Employee Created & Onboarding Generated"
+            title="Employee Added"
             subtitle={`${result.employee.full_name} (${result.employee.email}) is pending account activation.`}
           />
           <CardBody className="space-y-4">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                <p className="text-[10px] font-semibold uppercase text-slate-500">Tasks Created</p>
+                <p className="text-[10px] font-semibold uppercase text-slate-500">Tasks</p>
                 <p className="mt-1 font-sans text-xl font-bold text-[#292A27]">
                   {result.onboarding_generated.tasks_created}
                 </p>
@@ -253,7 +250,7 @@ export function HRAddEmployeePage() {
             icon={ShieldCheck}
             iconTone="teal"
             title="New Joiner Profile"
-            subtitle="New accounts start inactive until the employee activates via their one-time invitation link."
+            subtitle="The employee will receive an invitation to activate their account."
           />
           <CardBody>
             {error && (
@@ -303,7 +300,7 @@ export function HRAddEmployeePage() {
                   ) : (
                     meta?.environment === 'production' && (
                       <p className="text-[10px] text-slate-500">
-                        Use a verified corporate email domain (.local and personal domains blocked in production).
+                        Use an approved company email address.
                       </p>
                     )
                   )}
@@ -367,7 +364,7 @@ export function HRAddEmployeePage() {
                   >
                     {(meta?.managers || []).map((m) => (
                       <option key={m.id} value={m.id}>
-                        {m.full_name} ({m.department} · {m.role.toUpperCase()})
+                        {m.full_name} ({m.department})
                       </option>
                     ))}
                   </select>
@@ -393,17 +390,13 @@ export function HRAddEmployeePage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[11px] text-slate-600">
-                <strong>Automatic Onboarding Setup:</strong> Submitting creates 20 tasks across Pre-Joining, Day 1–30, and Day 30–90, 5 milestones, 5 required document slots, and assigns department-relevant learning modules.
-              </div>
-
               <div className="flex items-center justify-end gap-2.5 pt-2">
                 <Button type="button" variant="secondary" size="sm" onClick={() => navigate('/hr/management')}>
                   Cancel
                 </Button>
                 <Button type="submit" variant="primary" size="sm" disabled={submitting}>
                   <UserPlus className="h-3.5 w-3.5" />
-                  {submitting ? 'Creating Employee…' : 'Create Employee & Generate Journey'}
+                  {submitting ? 'Adding Employee…' : 'Add Employee'}
                 </Button>
               </div>
             </form>

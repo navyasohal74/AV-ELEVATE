@@ -79,9 +79,7 @@ export function DocumentCentrePage() {
     <div className="space-y-6">
       <SectionHeader
         title="Document Centre"
-        subtitle="Upload required joining documents securely. Allowed formats: PDF, PNG, JPG, DOC, DOCX, TXT (max 10 MB)."
-        badge="Private Access"
-        badgeVariant="blue"
+        subtitle="Upload required joining documents. Allowed formats: PDF, PNG, JPG, DOC, DOCX, TXT (max 10 MB)."
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -101,7 +99,6 @@ export function DocumentCentrePage() {
           icon={ShieldCheck}
           iconTone="blue"
           title="Required Joining Documents"
-          subtitle="Files are stored securely on the backend and strictly scoped to your employee record."
         />
         <CardBody className="divide-y divide-slate-100 py-2">
           {list.map((doc) => (

@@ -84,7 +84,7 @@ export function FeedbackSurveysPage() {
         comment: comment.trim() || null,
         responses,
       })
-      setNotice({ type: 'success', text: 'Feedback submitted confidentially. Thank you for helping improve onboarding.' })
+      setNotice({ type: 'success', text: 'Feedback submitted. Thank you!' })
       setComment('')
       setResponses({})
       await loadAll()
@@ -105,7 +105,7 @@ export function FeedbackSurveysPage() {
         comment: comment.trim() || null,
         responses,
       })
-      setNotice({ type: 'success', text: `${surveyStage === 'survey_30' ? '30-Day' : '90-Day'} experience survey submitted securely.` })
+      setNotice({ type: 'success', text: `${surveyStage === 'survey_30' ? '30-Day' : '90-Day'} experience survey submitted. Thank you!` })
       setComment('')
       setResponses({})
       await loadAll()
@@ -137,7 +137,7 @@ export function FeedbackSurveysPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Feedback & Experience Surveys"
-        subtitle="Share confidential feedback across onboarding touchpoints and complete your 30-day & 90-day experience surveys."
+        subtitle="Share feedback on your onboarding and complete your 30-day & 90-day surveys."
         badge="Confidential"
         badgeVariant="teal"
       />
@@ -177,7 +177,6 @@ export function FeedbackSurveysPage() {
               icon={MessageSquareHeart}
               iconTone="blue"
               title="Submit Feedback"
-              subtitle="Responses are stored confidentially and aggregated anonymously into Onboarding Memory."
             />
             <CardBody>
               <form onSubmit={handleFeedbackSubmit} className="space-y-5">
@@ -248,7 +247,7 @@ export function FeedbackSurveysPage() {
                 <div className="flex items-center justify-between pt-2">
                   <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
                     <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
-                    Private &amp; access-restricted
+                    Confidential
                   </span>
                   <Button variant="primary" type="submit" disabled={submitting}>
                     {submitting ? 'Submitting…' : 'Submit Feedback'}
@@ -259,7 +258,7 @@ export function FeedbackSurveysPage() {
           </Card>
 
           <Card>
-            <CardHeader icon={CheckCircle2} iconTone="teal" title="Your Submitted History" subtitle="Visible only to you and authorised HR roles." />
+            <CardHeader icon={CheckCircle2} iconTone="teal" title="Your Submitted History" subtitle="Visible only to you and HR." />
             <CardBody className="divide-y divide-slate-100 py-2">
               {(feedbackData?.submissions || []).length === 0 ? (
                 <EmptyState compact icon={MessageSquareHeart} title="No feedback submitted yet" description="Your submitted reflections will appear here." />

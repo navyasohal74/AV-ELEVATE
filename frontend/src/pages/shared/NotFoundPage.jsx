@@ -16,7 +16,7 @@ export function NotFoundPage() {
       </div>
       <h1 className="text-xl font-bold text-[#292A27]">Page not found</h1>
       <p className="mt-1.5 max-w-sm text-sm text-slate-500">
-        The route you requested does not exist in AV Elevate.
+        We couldn&apos;t find that page.
       </p>
       <div className="mt-5">
         <Button variant="primary" onClick={() => navigate(homePath)}>

@@ -65,7 +65,6 @@ export function PeopleConnectionsPage() {
     <div className="space-y-6">
       <SectionHeader
         title="People Connections"
-        subtitle={`Your reporting manager, assigned buddy, ${data.department} colleagues, and role-shadowing contacts.`}
         badge={data.department}
         badgeVariant="teal"
       />
@@ -181,7 +180,7 @@ export function PeopleConnectionsPage() {
 
       {/* Introduction requests log */}
       <Card>
-        <CardHeader icon={CheckCircle2} iconTone="blue" title="Introduction & Meeting Requests" subtitle="Persisted requests and upcoming onboarding conversations." />
+        <CardHeader icon={CheckCircle2} iconTone="blue" title="Introduction & Meeting Requests" />
         <CardBody className="divide-y divide-slate-100 py-2">
           {data.introduction_requests.length === 0 ? (
             <EmptyState compact icon={CalendarPlus} title="No introduction requests yet" description="Use any Request button above to schedule an onboarding intro." />

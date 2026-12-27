@@ -25,7 +25,7 @@ export const ROLES = {
     accent: 'blue',
     badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
     description: 'Personal 90-day onboarding journey & AI Copilot',
-    personaNote: 'Employee workspace with personal onboarding access',
+    personaNote: 'Personal onboarding workspace',
   },
   manager: {
     id: 'manager',
@@ -35,7 +35,7 @@ export const ROLES = {
     accent: 'violet',
     badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
     description: 'Team progress, blockers, nudges & intervention approvals',
-    personaNote: 'Scoped strictly to assigned direct reports',
+    personaNote: 'Assigned direct reports and team onboarding',
   },
   hr: {
     id: 'hr',
@@ -45,7 +45,7 @@ export const ROLES = {
     accent: 'teal',
     badgeClass: 'bg-teal-50 text-teal-700 border-teal-200',
     description: 'Organisation health, onboarding memory & interventions',
-    personaNote: 'Organisation-wide analytics with privacy cohort safeguards',
+    personaNote: 'Organisation-wide analytics and employee insights',
   },
 }
 
@@ -114,10 +114,10 @@ export const ROLE_NAVIGATION = {
       section: 'Experience Intelligence',
       items: [
         { label: 'Health & Feedback', to: '/hr/health', icon: Activity, accent: 'teal' },
-        { label: 'Friction & Nudges', to: '/hr/friction', icon: BellRing, accent: 'amber' },
+        { label: 'Challenges & Support', to: '/hr/friction', icon: BellRing, accent: 'amber' },
         { label: 'Interventions', to: '/hr/interventions', icon: ShieldCheck, accent: 'violet' },
         { label: 'Onboarding Memory', to: '/hr/memory', icon: BrainCircuit, accent: 'violet' },
-        { label: 'AI HR Copilot', to: '/hr/copilot', icon: Sparkles, accent: 'violet' },
+        { label: 'AI HR Assistant', to: '/hr/copilot', icon: Sparkles, accent: 'violet' },
       ],
     },
   ],

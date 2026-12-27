@@ -43,16 +43,15 @@ export function HRHealthPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Onboarding Health & Feedback Insights"
-        subtitle="Transparent rule-based health indicators with underlying evidence plus confidential cohort survey summaries."
-        badge={`${health?.total_alerts || 0} Active Alert${health?.total_alerts === 1 ? '' : 's'}`}
+        badge={`${health?.total_alerts || 0} Alert${health?.total_alerts === 1 ? '' : 's'}`}
         badgeVariant="amber"
       />
 
       <Card>
-        <CardHeader icon={Activity} iconTone="amber" title="Rule-Based Health Alerts" subtitle={health?.methodology} />
+        <CardHeader icon={Activity} iconTone="amber" title="Onboarding Alerts" />
         <CardBody className="space-y-3">
           {(health?.alerts || []).length === 0 ? (
-            <EmptyState compact icon={CheckCircle2} title="No health warnings detected" description="All onboarding rules are currently satisfied." />
+            <EmptyState compact icon={CheckCircle2} title="No alerts right now" description="Everything looks on track." />
           ) : (
             health.alerts.map((a, idx) => (
               <div key={idx} className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
@@ -61,7 +60,7 @@ export function HRHealthPage() {
                     <span className="text-sm font-semibold text-[#292A27]">{a.employee_name}</span>
                     <Badge variant="neutral">{a.department}</Badge>
                     <Badge variant="blue">{a.category}</Badge>
-                    <Badge variant="violet">Owner: {a.owner_type.toUpperCase()}</Badge>
+                    <Badge variant="violet">Owner: {a.owner_type === 'hr' ? 'HR' : a.owner_type.charAt(0).toUpperCase() + a.owner_type.slice(1)}</Badge>
                   </div>
                   <Badge variant={a.severity === 'high' ? 'rose' : 'amber'}>{a.severity.toUpperCase()}</Badge>
                 </div>
@@ -83,8 +82,7 @@ export function HRHealthPage() {
           icon={MessageSquareHeart}
           iconTone="teal"
           title="Confidential Feedback & Survey Insights"
-          subtitle={feedback?.confidentiality_note}
-          action={<Badge variant="teal"><ShieldCheck className="h-3 w-3" />Anonymised</Badge>}
+          action={<Badge variant="teal"><ShieldCheck className="h-3 w-3" />Private</Badge>}
         />
         <CardBody className="space-y-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -103,7 +101,7 @@ export function HRHealthPage() {
           </div>
 
           {feedback?.total_responses === 0 ? (
-            <EmptyState compact icon={MessageSquareHeart} title="No feedback submissions yet" description="Once employees submit feedback or 30/90-day surveys, anonymous ratings and patterns appear here automatically." />
+            <EmptyState compact icon={MessageSquareHeart} title="No feedback submissions yet" description="Once employees submit feedback or surveys, summary ratings and themes will appear here." />
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
@@ -111,12 +109,12 @@ export function HRHealthPage() {
                 {feedback.by_category.map((c) => (
                   <div key={c.category} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs">
                     <span className="font-medium uppercase">{c.category}</span>
-                    <span className="text-slate-600">{c.responses} resp · Sat {c.avg_satisfaction}/5 · Clarity {c.avg_clarity}/5</span>
+                    <span className="text-slate-600">{c.responses} response{c.responses === 1 ? '' : 's'} · Satisfaction {c.avg_satisfaction}/5 · Clarity {c.avg_clarity}/5</span>
                   </div>
                 ))}
               </div>
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-[#292A27]">Recent Anonymous Comments</p>
+                <p className="text-xs font-semibold text-[#292A27]">Recent Comments</p>
                 {feedback.recent_anonymous.map((r) => (
                   <div key={r.id} className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs space-y-0.5">
                     <div className="flex justify-between text-[11px] text-slate-500">

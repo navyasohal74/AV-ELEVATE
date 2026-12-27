@@ -315,11 +315,10 @@ export function CopilotWorkspace({ scope }) {
                                 {m.citations.map((c, idx) => (
                                   <span
                                     key={idx}
-                                    title={`${c.source_path} (similarity: ${c.score})`}
+                                    title={`${c.doc_name} — ${c.section}`}
                                     className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-[#FBFAF6] px-2 py-0.5 text-[10px] font-medium text-slate-600"
                                   >
                                     {c.doc_name} — {c.section}
-                                    <span className="text-slate-400">({Math.round(c.score * 100)}%)</span>
                                   </span>
                                 ))}
                               </div>

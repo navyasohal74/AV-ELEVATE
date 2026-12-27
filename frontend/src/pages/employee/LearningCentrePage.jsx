@@ -107,7 +107,7 @@ export function LearningCentrePage() {
     <div className="space-y-6">
       <SectionHeader
         title="Learning & Knowledge Centre"
-        subtitle="Approved company policies, POSH training, and role-specific modules. Opening a resource starts progress — completion requires completing the knowledge check."
+        subtitle="Policies, compliance training, and role guides. Complete the knowledge check to finish each module."
         badge={`${completedCount}/${list.length} Completed`}
         badgeVariant="teal"
       />
@@ -243,7 +243,7 @@ export function LearningCentrePage() {
               {activeResource.knowledge_check_question && (
                 <div className="rounded-xl border border-violet-100 bg-violet-50/50 p-4 space-y-3">
                   <p className="text-xs font-semibold uppercase tracking-wider text-violet-700">
-                    Knowledge Check (required to mark complete)
+                    Knowledge Check
                   </p>
                   <p className="text-sm font-medium text-[#292A27]">
                     {activeResource.knowledge_check_question}

@@ -10,9 +10,9 @@ import { EmptyState } from '../../components/ui/EmptyState'
 import { Skeleton } from '../../components/ui/Skeleton'
 
 const PATTERN_BADGE = {
-  verified_recurring: { label: 'VERIFIED RECURRING', variant: 'teal' },
-  emerging_limited: { label: 'EMERGING (LIMITED)', variant: 'amber' },
-  ai_recommendation: { label: 'AI RECOMMENDATION', variant: 'violet' },
+  verified_recurring: { label: 'Recurring', variant: 'teal' },
+  emerging_limited: { label: 'Emerging', variant: 'amber' },
+  ai_recommendation: { label: 'Suggested', variant: 'violet' },
 }
 
 export function HROnboardingMemoryPage() {
@@ -46,8 +46,8 @@ export function HROnboardingMemoryPage() {
       setData(updated)
       setNotice(
         useGemini
-          ? 'Onboarding Memory refreshed with anonymised AI programme recommendation.'
-          : 'Onboarding Memory refreshed.',
+          ? 'Insights updated with new recommendations.'
+          : 'Insights refreshed.',
       )
     } catch (err) {
       setNotice(err?.message || 'Refresh failed.')
@@ -59,58 +59,50 @@ export function HROnboardingMemoryPage() {
   if (loading && !data) return <Skeleton className="h-80 w-full rounded-xl" />
   if (error) return <Card><CardBody><EmptyState icon={AlertCircle} title="Could not load Onboarding Memory" description={error} /></CardBody></Card>
 
-  const { privacy_policy, department_comparisons, themes } = data
+  const { department_comparisons, themes } = data
   const suppressedDeptCount = (department_comparisons || []).filter((d) => d.suppressed).length
 
   return (
     <div className="space-y-6">
       <SectionHeader
         title="Onboarding Memory"
-        subtitle="Organisational learning derived strictly from aggregated records with names masked and small cohorts suppressed."
-        badge={`Min Cohort: ${privacy_policy.min_cohort_threshold}`}
-        badgeVariant="teal"
         actions={
           <>
             <Button variant="secondary" size="sm" disabled={refreshing} onClick={() => handleRefresh(false)}>
               <RefreshCw className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-              Refresh Memory
+              Refresh Insights
             </Button>
             <Button variant="subtleViolet" size="sm" disabled={refreshing} onClick={() => handleRefresh(true)}>
               <Sparkles className="h-3.5 w-3.5" />
-              Synthesise AI Recommendation
+              Get Recommendations
             </Button>
           </>
         }
       />
 
-      <div className="flex items-start gap-2.5 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-xs text-teal-950">
-        <ShieldCheck className="h-4 w-4 shrink-0 mt-0.5 text-teal-600" />
-        <span><strong>Privacy Guard Active: </strong>{privacy_policy.note}</span>
-      </div>
-
       {notice && <div className="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs font-medium text-blue-900">{notice}</div>}
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Total Themes" value={data.total_themes} icon={BrainCircuit} tone="violet" />
-        <MetricCard label="Verified Recurring" value={data.verified_recurring_count} icon={ShieldCheck} tone="teal" />
+        <MetricCard label="Recurring Themes" value={data.verified_recurring_count} icon={ShieldCheck} tone="teal" />
         <MetricCard label="Emerging Patterns" value={data.emerging_count} icon={AlertCircle} tone="amber" />
-        <MetricCard label="Suppressed Cohorts" value={suppressedDeptCount} helper={`Threshold < ${privacy_policy.min_cohort_threshold}`} icon={Lock} tone="slate" />
+        <MetricCard label="Hidden Small Groups" value={suppressedDeptCount} icon={Lock} tone="slate" />
       </div>
 
       {/* Department Comparison with Small-Cohort Suppression */}
       <Card>
-        <CardHeader icon={Lock} iconTone="teal" title="Department Comparisons (Privacy-Protected)" subtitle="Departments with fewer than 2 joiners are suppressed automatically." />
+        <CardHeader icon={Lock} iconTone="teal" title="Department Comparisons" />
         <CardBody className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {department_comparisons.map((d) => (
             <div key={d.department} className={`rounded-xl border p-4 space-y-1.5 ${d.suppressed ? 'border-slate-200 bg-slate-50' : 'border-teal-100 bg-teal-50/40'}`}>
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-[#292A27]">{d.department}</span>
-                <Badge variant={d.suppressed ? 'neutral' : 'teal'}>n={d.cohort_size}</Badge>
+                <Badge variant={d.suppressed ? 'neutral' : 'teal'}>{d.cohort_size} joiner{d.cohort_size === 1 ? '' : 's'}</Badge>
               </div>
               <p className="font-sans text-2xl font-bold text-[#292A27]">
-                {d.suppressed ? 'Suppressed' : `${d.avg_progress}%`}
+                {d.suppressed ? 'Hidden' : `${d.avg_progress}%`}
               </p>
-              <p className="text-[11px] text-slate-500">{d.note}</p>
+              <p className="text-[11px] text-slate-500">{d.suppressed ? 'Not shown for privacy' : d.note}</p>
             </div>
           ))}
         </CardBody>
@@ -127,18 +119,18 @@ export function HROnboardingMemoryPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={pat.variant}>{pat.label}</Badge>
                     <Badge variant="neutral">{t.source_category.toUpperCase()}</Badge>
-                    <Badge variant="blue">Confidence: {t.confidence_level.toUpperCase()}</Badge>
-                    {t.suppressed_small_cohort && <Badge variant="amber"><Lock className="h-2.5 w-2.5" />Small Cohort Suppressed</Badge>}
+                    <Badge variant="blue">{t.confidence_level.charAt(0).toUpperCase() + t.confidence_level.slice(1)} confidence</Badge>
+                    {t.suppressed_small_cohort && <Badge variant="amber"><Lock className="h-2.5 w-2.5" />Limited Data</Badge>}
                   </div>
                   <span className="text-xs font-semibold text-slate-500">{t.occurrence_count} record{t.occurrence_count === 1 ? '' : 's'}</span>
                 </div>
                 <h3 className="text-sm font-bold text-[#292A27]">{t.theme_title}</h3>
                 <p className="text-xs text-slate-600">{t.description}</p>
                 <div className="rounded-lg bg-violet-50/50 border border-violet-100 p-3 text-xs text-violet-950">
-                  <strong>Recommended Programme Improvement: </strong>{t.recommended_improvement}
+                  <strong>Recommended Action: </strong>{t.recommended_improvement}
                 </div>
                 {t.evidence?.length > 0 && (
-                  <p className="text-[11px] text-slate-500">Evidence: {t.evidence.join(' · ')}</p>
+                  <p className="text-[11px] text-slate-500">Based on: {t.evidence.join(' · ')}</p>
                 )}
               </CardBody>
             </Card>

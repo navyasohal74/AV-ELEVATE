@@ -75,7 +75,6 @@ export function OnboardingJourneyPage() {
     <div className="space-y-6">
       <SectionHeader
         title="My 90-Day Onboarding Journey"
-        subtitle="Track role-specific tasks, dependencies, responsible owners, deadlines, and milestones across all three phases."
       />
 
       {toast && (
@@ -152,7 +151,7 @@ export function OnboardingJourneyPage() {
                           {task.owner_type !== 'employee' && (
                             <Badge variant="violet">
                               <Lock className="h-2.5 w-2.5" />
-                              {task.owner_type.toUpperCase()} owned
+                              {task.owner_type === 'hr' ? 'HR' : task.owner_type.charAt(0).toUpperCase() + task.owner_type.slice(1)}
                             </Badge>
                           )}
                           {!task.dependency_met && (
@@ -203,9 +202,9 @@ export function OnboardingJourneyPage() {
                                   : 'border-slate-200 bg-[#FBFAF6] text-slate-700'
                             }`}
                           >
-                            <option value="pending">NOT STARTED</option>
-                            <option value="in_progress">IN PROGRESS</option>
-                            <option value="completed">COMPLETED</option>
+                            <option value="pending">Not Started</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="completed">Completed</option>
                           </select>
                         ) : (
                           <Badge variant={task.status === 'completed' ? 'teal' : 'neutral'}>

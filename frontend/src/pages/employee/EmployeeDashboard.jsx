@@ -146,7 +146,6 @@ export function EmployeeDashboard() {
           icon={Route}
           iconTone="blue"
           title="90-Day Journey Snapshot"
-          subtitle="Completion across all three onboarding phases."
           action={
             <Button variant="ghost" size="sm" onClick={() => navigate('/employee/timeline')}>
               Open Full Timeline <ArrowRight className="h-3.5 w-3.5" />
@@ -190,7 +189,6 @@ export function EmployeeDashboard() {
               icon={CalendarDays}
               iconTone="amber"
               title="Upcoming & Pending Activities"
-              subtitle="Prioritised by target deadline with responsible owner visibility."
               action={
                 <Button variant="ghost" size="sm" onClick={() => navigate('/employee/timeline')}>
                   Update Tasks <ArrowRight className="h-3.5 w-3.5" />
@@ -210,7 +208,7 @@ export function EmployeeDashboard() {
                           {task.status_label}
                         </Badge>
                         {task.owner_type !== 'employee' && (
-                          <Badge variant="violet">{task.owner_type.toUpperCase()} owned</Badge>
+                          <Badge variant="violet">{task.owner_type === 'hr' ? 'HR' : task.owner_type.charAt(0).toUpperCase() + task.owner_type.slice(1)}</Badge>
                         )}
                       </div>
                       <p className="mt-0.5 text-xs text-slate-500">
@@ -229,7 +227,6 @@ export function EmployeeDashboard() {
               icon={CheckCircle2}
               iconTone="teal"
               title="Recently Completed Activities"
-              subtitle={`Latest milestones completed out of ${stats.completed_tasks} total.`}
             />
             <CardBody className="divide-y divide-slate-100 py-2">
               {completed_activities.length === 0 ? (
@@ -259,7 +256,6 @@ export function EmployeeDashboard() {
               icon={Sparkles}
               iconTone="violet"
               title="Personal Recommendations"
-              subtitle="Derived from your live tasks, docs, and feedback state."
             />
             <CardBody className="space-y-3">
               {recommendations.map((rec, i) => (
@@ -289,7 +285,6 @@ export function EmployeeDashboard() {
               icon={Users}
               iconTone="teal"
               title="Manager & Buddy"
-              subtitle="Your primary onboarding support contacts."
               action={
                 <Button variant="ghost" size="sm" onClick={() => navigate('/employee/people')}>
                   All People
@@ -330,7 +325,6 @@ export function EmployeeDashboard() {
               icon={Megaphone}
               iconTone="blue"
               title="Onboarding Announcements"
-              subtitle={`Organisation & ${profile.department} updates.`}
             />
             <CardBody className="space-y-3">
               {announcements.map((a) => (

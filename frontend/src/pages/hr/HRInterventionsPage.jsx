@@ -48,7 +48,7 @@ export function HRInterventionsPage() {
         note: notes[id] || null,
         ownerUserId,
       })
-      setNotice({ type: 'success', text: `Intervention #${id} updated -> ${updated.status.replace('_', ' ').toUpperCase()}.` })
+      setNotice({ type: 'success', text: `Intervention updated to ${updated.status.replace('_', ' ').toLowerCase()}.` })
       await load()
     } catch (err) {
       setNotice({ type: 'error', text: err?.message || 'Action failed.' })
@@ -69,8 +69,7 @@ export function HRInterventionsPage() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="HR Intervention Centre & Outcomes"
-        subtitle="Organisation-wide governance, evidence review, safe execution tracking, and outcome metrics."
+        title="Interventions & Outcomes"
         badge={`${metrics.awaiting_approval ?? 0} Pending`}
         badgeVariant="violet"
         actions={
@@ -88,9 +87,9 @@ export function HRInterventionsPage() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Approval Rate" value={metrics.approval_rate_percent !== null ? `${metrics.approval_rate_percent}%` : '—'} helper={`Rejection rate: ${metrics.rejection_rate_percent !== null ? `${metrics.rejection_rate_percent}%` : '—'}`} icon={ShieldCheck} tone="violet" />
-        <MetricCard label="Executed Safely" value={metrics.executed_count ?? 0} helper={`${metrics.resolved_count ?? 0} resolved`} icon={Play} tone="blue" />
-        <MetricCard label="Avg Resolution Time" value={metrics.avg_resolution_hours !== null ? `${metrics.avg_resolution_hours}h` : '—'} helper="From resolved timestamps" icon={Clock} tone="teal" />
-        <MetricCard label="Avg Progress Delta" value={metrics.avg_progress_delta_percent !== null ? `${metrics.avg_progress_delta_percent >= 0 ? '+' : ''}${metrics.avg_progress_delta_percent}%` : '—'} helper="Correlation only" icon={TrendingUp} tone="amber" />
+        <MetricCard label="Completed Actions" value={metrics.executed_count ?? 0} helper={`${metrics.resolved_count ?? 0} resolved`} icon={Play} tone="blue" />
+        <MetricCard label="Avg Resolution Time" value={metrics.avg_resolution_hours !== null ? `${metrics.avg_resolution_hours}h` : '—'} icon={Clock} tone="teal" />
+        <MetricCard label="Avg Progress Change" value={metrics.avg_progress_delta_percent !== null ? `${metrics.avg_progress_delta_percent >= 0 ? '+' : ''}${metrics.avg_progress_delta_percent}%` : '—'} icon={TrendingUp} tone="amber" />
       </div>
 
       {notice && (
@@ -101,7 +100,7 @@ export function HRInterventionsPage() {
 
       <div className="space-y-4">
         {items.length === 0 ? (
-          <Card><CardBody><EmptyState icon={ShieldCheck} title="No interventions match this filter" description="Switch status filter to view all records." /></CardBody></Card>
+          <Card><CardBody><EmptyState icon={ShieldCheck} title="No interventions found" description="Try switching the status filter." /></CardBody></Card>
         ) : (
           items.map((i) => (
             <Card key={i.id}>
@@ -113,14 +112,14 @@ export function HRInterventionsPage() {
                         {i.status.replace('_', ' ').toUpperCase()}
                       </Badge>
                       <Badge variant="neutral">{i.department}</Badge>
-                      {i.ai_generated && <Badge variant="violet"><Sparkles className="h-2.5 w-2.5" />AI Proposed</Badge>}
+                      {i.ai_generated && <Badge variant="violet"><Sparkles className="h-2.5 w-2.5" />Suggested</Badge>}
                       <span className="text-xs text-slate-500">{i.employee_name}</span>
                     </div>
                     <h3 className="text-sm font-bold text-[#292A27]">{i.problem_summary}</h3>
                   </div>
                   <div className="flex items-center gap-2">
                     <Button variant="ghost" size="sm" onClick={() => openAudit(i)}>
-                      <History className="h-3.5 w-3.5" /> Audit
+                      <History className="h-3.5 w-3.5" /> History
                     </Button>
                     <select
                       value={i.owner_user_id || ''}
@@ -136,21 +135,21 @@ export function HRInterventionsPage() {
 
                 {i.evidence?.length > 0 && (
                   <div className="rounded-lg bg-slate-50 border border-slate-100 p-3 text-xs text-slate-600">
-                    <strong className="text-[#292A27]">Verified Evidence: </strong>{i.evidence.join(' · ')}
+                    <strong className="text-[#292A27]">Supporting Details: </strong>{i.evidence.join(' · ')}
                   </div>
                 )}
                 <div className="rounded-lg bg-violet-50/50 border border-violet-100 p-3 text-xs text-violet-950">
                   <strong>Recommended Action: </strong>{i.recommended_action}
                 </div>
                 {i.execution_status === 'executed' && i.execution_result && (
-                  <p className="text-xs text-teal-800"><strong>Executed: </strong>{i.execution_result.action_executed.replace(/_/g, ' ')}</p>
+                  <p className="text-xs text-teal-800"><strong>Completed: </strong>{i.execution_result.action_executed.replace(/_/g, ' ')}</p>
                 )}
 
                 {i.status !== 'resolved' && i.status !== 'rejected' && (
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center pt-1">
                     <input
                       type="text"
-                      placeholder="Governance note or rejection reason…"
+                      placeholder="Add a note or reason for rejecting…"
                       value={notes[i.id] || ''}
                       onChange={(e) => setNotes((prev) => ({ ...prev, [i.id]: e.target.value }))}
                       className="h-9 flex-1 rounded-lg border border-slate-200 px-3 text-xs"
@@ -168,7 +167,7 @@ export function HRInterventionsPage() {
                       )}
                       {i.status === 'approved' && i.execution_status !== 'executed' && (
                         <Button variant="accent" size="sm" onClick={() => handleDecision(i.id, 'execute')}>
-                          <Play className="h-3.5 w-3.5" /> Execute
+                          <Play className="h-3.5 w-3.5" /> Apply Action
                         </Button>
                       )}
                       {['approved', 'executed'].includes(i.status) && (
@@ -183,13 +182,11 @@ export function HRInterventionsPage() {
         )}
       </div>
 
-      <p className="text-[11px] text-slate-400">{metrics.methodology_note}</p>
-
       {auditModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">History — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">

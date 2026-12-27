@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { BarChart3, Layers, PieChart as PieIcon, Users, TrendingUp, AlertCircle, Info } from 'lucide-react'
+import { BarChart3, Layers, PieChart as PieIcon, Users, TrendingUp, AlertCircle } from 'lucide-react'
 import {
   ResponsiveContainer,
   BarChart,
@@ -52,15 +52,7 @@ export function HRAnalyticsPage() {
     <div className="space-y-6">
       <SectionHeader
         title="People Analytics"
-        subtitle="Visualisations across departments, phases, task statuses, and individual new joiners."
-        badge="No Fabricated Trends"
-        badgeVariant="teal"
       />
-
-      <div className="flex items-start gap-2.5 rounded-xl border border-[#DECAB5] bg-[#F4ECE3] px-4 py-3 text-xs text-[#4D4C46]">
-        <Info className="h-4 w-4 shrink-0 mt-0.5 text-[#805B3D]" />
-        <span>{data.data_note}</span>
-      </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
@@ -101,7 +93,7 @@ export function HRAnalyticsPage() {
         </Card>
 
         <Card>
-          <CardHeader icon={PieIcon} iconTone="violet" title="Task Status Distribution" subtitle="Total across all 100 seeded onboarding tasks." />
+          <CardHeader icon={PieIcon} iconTone="violet" title="Task Status Distribution" />
           <CardBody>
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
@@ -138,12 +130,12 @@ export function HRAnalyticsPage() {
       </div>
 
       <Card>
-        <CardHeader icon={TrendingUp} iconTone="slate" title="Historical Onboarding Trends" subtitle="Time-series view reserved for multi-period cohort snapshots." />
+        <CardHeader icon={TrendingUp} iconTone="slate" title="Historical Onboarding Trends" />
         <CardBody>
           <EmptyState
             icon={TrendingUp}
-            title="No historical trend snapshots yet"
-            description="AV Elevate does not fabricate past quarters or mock trend lines. Historical comparisons will populate automatically as onboarding snapshots accumulate over time."
+            title="No historical data yet"
+            description="Historical comparisons will appear here as data builds over time."
           />
         </CardBody>
       </Card>

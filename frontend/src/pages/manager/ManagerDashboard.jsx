@@ -69,7 +69,7 @@ export function ManagerDashboard() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Assigned New Joiners" value={stats.assigned_employees} helper={`Average progress: ${stats.avg_progress}%`} icon={Users} tone="violet" />
+        <MetricCard label="Assigned New Joiners" value={stats.assigned_employees} helper="Active direct reports" icon={Users} tone="violet" />
         <MetricCard label="Avg Team Progress" value={`${stats.avg_progress}%`} helper="Across assigned joiners" icon={TrendingUp} tone="blue" />
         <MetricCard label="Manager Pending Tasks" value={stats.pending_manager_tasks} helper={`${stats.overdue_activities} overdue across team`} icon={AlertCircle} tone="amber" />
         <MetricCard label="Awaiting Approval" value={stats.awaiting_approval} helper={`${stats.open_nudges} open smart nudge${stats.open_nudges === 1 ? '' : 's'}`} icon={ShieldCheck} tone="teal" />
@@ -80,7 +80,6 @@ export function ManagerDashboard() {
           icon={Users}
           iconTone="violet"
           title="Assigned Direct Reports"
-          subtitle="Strictly scoped to employees reporting to you. Click any employee to manage their journey."
           action={
             <Button variant="ghost" size="sm" onClick={() => navigate('/manager/team')}>
               Open Team <ArrowRight className="h-3.5 w-3.5" />
@@ -139,17 +138,17 @@ export function ManagerDashboard() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Card>
-          <CardHeader icon={BellRing} iconTone="amber" title="Smart Nudges" subtitle="Owner-aware team friction items." action={<Button variant="ghost" size="sm" onClick={() => navigate('/manager/nudges')}>All</Button>} />
+          <CardHeader icon={BellRing} iconTone="amber" title="Smart Nudges" action={<Button variant="ghost" size="sm" onClick={() => navigate('/manager/nudges')}>All</Button>} />
           <CardBody className="space-y-3">
             {nudges.length === 0 ? (
-              <EmptyState compact icon={CheckCircle2} title="No active nudges" description="Your team has no flagged bottlenecks right now." />
+              <EmptyState compact icon={CheckCircle2} title="No active nudges" description="No alerts for your team right now." />
             ) : (
               nudges.slice(0, 3).map((n) => (
                 <div key={n.id} className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-xs font-semibold text-[#292A27]">{n.title}</p>
                     <Badge variant={n.status === 'resolved' ? 'teal' : n.severity === 'high' ? 'rose' : 'amber'}>
-                      {n.status === 'resolved' ? 'RESOLVED' : n.owner_type.toUpperCase()}
+                      {n.status === 'resolved' ? 'Resolved' : n.owner_type === 'hr' ? 'HR' : n.owner_type.charAt(0).toUpperCase() + n.owner_type.slice(1)}
                     </Badge>
                   </div>
                   <p className="text-[11px] text-slate-500 leading-relaxed">{n.message}</p>
@@ -160,7 +159,7 @@ export function ManagerDashboard() {
         </Card>
 
         <Card>
-          <CardHeader icon={ShieldCheck} iconTone="violet" title="Intervention Approvals" subtitle="Rule-based actions awaiting human approval." action={<Button variant="ghost" size="sm" onClick={() => navigate('/manager/approvals')}>Review</Button>} />
+          <CardHeader icon={ShieldCheck} iconTone="violet" title="Approvals" subtitle="Pending your approval." action={<Button variant="ghost" size="sm" onClick={() => navigate('/manager/approvals')}>Review</Button>} />
           <CardBody className="space-y-3">
             {interventions.length === 0 ? (
               <EmptyState compact icon={ShieldCheck} title="Queue clear" description="No interventions pending for your team." />
@@ -170,7 +169,7 @@ export function ManagerDashboard() {
                   <div className="flex items-start justify-between gap-2">
                     <p className="text-xs font-semibold text-[#292A27]">{i.problem_summary}</p>
                     <Badge variant={i.status === 'awaiting_approval' ? 'amber' : i.status === 'resolved' ? 'teal' : 'violet'}>
-                      {i.status.replace('_', ' ').toUpperCase()}
+                      {i.status.replace('_', ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
                     </Badge>
                   </div>
                   <p className="text-[11px] text-slate-600">{i.employee_name} · Owner: {i.owner_name || i.owner_type}</p>

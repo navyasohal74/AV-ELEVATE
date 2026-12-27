@@ -10,6 +10,11 @@ const ROUTE_LABELS = {
   '/hr': 'HR Intelligence Workspace',
 }
 
+const SUB_PAGE_LABELS = {
+  friction: 'Challenges & Support',
+  copilot: 'AI Assistant',
+}
+
 export function TopBar({ onMenuClick }) {
   const { user, roleMeta, logout } = useAuth()
   const location = useLocation()
@@ -25,7 +30,7 @@ export function TopBar({ onMenuClick }) {
   const segments = location.pathname.split('/').filter(Boolean)
   const subPage =
     segments.length > 1
-      ? segments[1].charAt(0).toUpperCase() + segments[1].slice(1)
+      ? SUB_PAGE_LABELS[segments[1]] || segments[1].charAt(0).toUpperCase() + segments[1].slice(1)
       : 'Overview'
 
   const copilotPath = `${sectionPrefix}/copilot`

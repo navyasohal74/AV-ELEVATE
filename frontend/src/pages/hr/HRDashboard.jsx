@@ -79,9 +79,6 @@ export function HRDashboard() {
     <div className="space-y-6">
       <SectionHeader
         title="HR Intelligence Dashboard"
-        subtitle="Organisation-wide onboarding analytics, health monitoring, feedback insights, and interventions."
-        badge="Current Snapshot"
-        badgeVariant="teal"
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={() => navigate('/hr/analytics')}>
@@ -97,15 +94,15 @@ export function HRDashboard() {
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricCard label="Active New Joiners" value={stats.total_joiners} helper="Organisation-wide cohort" icon={Building2} tone="teal" />
+        <MetricCard label="Active New Joiners" value={stats.total_joiners} helper="Across all departments" icon={Building2} tone="teal" />
         <MetricCard label="Overall Completion" value={`${stats.overall_completion}%`} helper={`${stats.pending_activities} pending · ${stats.overdue_activities} overdue`} icon={TrendingUp} tone="blue" />
-        <MetricCard label="Employees Needing Attention" value={stats.employees_needing_attention} helper={`${stats.high_severity_alerts} high-severity rule alert${stats.high_severity_alerts === 1 ? '' : 's'}`} icon={AlertTriangle} tone="amber" />
-        <MetricCard label="Pending Interventions" value={stats.awaiting_interventions} helper={`${stats.survey_responses} survey response${stats.survey_responses === 1 ? '' : 's'} logged`} icon={ShieldCheck} tone="violet" />
+        <MetricCard label="Employees Needing Attention" value={stats.employees_needing_attention} helper={`${stats.high_severity_alerts} high-priority alert${stats.high_severity_alerts === 1 ? '' : 's'}`} icon={AlertTriangle} tone="amber" />
+        <MetricCard label="Pending Interventions" value={stats.awaiting_interventions} helper={`${stats.survey_responses} survey response${stats.survey_responses === 1 ? '' : 's'}`} icon={ShieldCheck} tone="violet" />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader icon={BarChart3} iconTone="teal" title="Department-wise Onboarding Completion" subtitle="Average completion by department." />
+          <CardHeader icon={BarChart3} iconTone="teal" title="Department-wise Onboarding Completion" />
           <CardBody>
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -122,7 +119,7 @@ export function HRDashboard() {
         </Card>
 
         <Card>
-          <CardHeader icon={Layers} iconTone="blue" title="Phase-wise Completion" subtitle="Live completion across Pre-Joining, Day 1–30, and Day 30–90." />
+          <CardHeader icon={Layers} iconTone="blue" title="Phase-wise Completion" subtitle="Pre-Joining, Day 1–30, and Day 30–90." />
           <CardBody>
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">
@@ -144,8 +141,7 @@ export function HRDashboard() {
           <CardHeader
             icon={Activity}
             iconTone="amber"
-            title="Rule-Based Health Alerts"
-            subtitle="Transparent evidence behind every warning."
+            title="Onboarding Alerts"
             action={<Button variant="ghost" size="sm" onClick={() => navigate('/hr/health')}>All Alerts <ArrowRight className="h-3.5 w-3.5" /></Button>}
           />
           <CardBody className="space-y-3">
@@ -165,8 +161,7 @@ export function HRDashboard() {
           <CardHeader
             icon={ShieldCheck}
             iconTone="violet"
-            title="Intervention Governance"
-            subtitle="Approve, assign, and track onboarding interventions."
+            title="Interventions"
             action={<Button variant="ghost" size="sm" onClick={() => navigate('/hr/interventions')}>Manage <ArrowRight className="h-3.5 w-3.5" /></Button>}
           />
           <CardBody className="space-y-3">

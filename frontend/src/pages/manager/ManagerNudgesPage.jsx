@@ -64,7 +64,7 @@ export function ManagerNudgesPage() {
       const res = await nudgeService.getAuditHistory(nudge.id)
       setAuditModal({ title: nudge.title, history: res.history || [] })
     } catch (err) {
-      setError(err?.message || 'Could not load audit trail.')
+      setError(err?.message || 'Could not load history.')
     }
   }
 
@@ -83,8 +83,7 @@ export function ManagerNudgesPage() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Manager Smart Nudges & Risk Timeline"
-        subtitle="Explainable rule-based friction signals strictly scoped to your assigned direct reports with accurate owner attribution and audit history."
+        title="Team Alerts & Nudges"
         badge={`${summary.total_active || 0} Active`}
         badgeVariant="amber"
       />
@@ -115,7 +114,7 @@ export function ManagerNudgesPage() {
       </div>
 
       {nudges.length === 0 ? (
-        <Card><CardBody><EmptyState icon={CheckCircle2} title="No matching nudges" description="No friction alerts match your current view filter." /></CardBody></Card>
+        <Card><CardBody><EmptyState icon={CheckCircle2} title="No matching alerts" description="No alerts match your current filter." /></CardBody></Card>
       ) : (
         <div className="space-y-3">
           {nudges.map((n) => (
@@ -126,8 +125,7 @@ export function ManagerNudgesPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant={SEV_VARIANT[n.severity] || 'neutral'}>{n.severity.toUpperCase()}</Badge>
                       <Badge variant={n.status === 'escalated' ? 'rose' : n.status === 'resolved' ? 'teal' : 'blue'}>{n.status.replace('_', ' ').toUpperCase()}</Badge>
-                      <Badge variant="violet">Owner: {n.owner_type.toUpperCase()} ({n.responsible_owner_name || 'TBD'})</Badge>
-                      <span className="text-[11px] font-mono text-slate-400">{n.rule_id}</span>
+                      <Badge variant="violet">Owner: {n.responsible_owner_name || (n.owner_type === 'hr' ? 'HR' : n.owner_type.charAt(0).toUpperCase() + n.owner_type.slice(1))}</Badge>
                     </div>
                     <h3 className="text-sm font-semibold text-[#292A27]">{n.title}</h3>
                     <p className="text-xs text-slate-600">{n.message}</p>
@@ -136,7 +134,7 @@ export function ManagerNudgesPage() {
                     )}
                     {n.evidence?.length > 0 && (
                       <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
-                        <span className="font-semibold text-[#292A27]">Evidence: </span>
+                        <span className="font-semibold text-[#292A27]">Details: </span>
                         {n.evidence.join(' · ')}
                       </div>
                     )}
@@ -144,7 +142,7 @@ export function ManagerNudgesPage() {
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <Button variant="ghost" size="sm" onClick={() => openAudit(n)}>
-                      <History className="h-3.5 w-3.5" /> Audit
+                      <History className="h-3.5 w-3.5" /> History
                     </Button>
                     {n.employee_id && (
                       <Button variant="ghost" size="sm" onClick={() => navigate(`/manager/team/${n.employee_id}`)}>
@@ -174,7 +172,7 @@ export function ManagerNudgesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">History — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">

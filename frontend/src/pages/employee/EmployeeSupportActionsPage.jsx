@@ -36,8 +36,8 @@ export function EmployeeSupportActionsPage() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="My Planned Support Actions"
-        subtitle="Approved onboarding check-ins, shadowing sessions, and learning support planned for you. Internal manager/HR deliberations are never shown here."
+        title="Support Actions"
+        subtitle="Check-ins, shadowing sessions, and learning support planned for you."
         badge={`${actions.length} Action${actions.length === 1 ? '' : 's'}`}
         badgeVariant="teal"
       />

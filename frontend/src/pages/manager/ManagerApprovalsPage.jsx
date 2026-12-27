@@ -39,7 +39,7 @@ export function ManagerApprovalsPage() {
     setNotice(null)
     try {
       const updated = await interventionService.decide(id, action, { note: notes[id] || null })
-      setNotice({ type: 'success', text: `Intervention #${id} -> ${updated.status.replace('_', ' ').toUpperCase()}.` })
+      setNotice({ type: 'success', text: `Action updated to ${updated.status.replace('_', ' ').toLowerCase()}.` })
       await load()
     } catch (err) {
       setNotice({ type: 'error', text: err?.message || 'Action failed.' })
@@ -61,15 +61,15 @@ export function ManagerApprovalsPage() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="Manager Intervention Approval Centre"
-        subtitle="Review detected issues, supporting evidence, and recommended actions before approving."
+        title="Approval Centre"
+        subtitle="Review issues and recommended actions before approving."
         badge={`${data?.pending_approval_count ?? 0} Awaiting Approval`}
         badgeVariant="violet"
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <MetricCard label="Awaiting Approval" value={data?.pending_approval_count ?? 0} icon={ShieldCheck} tone="amber" />
-        <MetricCard label="Executed Actions" value={data?.executed_count ?? 0} icon={Play} tone="blue" />
+        <MetricCard label="Completed Actions" value={data?.executed_count ?? 0} icon={Play} tone="blue" />
         <MetricCard label="Resolved" value={data?.resolved_count ?? 0} icon={CheckCircle2} tone="teal" />
       </div>
 
@@ -93,25 +93,25 @@ export function ManagerApprovalsPage() {
                         {i.status.replace('_', ' ').toUpperCase()}
                       </Badge>
                       <Badge variant="neutral">{i.intervention_type.replace('_', ' ')}</Badge>
-                      {i.ai_generated && <Badge variant="violet"><Sparkles className="h-2.5 w-2.5" />AI Proposed</Badge>}
+                      {i.ai_generated && <Badge variant="violet"><Sparkles className="h-2.5 w-2.5" />Suggested</Badge>}
                       <span className="text-xs text-slate-500">{i.employee_name} · Owner: {i.owner_name || i.owner_type}</span>
                     </div>
                     <h3 className="text-sm font-bold text-[#292A27]">{i.problem_summary}</h3>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => openAudit(i)}>
-                    <History className="h-3.5 w-3.5" /> Audit
+                    <History className="h-3.5 w-3.5" /> History
                   </Button>
                 </div>
 
                 {i.evidence?.length > 0 && (
                   <div className="rounded-lg bg-slate-50 border border-slate-100 p-3 text-xs text-slate-600">
-                    <strong className="text-[#292A27]">Verified Evidence: </strong>{i.evidence.join(' · ')}
+                    <strong className="text-[#292A27]">Supporting Details: </strong>{i.evidence.join(' · ')}
                   </div>
                 )}
 
                 {i.root_cause_hypothesis && (
                   <div className="rounded-lg bg-blue-50/50 border border-blue-100 p-3 text-xs text-blue-950">
-                    <strong>Hypothesis (not guaranteed fact): </strong>{i.root_cause_hypothesis}
+                    <strong>Possible Cause: </strong>{i.root_cause_hypothesis}
                   </div>
                 )}
 
@@ -122,7 +122,7 @@ export function ManagerApprovalsPage() {
 
                 {i.execution_status === 'executed' && i.execution_result && (
                   <div className="rounded-lg bg-teal-50 border border-teal-100 p-2.5 text-xs text-teal-900">
-                    <strong>Executed Once: </strong>{i.execution_result.action_executed.replace(/_/g, ' ')} {i.execution_result.title ? `— ${i.execution_result.title}` : ''}
+                    <strong>Completed: </strong>{i.execution_result.action_executed.replace(/_/g, ' ')} {i.execution_result.title ? `— ${i.execution_result.title}` : ''}
                   </div>
                 )}
 
@@ -130,7 +130,7 @@ export function ManagerApprovalsPage() {
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center pt-1">
                     <input
                       type="text"
-                      placeholder="Approval note, rejection reason (required to reject), or modification request…"
+                      placeholder="Add a note or reason for rejecting…"
                       value={notes[i.id] || ''}
                       onChange={(e) => setNotes((prev) => ({ ...prev, [i.id]: e.target.value }))}
                       className="h-9 flex-1 rounded-lg border border-slate-200 px-3 text-xs"
@@ -153,7 +153,7 @@ export function ManagerApprovalsPage() {
                       )}
                       {i.status === 'approved' && i.execution_status !== 'executed' && (
                         <Button variant="accent" size="sm" disabled={busyId === i.id} onClick={() => handleDecision(i.id, 'execute')}>
-                          <Play className="h-3.5 w-3.5" /> Execute Approved Action
+                          <Play className="h-3.5 w-3.5" /> Apply Action
                         </Button>
                       )}
                       {['approved', 'executed'].includes(i.status) && (
@@ -174,7 +174,7 @@ export function ManagerApprovalsPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40">
           <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#FBFAF6] shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
-              <h3 className="text-sm font-bold text-[#292A27]">Audit Trail — {auditModal.title}</h3>
+              <h3 className="text-sm font-bold text-[#292A27]">History — {auditModal.title}</h3>
               <button type="button" onClick={() => setAuditModal(null)} className="rounded p-1 hover:bg-slate-100 cursor-pointer"><X className="h-4 w-4" /></button>
             </div>
             <div className="max-h-96 overflow-y-auto p-5 divide-y divide-slate-100">

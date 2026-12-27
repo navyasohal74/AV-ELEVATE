@@ -35,7 +35,6 @@ export function ManagerTeamPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Assigned Employees"
-        subtitle="Open any direct report to update manager-owned tasks, coordinate buddies, schedule shadowing, set goals, and log feedback."
         badge={`${(team || []).length} Assigned`}
         badgeVariant="violet"
       />

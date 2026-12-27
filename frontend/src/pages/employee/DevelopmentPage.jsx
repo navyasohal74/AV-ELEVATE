@@ -81,7 +81,7 @@ export function DevelopmentPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Employee Development"
-        subtitle={`Role expectations, personal goals, competencies, and self-reflection for ${data.designation} (${data.department}).`}
+        subtitle={`${data.designation} · ${data.department}`}
         badge={`${data.average_progress}% Avg Progress`}
         badgeVariant="violet"
         actions={
@@ -142,7 +142,7 @@ export function DevelopmentPage() {
 
         <div className="space-y-6">
           <Card>
-            <CardHeader icon={BookOpen} iconTone="teal" title="Recommended Learning" subtitle="Incomplete modules aligned with your role." />
+            <CardHeader icon={BookOpen} iconTone="teal" title="Recommended Learning" />
             <CardBody className="space-y-3">
               {data.recommended_learning.length === 0 ? (
                 <p className="text-xs text-slate-500">All available learning modules are completed!</p>
@@ -167,7 +167,7 @@ export function DevelopmentPage() {
           </Card>
 
           <Card>
-            <CardHeader icon={TrendingUp} iconTone="violet" title="Overall Development" subtitle="Average progress across all tracked goals." />
+            <CardHeader icon={TrendingUp} iconTone="violet" title="Overall Development" />
             <CardBody className="space-y-2">
               <p className="font-sans text-3xl font-bold text-[#292A27]">{data.average_progress}%</p>
               <ProgressBar value={data.average_progress} tone="violet" height="h-2" />

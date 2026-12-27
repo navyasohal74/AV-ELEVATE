@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Bell, CheckCircle2, Clock, AlertCircle, ShieldCheck } from 'lucide-react'
+import { Bell, CheckCircle2, Clock, AlertCircle } from 'lucide-react'
 import { nudgeService } from '../../services/nudgeService'
 import { SectionHeader } from '../../components/ui/SectionHeader'
 import { MetricCard } from '../../components/ui/MetricCard'
@@ -56,8 +56,7 @@ export function EmployeeNotificationsPage() {
   return (
     <div className="space-y-6">
       <SectionHeader
-        title="My Notifications & Reminders"
-        subtitle="Personal action items, training deadlines, and milestone reminders scoped strictly to your account. Manager-private and HR alerts are never shown here."
+        title="Notifications"
         badge={`${data?.counts?.active || 0} Active`}
         badgeVariant="blue"
       />
@@ -86,7 +85,7 @@ export function EmployeeNotificationsPage() {
       </div>
 
       {list.length === 0 ? (
-        <Card><CardBody><EmptyState icon={CheckCircle2} title={tab === 'active' ? 'All caught up!' : 'No resolved items yet'} description={tab === 'active' ? 'You have no pending employee-owned reminders.' : 'Resolved notifications appear here automatically once completed.'} /></CardBody></Card>
+        <Card><CardBody><EmptyState icon={CheckCircle2} title={tab === 'active' ? 'All caught up!' : 'No resolved items yet'} description={tab === 'active' ? 'You have no pending reminders.' : 'Resolved notifications appear here automatically once completed.'} /></CardBody></Card>
       ) : (
         <div className="space-y-3">
           {list.map((n) => (
@@ -96,7 +95,6 @@ export function EmployeeNotificationsPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant={SEV_VARIANT[n.severity] || 'neutral'}>{n.severity.toUpperCase()}</Badge>
                     <Badge variant="neutral">{n.status.replace('_', ' ').toUpperCase()}</Badge>
-                    <span className="text-[11px] font-mono text-slate-400">{n.rule_id}</span>
                   </div>
                   <h3 className="text-sm font-semibold text-[#292A27]">{n.title}</h3>
                   <p className="text-xs text-slate-600">{n.message}</p>
@@ -123,11 +121,6 @@ export function EmployeeNotificationsPage() {
           ))}
         </div>
       )}
-
-      <div className="flex items-center gap-2 text-[11px] text-slate-500">
-        <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
-        You only see reminders assigned to you.
-      </div>
     </div>
   )
 }

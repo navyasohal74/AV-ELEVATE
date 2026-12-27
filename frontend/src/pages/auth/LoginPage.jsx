@@ -104,7 +104,7 @@ export function LoginPage() {
                     autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@company.local"
+                    placeholder="name@company.com"
                     className="h-10 w-full rounded-lg border border-slate-200 bg-[#FBFAF6] pl-9 pr-3 text-sm text-[#292A27] placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
@@ -154,7 +154,7 @@ export function LoginPage() {
           </div>
 
           <p className="text-center text-[11px] text-slate-400 leading-relaxed">
-            Accounts are provisioned by AceVector HR.
+            Contact AceVector HR if you need access.
           </p>
         </div>
       </div>

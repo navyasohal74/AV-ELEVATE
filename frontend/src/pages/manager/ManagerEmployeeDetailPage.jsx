@@ -66,7 +66,7 @@ export function ManagerEmployeeDetailPage() {
       const res = await managerService.updateTaskStatus(activeManagerId, Number(employeeId), taskId, status)
       setNotice({
         type: 'success',
-        text: `Updated manager task "${res.task.title}" to ${res.task.status_label}. Employee progress recalculated to ${res.overall_progress_percent}% (synced across Employee & HR dashboards).`,
+        text: `Updated "${res.task.title}" to ${res.task.status_label}. Overall progress is now ${res.overall_progress_percent}%.`,
       })
       await loadDetail()
       triggerEmployeeRefresh()
@@ -197,8 +197,8 @@ export function ManagerEmployeeDetailPage() {
         <CardHeader
           icon={Route}
           iconTone="violet"
-          title="Onboarding Journey & Manager-Owned Tasks"
-          subtitle="Managers can only update MANAGER-owned tasks. Employee-owned and HR-owned tasks are protected."
+          title="Onboarding Journey & Tasks"
+          subtitle="You can update tasks assigned to you."
         />
         <CardBody className="space-y-5">
           <ProgressBar value={profile.progress_percent} tone={profile.progress_percent >= 75 ? 'teal' : 'violet'} height="h-2.5" label="Overall Onboarding Progress" />
@@ -218,7 +218,7 @@ export function ManagerEmployeeDetailPage() {
                           <span className="text-xs font-semibold text-[#292A27]">{task.title}</span>
                           <Badge variant={isManagerOwned ? 'violet' : 'neutral'}>
                             {!isManagerOwned && <Lock className="h-2.5 w-2.5" />}
-                            {task.owner_type.toUpperCase()}
+                            {task.owner_type === 'hr' ? 'HR' : task.owner_type.charAt(0).toUpperCase() + task.owner_type.slice(1)}
                           </Badge>
                           {task.depends_on_task_title && !task.dependency_met && (
                             <Badge variant="amber">Depends on: {task.depends_on_task_title}</Badge>
@@ -233,9 +233,9 @@ export function ManagerEmployeeDetailPage() {
                           onChange={(e) => handleTaskUpdate(task.id, e.target.value)}
                           className="h-8 rounded-lg border border-violet-300 bg-[#FBFAF6] px-2.5 text-xs font-medium text-violet-900 cursor-pointer"
                         >
-                          <option value="pending">NOT STARTED</option>
-                          <option value="in_progress">IN PROGRESS</option>
-                          <option value="completed">COMPLETED</option>
+                          <option value="pending">Not Started</option>
+                          <option value="in_progress">In Progress</option>
+                          <option value="completed">Completed</option>
                         </select>
                       ) : (
                         <Badge variant={task.status === 'completed' ? 'teal' : task.status === 'in_progress' ? 'blue' : 'neutral'}>
@@ -254,7 +254,7 @@ export function ManagerEmployeeDetailPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Goals */}
         <Card>
-          <CardHeader icon={Target} iconTone="blue" title="Goals & Development Plan" subtitle="Set and monitor role expectations." />
+          <CardHeader icon={Target} iconTone="blue" title="Goals & Development Plan" />
           <CardBody className="space-y-4">
             <form onSubmit={handleCreateGoal} className="flex gap-2">
               <input
@@ -283,7 +283,7 @@ export function ManagerEmployeeDetailPage() {
         {/* Buddy & Shadowing */}
         <div className="space-y-6">
           <Card>
-            <CardHeader icon={UserCheck} iconTone="teal" title="Buddy Coordination" subtitle="Assign or update onboarding buddy." />
+            <CardHeader icon={UserCheck} iconTone="teal" title="Buddy Coordination" />
             <CardBody className="space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs text-slate-600">Current buddy: <strong className="text-[#292A27]">{buddy?.full_name || 'Unassigned'}</strong></span>
@@ -302,7 +302,7 @@ export function ManagerEmployeeDetailPage() {
           </Card>
 
           <Card>
-            <CardHeader icon={Eye} iconTone="violet" title="Role Shadowing Management" />
+            <CardHeader icon={Eye} iconTone="violet" title="Role Shadowing" />
             <CardBody className="space-y-3">
               <form onSubmit={handleAddShadow} className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <input required placeholder="Mentor name" value={newShadow.mentor_name} onChange={(e) => setNewShadow({ ...newShadow, mentor_name: e.target.value })} className="h-8 rounded-lg border border-slate-200 px-2.5 text-xs" />
@@ -335,7 +335,7 @@ export function ManagerEmployeeDetailPage() {
 
       {/* Manager observations & feedback history */}
       <Card>
-        <CardHeader icon={MessageSquareHeart} iconTone="amber" title="Manager Observations & Milestone Feedback" />
+        <CardHeader icon={MessageSquareHeart} iconTone="amber" title="Feedback & Observations" />
         <CardBody className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <form onSubmit={handleAddObservation} className="space-y-3">
             <div className="flex gap-3">

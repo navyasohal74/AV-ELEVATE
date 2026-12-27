@@ -46,7 +46,6 @@ export function HREmployeesPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Organisation Employee Directory"
-        subtitle="Search, filter, and sort all active new joiners across Technology, HR, and Customer Success."
         badge={`${rows.length} Employees`}
         badgeVariant="teal"
       />
@@ -169,7 +168,7 @@ export function HREmployeesPage() {
                   <div className="divide-y divide-slate-100 rounded-lg border border-slate-200">
                     {p.tasks.map((t) => (
                       <div key={t.id} className="flex items-center justify-between gap-2 px-3 py-2 text-xs">
-                        <span>{t.title} <span className="text-[10px] text-slate-400">({t.owner_type})</span></span>
+                        <span>{t.title} <span className="text-[10px] text-slate-400">({t.owner_type === 'hr' ? 'HR' : t.owner_type.charAt(0).toUpperCase() + t.owner_type.slice(1)})</span></span>
                         <Badge variant={t.status === 'completed' ? 'teal' : t.status === 'in_progress' ? 'blue' : 'neutral'}>{t.status_label}</Badge>
                       </div>
                     ))}

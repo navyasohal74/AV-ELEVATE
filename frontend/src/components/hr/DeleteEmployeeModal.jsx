@@ -113,7 +113,7 @@ export function DeleteEmployeeModal({ employee, onClose, onCompleted }) {
         )}
 
         {loading ? (
-          <div className="py-6 text-center text-xs text-slate-500">Checking retention &amp; deletion eligibility…</div>
+          <div className="py-6 text-center text-xs text-slate-500">Checking removal options…</div>
         ) : (
           <div className="space-y-4">
             {/* Option A: Safe Archive (always available for non-archived accounts) */}
@@ -121,10 +121,10 @@ export function DeleteEmployeeModal({ employee, onClose, onCompleted }) {
               <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-2.5">
                 <div className="flex items-center gap-2">
                   <Archive className="h-4 w-4 text-amber-700" />
-                  <h3 className="text-xs font-bold text-amber-950">Safe Archive / Deactivate (Recommended)</h3>
+                  <h3 className="text-xs font-bold text-amber-950">Archive Account (Recommended)</h3>
                 </div>
                 <p className="text-[11px] text-amber-900">
-                  Blocks login, revokes active sessions &amp; pending invites, removes the employee from active lists and nudges, while preserving all historical onboarding and audit records. Can be restored by HR later.
+                  Disables sign-in and removes the employee from active lists while keeping their history. HR can restore the account later.
                 </p>
                 <input
                   type="text"
@@ -160,7 +160,7 @@ export function DeleteEmployeeModal({ employee, onClose, onCompleted }) {
               {eligibility?.eligible ? (
                 <>
                   <p className="text-[11px] text-rose-900">
-                    This account has never been activated and has zero retention-bound business records. Permanent deletion cannot be undone. Type <strong>{employee.email}</strong> to confirm:
+                    This account has never been activated and has no saved onboarding activity. Permanent deletion cannot be undone. Type <strong>{employee.email}</strong> to confirm:
                   </p>
                   <input
                     type="email"
@@ -183,7 +183,7 @@ export function DeleteEmployeeModal({ employee, onClose, onCompleted }) {
                 </>
               ) : (
                 <div className="space-y-1.5 text-[11px] text-slate-600">
-                  <p>Permanent deletion is blocked by retention controls:</p>
+                  <p>Permanent deletion isn&apos;t available for this account:</p>
                   <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
                     {(eligibility?.reasons || []).map((r, i) => (
                       <li key={i}>{r}</li>

@@ -23,7 +23,7 @@ export function ActivateAccountPage() {
     async function verify() {
       if (!token) {
         if (!cancelled) {
-          setVerifyInfo({ valid: false, message: 'Missing activation token in invitation link.' })
+          setVerifyInfo({ valid: false, message: 'This invitation link is incomplete. Please use the link from your email.' })
           setChecking(false)
         }
         return
