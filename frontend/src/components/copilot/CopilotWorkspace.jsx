@@ -6,8 +6,6 @@ import {
   History,
   RefreshCw,
   AlertCircle,
-  ShieldCheck,
-  Database,
   Plus,
   Loader2,
 } from 'lucide-react'
@@ -23,20 +21,14 @@ import { Skeleton } from '../ui/Skeleton'
 const SCOPE_META = {
   employee: {
     title: 'AI Onboarding Copilot',
-    subtitle: 'Personalised answers grounded in your live onboarding progress and approved company policies.',
-    accent: 'blue',
     placeholder: 'Ask about your pending tasks, leave policy, POSH training, or Day 30 review…',
   },
   manager: {
     title: 'AI Manager Copilot',
-    subtitle: 'Team-scoped intelligence separating verified database facts from recommended manager actions.',
-    accent: 'violet',
     placeholder: 'Ask which joiners need attention, pending manager tasks, or milestone advice…',
   },
   hr: {
-    title: 'AI HR Intelligence Copilot',
-    subtitle: 'Organisation-wide analytics and anonymised feedback synthesis grounded in approved policy docs.',
-    accent: 'teal',
+    title: 'AI HR Assistant',
     placeholder: 'Ask about department completion, recurring bottlenecks, delayed compliance, or policy…',
   },
 }
@@ -176,7 +168,7 @@ export function CopilotWorkspace({ scope }) {
       // Refresh conversation list in sidebar silently
       copilotService.getContext(scope).then(setCtxData).catch(() => {})
     } catch (err) {
-      setChatError(err?.message || 'Gemini request failed. Please try again.')
+      setChatError(err?.message || 'Unable to generate a response right now. Please try again.')
     } finally {
       setSending(false)
     }
@@ -186,13 +178,11 @@ export function CopilotWorkspace({ scope }) {
     setReindexing(true)
     setReindexNotice(null)
     try {
-      const manifest = await copilotService.reindex()
-      setReindexNotice(
-        `Indexed ${manifest.document_count} approved documents into ${manifest.chunk_count} unique FAISS chunks (${manifest.embedding_model}, dim=${manifest.dimension}).`,
-      )
+      await copilotService.reindex()
+      setReindexNotice('Company knowledge refreshed.')
       await loadContext()
     } catch (err) {
-      setReindexNotice(err?.message || 'Re-indexing failed.')
+      setReindexNotice(err?.message || 'Refresh failed.')
     } finally {
       setReindexing(false)
     }
@@ -223,16 +213,11 @@ export function CopilotWorkspace({ scope }) {
   }
 
   const statusInfo = ctxData?.status
-  const rag = statusInfo?.rag_index
-  const summary = ctxData?.context_summary || {}
 
   return (
     <div className="space-y-6">
       <SectionHeader
         title={meta.title}
-        subtitle={meta.subtitle}
-        badge={statusInfo?.api_key_configured ? `Gemini Live · ${statusInfo.chat_model}` : 'API Key Missing'}
-        badgeVariant={statusInfo?.api_key_configured ? 'violet' : 'rose'}
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={handleNewChat}>
@@ -242,7 +227,7 @@ export function CopilotWorkspace({ scope }) {
             {user?.role === 'hr' && (
               <Button variant="secondary" size="sm" disabled={reindexing} onClick={handleReindex}>
                 <RefreshCw className={`h-3.5 w-3.5 ${reindexing ? 'animate-spin' : ''}`} />
-                {reindexing ? 'Re-indexing…' : 'Re-index KB'}
+                {reindexing ? 'Refreshing…' : 'Refresh'}
               </Button>
             )}
           </>
@@ -258,9 +243,7 @@ export function CopilotWorkspace({ scope }) {
       {!statusInfo?.api_key_configured && (
         <div className="flex items-start gap-2.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-900">
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" />
-          <span>
-            GEMINI_API_KEY is not configured in <code className="font-mono">backend/.env</code>. Real AI responses are disabled until configured.
-          </span>
+          <span>Assistant is currently unavailable.</span>
         </div>
       )}
 
@@ -270,13 +253,7 @@ export function CopilotWorkspace({ scope }) {
           <CardHeader
             icon={Sparkles}
             iconTone="violet"
-            title="Grounded Copilot Conversation"
-            subtitle={
-              rag?.index_ready
-                ? `FAISS index ready · ${rag.document_count} approved docs · ${rag.chunk_count} unique chunks (${rag.embedding_model})`
-                : 'FAISS index not yet built — HR can run Re-index KB.'
-            }
-            action={<Badge variant="teal"><ShieldCheck className="h-3 w-3" />RBAC Grounded</Badge>}
+            title="Conversation"
           />
 
           <CardBody className="flex flex-1 flex-col justify-between gap-4">
@@ -286,8 +263,7 @@ export function CopilotWorkspace({ scope }) {
                   <EmptyState
                     compact
                     icon={Sparkles}
-                    title={`Ask your ${scope.toUpperCase()} Copilot anything`}
-                    description="Responses combine your authorised live SQLite data with semantic retrieval from approved AV Elevate policy & onboarding documents."
+                    title="How can I help today?"
                   />
                   <div className="space-y-2">
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -325,16 +301,11 @@ export function CopilotWorkspace({ scope }) {
                       ) : (
                         <div className="space-y-3">
                           <FormattedAnswer text={m.content} />
-                          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70">
-                            {m.model && (
-                              <span className="text-[10px] text-slate-400">
-                                {m.model}{m.latency_ms ? ` · ${m.latency_ms}ms` : ''}
-                              </span>
-                            )}
-                            {m.fallback_triggered && (
-                              <Badge variant="amber">Insufficient KB Evidence</Badge>
-                            )}
-                          </div>
+                          {m.fallback_triggered && (
+                            <div className="pt-2 border-t border-slate-200/70">
+                              <Badge variant="amber">Limited information</Badge>
+                            </div>
+                          )}
                           {m.citations && m.citations.length > 0 && (
                             <div className="space-y-1.5 pt-1">
                               <p className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
@@ -364,7 +335,7 @@ export function CopilotWorkspace({ scope }) {
               {sending && (
                 <div className="flex items-center gap-2.5 rounded-xl border border-violet-100 bg-violet-50/50 px-4 py-3 text-xs text-violet-800 w-fit">
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  Retrieving approved knowledge &amp; querying Gemini…
+                  Thinking…
                 </div>
               )}
 
@@ -401,58 +372,10 @@ export function CopilotWorkspace({ scope }) {
           </CardBody>
         </Card>
 
-        {/* Right Context & History Rail */}
+        {/* Right History Rail */}
         <div className="space-y-5">
           <Card>
-            <CardHeader icon={Database} iconTone={meta.accent} title="Authorised Live Context" subtitle="Injected server-side into every prompt." />
-            <CardBody className="space-y-2 text-xs">
-              {scope === 'employee' && (
-                <>
-                  <div className="flex justify-between"><span className="text-slate-500">Employee</span><span className="font-semibold text-[#292A27]">{summary.employee}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Role</span><span className="text-[#292A27]">{summary.designation}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Department</span><span className="text-[#292A27]">{summary.department}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Phase</span><span className="text-[#292A27]">{summary.current_phase}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Progress</span><span className="font-semibold text-blue-700">{summary.progress_percent}%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Pending Tasks</span><span className="text-[#292A27]">{summary.pending_tasks?.length ?? 0}</span></div>
-                </>
-              )}
-              {scope === 'manager' && (
-                <>
-                  <div className="flex justify-between"><span className="text-slate-500">Manager</span><span className="font-semibold text-[#292A27]">{summary.manager}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Assigned Team</span><span className="font-semibold text-violet-700">{summary.stats?.assigned_employees ?? 0} joiners</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Avg Progress</span><span className="text-[#292A27]">{summary.stats?.avg_progress ?? 0}%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Manager Pending</span><span className="text-amber-700 font-medium">{summary.stats?.pending_manager_tasks ?? 0}</span></div>
-                  <div className="pt-2 border-t border-slate-100 space-y-1">
-                    {(summary.assigned_team || []).map((t) => (
-                      <div key={t.name} className="flex justify-between text-[11px]">
-                        <span className="text-slate-700">{t.name}</span>
-                        <span className="font-medium text-[#292A27]">{t.progress_percent}%</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-              {scope === 'hr' && (
-                <>
-                  <div className="flex justify-between"><span className="text-slate-500">Active Joiners</span><span className="font-semibold text-[#292A27]">{summary.stats?.total_joiners ?? 0}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Overall Completion</span><span className="font-semibold text-teal-700">{summary.stats?.overall_completion ?? 0}%</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Health Alerts</span><span className="text-amber-700 font-medium">{summary.health_alerts?.length ?? 0}</span></div>
-                  <div className="flex justify-between"><span className="text-slate-500">Feedback</span><span className="text-teal-700">Anonymised</span></div>
-                  <div className="pt-2 border-t border-slate-100 space-y-1">
-                    {(summary.department_analytics || []).map((d) => (
-                      <div key={d.department} className="flex justify-between text-[11px]">
-                        <span className="text-slate-700">{d.department}</span>
-                        <span className="font-medium text-[#292A27]">{d.avg_completion}%</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardHeader icon={History} iconTone="slate" title="Conversation History" subtitle="Persisted strictly under your account." />
+            <CardHeader icon={History} iconTone="slate" title="Conversation History" />
             <CardBody className="space-y-1.5 py-3">
               {(ctxData?.conversations || []).length === 0 ? (
                 <p className="text-xs text-slate-400">No conversations saved yet.</p>

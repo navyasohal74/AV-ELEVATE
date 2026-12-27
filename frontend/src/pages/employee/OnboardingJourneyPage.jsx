@@ -76,8 +76,6 @@ export function OnboardingJourneyPage() {
       <SectionHeader
         title="My 90-Day Onboarding Journey"
         subtitle="Track role-specific tasks, dependencies, responsible owners, deadlines, and milestones across all three phases."
-        badge="Live Database"
-        badgeVariant="teal"
       />
 
       {toast && (

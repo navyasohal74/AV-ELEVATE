@@ -79,7 +79,7 @@ export function HRDashboard() {
     <div className="space-y-6">
       <SectionHeader
         title="HR Intelligence Dashboard"
-        subtitle="Organisation-wide onboarding analytics, health monitoring, feedback insights, and intervention governance — derived live from SQLite."
+        subtitle="Organisation-wide onboarding analytics, health monitoring, feedback insights, and interventions."
         badge="Current Snapshot"
         badgeVariant="teal"
         actions={
@@ -105,7 +105,7 @@ export function HRDashboard() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
-          <CardHeader icon={BarChart3} iconTone="teal" title="Department-wise Onboarding Completion" subtitle="Live average completion across seeded cohorts." />
+          <CardHeader icon={BarChart3} iconTone="teal" title="Department-wise Onboarding Completion" subtitle="Average completion by department." />
           <CardBody>
             <div className="h-60 w-full">
               <ResponsiveContainer width="100%" height="100%">

@@ -47,7 +47,7 @@ export function HROnboardingMemoryPage() {
       setNotice(
         useGemini
           ? 'Onboarding Memory refreshed with anonymised AI programme recommendation.'
-          : 'Onboarding Memory recomputed from live SQLite records (zero PII exposed).',
+          : 'Onboarding Memory refreshed.',
       )
     } catch (err) {
       setNotice(err?.message || 'Refresh failed.')

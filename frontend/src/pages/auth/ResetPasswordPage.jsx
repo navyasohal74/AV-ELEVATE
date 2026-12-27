@@ -100,7 +100,7 @@ export function ResetPasswordPage() {
                 <p className="text-xs text-slate-600">{reqMessage}</p>
                 {!smtpReady && (
                   <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-900">
-                    Email delivery (SMTP) is not configured in this environment, so no email was sent. Contact your administrator to complete SMTP setup.
+                    Email delivery is currently unavailable. Please contact HR for assistance.
                   </div>
                 )}
                 <Link to="/login" className="inline-flex h-10 w-full items-center justify-center rounded-lg bg-[#805B3D] hover:bg-[#6B4C33] text-sm font-medium text-[#FBFAF6] transition-colors">

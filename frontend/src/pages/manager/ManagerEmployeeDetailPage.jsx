@@ -201,7 +201,7 @@ export function ManagerEmployeeDetailPage() {
           subtitle="Managers can only update MANAGER-owned tasks. Employee-owned and HR-owned tasks are protected."
         />
         <CardBody className="space-y-5">
-          <ProgressBar value={profile.progress_percent} tone={profile.progress_percent >= 75 ? 'teal' : 'violet'} height="h-2.5" label="Overall Onboarding Progress (Shared SQLite Record)" />
+          <ProgressBar value={profile.progress_percent} tone={profile.progress_percent >= 75 ? 'teal' : 'violet'} height="h-2.5" label="Overall Onboarding Progress" />
           {phases.map((phase) => (
             <div key={phase.phase} className="space-y-2">
               <div className="flex items-center justify-between">

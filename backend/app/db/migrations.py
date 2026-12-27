@@ -137,4 +137,14 @@ def ensure_additive_columns(engine: Engine) -> list[str]:
                 text('CREATE UNIQUE INDEX IF NOT EXISTS "uq_users_email_lower" ON "users" (lower("email"))')
             )
 
+        # Widen legacy copilot_messages.cited_policy_ids from VARCHAR(255) to TEXT on PostgreSQL (metadata-only, preserves all data)
+        if dialect_name == "postgresql" and "copilot_messages" in existing_tables:
+            msg_cols = {col["name"]: col for col in inspector.get_columns("copilot_messages")}
+            cited_col = msg_cols.get("cited_policy_ids")
+            if cited_col is not None and getattr(cited_col["type"], "length", None) is not None:
+                conn.execute(
+                    text('ALTER TABLE "copilot_messages" ALTER COLUMN "cited_policy_ids" TYPE TEXT')
+                )
+                added.append("copilot_messages.cited_policy_ids->TEXT")
+
     return added

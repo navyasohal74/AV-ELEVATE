@@ -94,7 +94,7 @@ export function ActivateAccountPage() {
               </div>
               <h1 className="font-sans text-xl font-bold text-[#292A27]">Account Activated</h1>
               <p className="text-xs text-slate-600">
-                Your AV Elevate account is ready. Your password is stored securely using Argon2id hashing and this invitation link has been invalidated.
+                Your AV Elevate account is ready. This invitation link can no longer be used.
               </p>
               <Link
                 to="/login"

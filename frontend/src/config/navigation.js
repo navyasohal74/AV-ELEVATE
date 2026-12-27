@@ -25,7 +25,7 @@ export const ROLES = {
     accent: 'blue',
     badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
     description: 'Personal 90-day onboarding journey & AI Copilot',
-    personaNote: 'JWT-authenticated employee workspace with self-only access',
+    personaNote: 'Employee workspace with personal onboarding access',
   },
   manager: {
     id: 'manager',

@@ -52,7 +52,7 @@ export function HRAnalyticsPage() {
     <div className="space-y-6">
       <SectionHeader
         title="People Analytics"
-        subtitle="Live database-derived visualisations across departments, phases, task statuses, and individual new joiners."
+        subtitle="Visualisations across departments, phases, task statuses, and individual new joiners."
         badge="No Fabricated Trends"
         badgeVariant="teal"
       />

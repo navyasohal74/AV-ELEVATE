@@ -220,7 +220,7 @@ export function HRAddEmployeePage() {
                   </Button>
                 </div>
                 <p className="text-[10px] text-amber-800">
-                  Expires: {new Date(result.activation.expires_at).toLocaleString()} · Only the SHA-256 hash is stored in the database.
+                  Expires: {new Date(result.activation.expires_at).toLocaleString()}
                 </p>
               </div>
             )}
@@ -253,7 +253,7 @@ export function HRAddEmployeePage() {
             icon={ShieldCheck}
             iconTone="teal"
             title="New Joiner Profile"
-            subtitle="Role is enforced server-side as Employee. Accounts remain inactive until the employee activates via their one-time token."
+            subtitle="New accounts start inactive until the employee activates via their one-time invitation link."
           />
           <CardBody>
             {error && (

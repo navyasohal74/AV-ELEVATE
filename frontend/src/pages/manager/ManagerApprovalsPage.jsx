@@ -62,7 +62,7 @@ export function ManagerApprovalsPage() {
     <div className="space-y-6">
       <SectionHeader
         title="Manager Intervention Approval Centre"
-        subtitle="Human-in-the-loop governance separating verified SQLite evidence from AI-generated hypotheses. Actions execute safely only after explicit approval."
+        subtitle="Review detected issues, supporting evidence, and recommended actions before approving."
         badge={`${data?.pending_approval_count ?? 0} Awaiting Approval`}
         badgeVariant="violet"
       />

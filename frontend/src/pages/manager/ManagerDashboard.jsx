@@ -54,8 +54,6 @@ export function ManagerDashboard() {
       <SectionHeader
         title={`Welcome, ${manager.full_name.split(' ')[0]}`}
         subtitle={`${manager.designation} · ${manager.department} · Managing ${stats.assigned_employees} assigned new joiner${stats.assigned_employees === 1 ? '' : 's'}`}
-        badge="Live Database"
-        badgeVariant="violet"
         actions={
           <>
             <Button variant="secondary" size="sm" onClick={() => navigate('/manager/nudges')}>
@@ -72,7 +70,7 @@ export function ManagerDashboard() {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Assigned New Joiners" value={stats.assigned_employees} helper={`Average progress: ${stats.avg_progress}%`} icon={Users} tone="violet" />
-        <MetricCard label="Avg Team Progress" value={`${stats.avg_progress}%`} helper="Calculated live from SQLite tasks" icon={TrendingUp} tone="blue" />
+        <MetricCard label="Avg Team Progress" value={`${stats.avg_progress}%`} helper="Across assigned joiners" icon={TrendingUp} tone="blue" />
         <MetricCard label="Manager Pending Tasks" value={stats.pending_manager_tasks} helper={`${stats.overdue_activities} overdue across team`} icon={AlertCircle} tone="amber" />
         <MetricCard label="Awaiting Approval" value={stats.awaiting_approval} helper={`${stats.open_nudges} open smart nudge${stats.open_nudges === 1 ? '' : 's'}`} icon={ShieldCheck} tone="teal" />
       </div>

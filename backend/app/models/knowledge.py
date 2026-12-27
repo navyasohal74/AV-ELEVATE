@@ -78,7 +78,7 @@ class CopilotMessage(Base):
     )
     sender: Mapped[str] = mapped_column(String(20), nullable=False)  # 'user' | 'assistant'
     content: Mapped[str] = mapped_column(Text, nullable=False)
-    cited_policy_ids: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    cited_policy_ids: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
 
     conversation: Mapped["CopilotConversation"] = relationship(back_populates="messages")

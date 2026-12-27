@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
-import { Eye, EyeOff, Lock, Mail, ShieldCheck, AlertCircle } from 'lucide-react'
+import { Eye, EyeOff, Lock, Mail, AlertCircle } from 'lucide-react'
 import { useAuth } from '../../context/RoleContext'
 import { ROLES } from '../../config/navigation'
 import { Button } from '../../components/ui/Button'
 import { BrandLogo } from '../../components/brand/BrandLogo'
 
 export function LoginPage() {
-  const { isAuthenticated, user, login, apiStatus } = useAuth()
+  const { isAuthenticated, user, login } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -58,19 +58,8 @@ export function LoginPage() {
             Intelligent Onboarding. Meaningful Growth.
           </h1>
           <p className="text-sm text-[#C8C5BC] leading-relaxed">
-            AceVector&apos;s executive employee onboarding and experience intelligence workspace —
-            built for new joiners, hiring managers, and HR operations.
+            AceVector&apos;s employee onboarding workspace for new joiners, hiring managers, and HR.
           </p>
-          <div className="space-y-3 pt-3 border-t border-[#3A3B37] text-xs text-[#D8D3C8]">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-[#A47B55] shrink-0" />
-              <span>Signed JWT sessions with Argon2id password verification</span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="h-4 w-4 text-[#A47B55] shrink-0" />
-              <span>Invite-only HR provisioning with strict server-side RBAC</span>
-            </div>
-          </div>
         </div>
 
         <p className="text-[11px] text-[#9D9A90]">
@@ -90,9 +79,6 @@ export function LoginPage() {
               <h2 className="font-sans text-xl font-bold text-[#292A27]">
                 Sign in to your workspace
               </h2>
-              <p className="text-xs text-slate-500">
-                Your dashboard and permissions are assigned securely by the server.
-              </p>
             </div>
 
             {error && (
@@ -165,31 +151,10 @@ export function LoginPage() {
                 {submitting ? 'Signing in…' : 'Sign In'}
               </Button>
             </form>
-
-            <div className="flex items-center justify-between border-t border-slate-100 pt-4 text-[11px] text-slate-500">
-              <span>API status</span>
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#292A27]">
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    apiStatus.state === 'connected'
-                      ? 'bg-teal-500'
-                      : apiStatus.state === 'checking'
-                        ? 'bg-amber-400 animate-pulse'
-                        : 'bg-rose-400'
-                  }`}
-                />
-                {apiStatus.state === 'connected'
-                  ? 'Backend connected'
-                  : apiStatus.state === 'checking'
-                    ? 'Connecting…'
-                    : 'Backend offline'}
-              </span>
-            </div>
           </div>
 
           <p className="text-center text-[11px] text-slate-400 leading-relaxed">
-            Accounts are provisioned exclusively by AceVector HR. New joiners activate their
-            account using the one-time invitation link sent by HR.
+            Accounts are provisioned by AceVector HR.
           </p>
         </div>
       </div>

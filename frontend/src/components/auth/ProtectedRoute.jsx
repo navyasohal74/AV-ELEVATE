@@ -37,7 +37,7 @@ export function ProtectedRoute({ allowedRoles, allowManagingHr = false, children
         <h1 className="font-sans text-xl font-bold text-[#292A27]">Access Restricted</h1>
         <p className="mt-1.5 max-w-md text-xs text-slate-500 leading-relaxed">
           Your account ({user.email} · {user.role.toUpperCase()}) does not have permission to view
-          this section. All permissions are enforced server-side.
+          this section.
         </p>
         <div className="mt-5">
           <Button variant="primary" onClick={() => navigate(home, { replace: true })}>

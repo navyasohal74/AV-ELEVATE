@@ -126,7 +126,7 @@ export function EmployeeNotificationsPage() {
 
       <div className="flex items-center gap-2 text-[11px] text-slate-500">
         <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
-        Privacy enforced server-side: you only see reminders owned by you.
+        You only see reminders assigned to you.
       </div>
     </div>
   )

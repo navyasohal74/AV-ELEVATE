@@ -146,7 +146,7 @@ export function EmployeeDashboard() {
           icon={Route}
           iconTone="blue"
           title="90-Day Journey Snapshot"
-          subtitle="Live completion derived from database tasks across all three onboarding phases."
+          subtitle="Completion across all three onboarding phases."
           action={
             <Button variant="ghost" size="sm" onClick={() => navigate('/employee/timeline')}>
               Open Full Timeline <ArrowRight className="h-3.5 w-3.5" />

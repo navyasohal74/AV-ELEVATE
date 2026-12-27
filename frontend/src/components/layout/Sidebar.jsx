@@ -1,11 +1,11 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { X, Database, LogOut, Users } from 'lucide-react'
+import { X, LogOut, Users } from 'lucide-react'
 import { ROLE_NAVIGATION, ROLES } from '../../config/navigation'
 import { useAuth } from '../../context/RoleContext'
 import { BrandLogo } from '../brand/BrandLogo'
 
 export function Sidebar({ mobileOpen, onClose }) {
-  const { user, apiStatus, logout } = useAuth()
+  const { user, logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -109,34 +109,8 @@ export function Sidebar({ mobileOpen, onClose }) {
         ))}
       </nav>
 
-      {/* Footer: API Connection (JetBrains Mono metadata) & Sign Out */}
-      <div className="shrink-0 border-t border-[#3D3E3A] p-4 space-y-2.5">
-        <div className="flex items-center justify-between rounded-lg border border-[#3D3E3A] bg-[#20211F] px-3 py-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Database className="h-3.5 w-3.5 shrink-0 text-[#9D9A90]" />
-            <div className="min-w-0">
-              <p className="text-[11px] font-medium text-[#F0EEE7] truncate">API Connection</p>
-              <p className="font-mono text-[10px] text-[#9D9A90] truncate">
-                {apiStatus.state === 'connected'
-                  ? `connected · ${apiStatus.database}`
-                  : apiStatus.state === 'checking'
-                    ? 'checking…'
-                    : 'offline'}
-              </p>
-            </div>
-          </div>
-          <span
-            className={`h-2 w-2 shrink-0 rounded-full ${
-              apiStatus.state === 'connected'
-                ? 'bg-[#5E7E6A]'
-                : apiStatus.state === 'checking'
-                  ? 'bg-[#A47B55] animate-pulse'
-                  : 'bg-[#BA6464]'
-            }`}
-            aria-label={`API status: ${apiStatus.state}`}
-          />
-        </div>
-
+      {/* Footer: Sign Out */}
+      <div className="shrink-0 border-t border-[#3D3E3A] p-4">
         <button
           type="button"
           onClick={handleLogout}
